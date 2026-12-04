@@ -222,8 +222,8 @@ function render(){
   var up=upcoming(), nx=up[0];
   var nZoom=up.filter(isZoom).length;
   var h='';
-  h+='<header class="top"><div class="wrap"><div><div class="eyebrow">Your Organization · Sample data</div>';
-  h+='<h1>Workshop Calendar</h1><p class="sub">A free, ready to adapt calendar for your organization’s workshops and webinars. Everything shown here is sample data.</p></div>';
+  h+='<header class="top"><div class="wrap"><div><div class="eyebrow">Just Ask CC · Team</div>';
+  h+='<h1>Workshop Calendar</h1><p class="sub">Our workshops and webinars in one place: calendar, registration links, social captions and the team checklist.</p></div>';
   h+='<div class="stats"><div class="stat"><b>'+up.length+'</b><span>Upcoming</span></div><div class="stat"><b>'+nZoom+'</b><span>On Zoom</span></div><div class="stat"><b>'+(up.length-nZoom)+'</b><span>In person</span></div><div class="stat"><b>'+new Set(up.map(function(w){return w.presenter;})).size+'</b><span>Presenters</span></div></div>';
   h+='</div></header><main class="wrap">';
   if(nx){
@@ -240,7 +240,7 @@ function render(){
   else if(ui.view==="calendar") h+=calHtml();
   else h+=checklistHtml();
   h+='</main><footer><div class="wrap"><span>Questions? Email events@example.org</span>';
-  h+='<span>Sample data. From <a href="https://tools.justaskcc.com">Just Ask CC Tools</a></span></div></footer>';
+  h+='<span><a href="https://tools.justaskcc.com">Just Ask CC Tools</a></span></div></footer>';
   h+='<dialog id="dlg" aria-labelledby="dlg-title"></dialog>';
   document.getElementById("app").innerHTML=h;
 }
@@ -295,7 +295,7 @@ function checklistHtml(){
   h+='<div class="box"><h4>Needs attention in the next 14 days</h4><div class="big">'+soon.length+'</div><p>'+(soon.length?soon.slice(0,3).map(function(w){return esc(w.title);}).join(", ")+(soon.length>3?" and more":""):"Everything in the next two weeks is on track")+'</p></div>';
   h+='<div class="box"><h4>Promotion ready</h4><div class="big">'+(up.length-noCap)+'/'+up.length+'</div><p>Have a social caption. '+ownLink+' have their own registration link; the rest use the default registration page.</p></div></div>';
   h+='<div class="filters"><div class="seg" role="group" aria-label="Rows"><button data-ckrows="up" aria-pressed="'+!ui.showPastCk+'">Upcoming</button><button data-ckrows="all" aria-pressed="'+ui.showPastCk+'">All workshops</button></div>';
-  h+='<span class="draft">'+"Sample tasks. Rename them to match your team’s process."+'</span></div>';
+  h+='<span class="draft">'+"Edit these to match our process."+'</span></div>';
   h+='<div class="tbl-wrap"><table><thead><tr><th>Workshop</th><th>Progress</th>'+STATE.checks.map(function(c){return '<th class="c" scope="col">'+esc(c)+'</th>';}).join("")+'</tr></thead><tbody>';
   rows.forEach(function(w){
     var dt=daysTo(w.date);
