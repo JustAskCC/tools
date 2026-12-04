@@ -4,12 +4,6 @@ Free, simple web tools for entrepreneurs, small businesses, and the organization
 
 **You are welcome to copy these tools and adapt them for your own organization.** They are free under the MIT License. All we ask is that you keep the license file, which credits the original.
 
-## Tools in this collection
-
-| Tool | Folder | Live version |
-|---|---|---|
-| Cool Kids University Characters | `characters/` | [tools.justaskcc.com/characters](https://tools.justaskcc.com/characters/) |
-
 ## Make your own copy (free, about 15 minutes)
 
 You need a free GitHub account. No coding experience required.
