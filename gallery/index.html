@@ -1710,29 +1710,29 @@ const characters = [
   },
   {
     id:"mr-whitaker", name:"Mr. Whitaker",
-    role:"Faculty and Staff \u00b7 Details to come",
+    role:"Librarian · Faculty and Staff",
     quote:"Quote to come",
-    about:["Profile to come."],
+    about:["The school librarian at Cool Kids University."],
     style:["Style notes to come"],
-    flags:["Add his role, age and bio"],
+    flags:["Add his age, quote and style notes"],
     images:[]
   },
   {
     id:"logan", name:"Logan",
-    role:"Role to come",
+    role:"Family · Carter and Chloe's Stepbrother",
     quote:"Quote to come",
-    about:["Profile to come."],
+    about:["Carter and Chloe's stepbrother from their dad's side of the family."],
     style:["Style notes to come"],
-    flags:["Add his role, age and bio"],
+    flags:["Add his age, grade, quote and style notes"],
     images:[]
   },
   {
     id:"min-jae-park", name:"Min Jae Park",
-    role:"Role to come",
+    role:"6th Grade · Chloe's Class",
     quote:"Quote to come",
-    about:["Profile to come."],
+    about:["In Chloe's 6th grade class at Cool Kids University."],
     style:["Style notes to come"],
-    flags:["Add his role, age and bio"],
+    flags:["Add his age, quote and style notes"],
     images:[]
   },
 ];
@@ -1741,14 +1741,13 @@ const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'
 const all = [];
 const nav = document.getElementById("nav"), main = document.getElementById("main");
 const GROUPS = [
-  ["The Family", ["chloe","carter","cici","darius-charles","reggie","fred","kg-rocky","grandma-lu","grandpa-robert","helen-hobbs","alica","mike","bailey","bebe","cameila","celina","stormy"]],
+  ["The Family", ["chloe","carter","cici","darius-charles","reggie","fred","kg-rocky","grandma-lu","grandpa-robert","helen-hobbs","alica","mike","bailey","bebe","cameila","celina","stormy","logan"]],
   ["Neighbors", ["chief","aaliyah-carter","malik","mr-harrison","jahi-rivers"]],
   ["Toddlers and Preschool", ["kg-albert","kg-mia","kg-micah","kg-michael","kg-noah"]],
   ["Kindergarten", ["kg-amir","kg-charlotte","kg-diego","kg-sophia"]],
   ["4th Grade: Carter's Class", ["autumn-johnson","ethan-anderson","jamie","kaito-nakamura","lily-grace-parker","ollie-bennett"]],
-  ["6th Grade: Chloe's Class", ["mariyah-jordan","amara-ellis","ava-brooks","brittany-sullivan","jessica-romano","maya-kim","nyla-washington","skylar-brooks","zoe-carter","zuri-carter"]],
-  ["Faculty and Staff", ["principal-hawthorne","noelle-bellamy","elijah-brooks","layla-chanel","coach-daniels","jordan-ellis","danielle-evans","gladys-grumble","izzy","marcus-love","liam-murphy","jules-park","ms-ramirez","harmony-reyes","mateo-rivera","rafa-santiago","naomi-sinclair","mr-parker","lily-thompson","thaddeus-whitmore","mr-whitaker"]],
-  ["Recently Added", ["logan","min-jae-park"]]
+  ["6th Grade: Chloe's Class", ["mariyah-jordan","amara-ellis","ava-brooks","brittany-sullivan","jessica-romano","maya-kim","nyla-washington","skylar-brooks","zoe-carter","zuri-carter","min-jae-park"]],
+  ["Faculty and Staff", ["principal-hawthorne","noelle-bellamy","elijah-brooks","layla-chanel","coach-daniels","jordan-ellis","danielle-evans","gladys-grumble","izzy","marcus-love","liam-murphy","jules-park","ms-ramirez","harmony-reyes","mateo-rivera","rafa-santiago","naomi-sinclair","mr-parker","lily-thompson","thaddeus-whitmore","mr-whitaker"]]
 ];
 {
   const order = [], seen = new Set();
