@@ -8,7 +8,7 @@ Internal tools for the Just Ask CC team, CiCi and Leah. This site is not for the
 * CBM Workshop Calendar
 * Social Media Calendar
 * Tavern Calendar
-* Chloe and Carter Universe: Character Gallery
+* Cool Kids Universe: Character Gallery
 * Cool Kids University Learning Database
 
 ## Notes
