@@ -1,0 +1,1 @@
+window.HUB_API='https://REPLACE_WITH_WORKER_URL';

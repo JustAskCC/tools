@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>Kowit Listings Hub</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout concept: a listings index on the left, one working file per listing on the right.
+   Send Schedule, Social Queue and Needs Review are views that cut across every listing.
+   Follows Leah's work order: Canva flyer, Wix, Crexi, CoStar, then Mailchimp. */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --surface2:#E8ECF4; --ink:#0D1F3C; --ink2:#46587A; --line:#D3DAE7;
+  --bar:#0D1F3C; --gold:#C9911E; --goldtx:#7A5610; --btn-bg:#0D1F3C; --btn-ink:#FFFFFF; --focus:#1F4E8C;
+  --ok:#17653F; --okbg:#DCF0E5; --warn:#7C5200; --warnbg:#FBEBC8; --info:#1B4A86; --infobg:#DDE8F8;
+  --bad:#9B2C26; --badbg:#F8DEDC; --mute:#4A5A74; --mutebg:#E4E8F0;
+  --font:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#08111F; --surface:#10213B; --surface2:#17294A; --ink:#EAF0FA; --ink2:#9FB2CF; --line:#26426C;
+  --bar:#050D18; --gold:#E0A83A; --goldtx:#E8B955; --btn-bg:#E0A83A; --btn-ink:#08111F; --focus:#8DB6F0;
+  --ok:#7FD6A3; --okbg:#143A2A; --warn:#F2C766; --warnbg:#43320C; --info:#9CC2F5; --infobg:#173459;
+  --bad:#F2A19C; --badbg:#4A1E1C; --mute:#B5C3DA; --mutebg:#1F3556; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#08111F; --surface:#10213B; --surface2:#17294A; --ink:#EAF0FA; --ink2:#9FB2CF; --line:#26426C;
+  --bar:#050D18; --gold:#E0A83A; --goldtx:#E8B955; --btn-bg:#E0A83A; --btn-ink:#08111F; --focus:#8DB6F0;
+  --ok:#7FD6A3; --okbg:#143A2A; --warn:#F2C766; --warnbg:#43320C; --info:#9CC2F5; --infobg:#173459;
+  --bad:#F2A19C; --badbg:#4A1E1C; --mute:#B5C3DA; --mutebg:#1F3556; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--font);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bar)}
+h1,h2,h3,h4,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;background:var(--bar);color:#fff}
+.bar-in{max-width:1480px;margin:0 auto;display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-block:8px 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:10px;padding-bottom:8px}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:6px;background:var(--gold);color:#0D1F3C;font-weight:800;font-size:18px}
+.bt{font-weight:800;font-size:15px;letter-spacing:.01em}
+.bs{font-size:11px;color:#B9C6DD}
+.nav{display:flex;gap:2px;overflow-x:auto;max-width:100%}
+.nav button{background:transparent;border:0;color:#C4D0E4;padding:10px 12px;font-weight:600;font-size:13px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.nav button[aria-current="page"]{color:#fff;border-bottom-color:var(--gold)}
+.badge{display:inline-block;margin-left:6px;padding:0 7px;border-radius:10px;background:var(--gold);color:#0D1F3C;font-size:11px;font-weight:800}
+.wrap{max-width:1480px;margin:0 auto;padding-block:18px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.summary{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{display:inline-flex;align-items:baseline;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;font-weight:600;font-size:13px}
+.chip b{font-size:16px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{border-color:var(--gold);background:var(--surface2)}
+.split{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:20px;align-items:start}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 82px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0}
+.rail-head{padding:12px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.rail-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rail-list{overflow:auto;padding:6px;display:grid;gap:2px}
+.item{display:grid;gap:5px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;padding:10px;cursor:pointer}
+.item:hover{background:var(--surface2)}
+.item[aria-current="true"]{background:var(--surface2);border-color:var(--gold)}
+.item .nm{font-weight:700;font-size:13px;line-height:1.35}
+.item .sub{font-size:12px;color:var(--ink2)}
+.marks{display:flex;flex-wrap:wrap;gap:4px}
+.detail{min-width:0;display:grid;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:14px;min-width:0}
+.card h3{font-size:14px;font-weight:800;letter-spacing:.01em}
+.card h4{font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.06em;text-transform:uppercase}
+.muted{color:var(--ink2);font-size:12px}
+.hdr{display:grid;gap:8px}
+.hdr h2{font-size:20px;line-height:1.25;font-weight:800;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px}
+.facts span b{font-weight:700}
+.row-flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap;background:var(--mutebg);color:var(--mute)}
+.p-ok{background:var(--okbg);color:var(--ok)} .p-warn{background:var(--warnbg);color:var(--warn)}
+.p-info{background:var(--infobg);color:var(--info)} .p-bad{background:var(--badbg);color:var(--bad)}
+.mini{font-size:10px;padding:0 7px}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs button{background:transparent;border:0;border-bottom:3px solid transparent;padding:10px 14px;font-weight:700;font-size:13px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.grid.g3{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.field{display:grid;gap:4px;min-width:0;align-content:start}
+.field>span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.field.wide{grid-column:1/-1}
+input,select,textarea{width:100%;min-width:0;min-height:38px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+textarea{resize:vertical;line-height:1.45}
+input:disabled,select:disabled,textarea:disabled{opacity:.7}
+input[type="checkbox"]{width:18px;height:18px;min-height:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 14px;border-radius:6px;border:1px solid var(--btn-bg);background:var(--btn-bg);color:var(--btn-ink);font-weight:700;font-size:13px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{min-height:30px;padding:4px 10px;font-size:12px}
+.btn.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.backbtn{display:none;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:2px}
+.tile b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.tile span{font-size:11px;color:var(--ink2);font-weight:600}
+.plat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.note-line{font-size:12px;color:var(--ink2);line-height:1.5}
+.callout{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);font-size:12.5px;color:var(--ink2);line-height:1.5}
+.callout b{color:var(--ink)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.photo{display:grid;gap:6px}
+.photo img,.flyerimg{width:100%;border-radius:8px;background:var(--surface2);border:1px solid var(--line)}
+.photo img{aspect-ratio:4/3;object-fit:cover}
+.flyerimg{max-width:420px;height:auto}
+.pdfview{width:100%;height:680px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);overflow:auto;padding:10px;box-sizing:border-box;display:grid;gap:10px;align-content:start}.pdfview canvas{width:100%;height:auto;display:block;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}.pdfview .pgno{font-size:12px;color:var(--muted,#667);margin:0}.pdfview .pdfmsg{padding:14px;color:var(--muted,#667);font-size:14px}
+.desc2{color:var(--ink2);font-size:12.5px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.emitem[data-act]{cursor:pointer;text-decoration:underline dotted}
+@media (max-width:700px){.pdfview{height:480px}}
+.list{display:grid;gap:10px}
+.rowcard{border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:10px;background:var(--bg);min-width:0}
+.rowhead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px}
+.day h4{padding-bottom:4px}
+.slot{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);align-items:start}
+.slot .t{font-weight:700;font-size:12px;color:var(--ink2);padding-top:6px}
+.sendline{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:4px}
+.sendline .l{font-weight:700;font-size:13px;background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;align-items:start}
+.col{background:var(--surface2);border-radius:10px;padding:10px;display:grid;gap:10px;min-width:0}
+.col h3{font-size:13px;font-weight:800;display:flex;justify-content:space-between;gap:8px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:8px;min-width:0}
+.clamp{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;font-size:13px}
+.empty{padding:28px 16px;text-align:center;color:var(--ink2);display:grid;gap:8px;justify-items:center}
+.empty b{color:var(--ink);font-size:15px}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pagehead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.pagehead h2{font-size:20px;font-weight:800}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--bar);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:13px;z-index:40;max-width:min(92vw,520px);box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.tfilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.twrap{overflow:auto;max-height:calc(100vh - 230px);min-height:200px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table.trk{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px;max-width:none}
+.trk th{position:sticky;top:0;z-index:2;background:var(--surface2);text-align:left;padding:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);overflow:hidden}
+.trk th button{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 14px 10px 8px;cursor:pointer;font-weight:800;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trk th button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.trk th[aria-sort] button{color:var(--ink)}
+.trk .arw{color:var(--goldtx)}
+.trk .rs{position:absolute;right:0;top:0;bottom:0;width:9px;cursor:col-resize;touch-action:none}
+.trk .rs:hover{background:var(--gold);opacity:.6}
+.trk td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow:hidden;overflow-wrap:anywhere}
+.trk tr:hover td{background:var(--bg)}
+.trk td select,.trk td input:not([type="checkbox"]){min-height:32px;padding:4px 6px;font-size:12.5px;width:100%}
+.trk .desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink2);font-size:12px}
+.trk td button.l{all:unset;box-sizing:border-box;display:block;max-width:100%;cursor:pointer;font-weight:700;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;overflow-wrap:anywhere}
+.trk td button.l:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.cmp .trk td button.l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp .trk{font-size:12px}
+.cmp .trk td{padding:2px 5px;white-space:nowrap}
+.cmp .trk td select,.cmp .trk td input:not([type="checkbox"]){min-height:26px;padding:2px 4px;font-size:11.5px}
+.cmp .trk .tx{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp .trk .desc{-webkit-line-clamp:1}
+.cmp .trk th button{padding-top:7px;padding-bottom:7px}
+ul.tight{margin:0;padding-left:18px;display:grid;gap:2px;font-size:13px}
+@media (max-width:900px){
+  .split{grid-template-columns:1fr}
+  .rail{position:static;max-height:none}
+  .rail-list{max-height:none;overflow:visible}
+  .detail{display:none}
+  .split.show-detail .rail{display:none}
+  .split.show-detail .detail{display:grid}
+  .backbtn{display:inline-flex}
+  .slot{grid-template-columns:1fr;gap:2px}
+  .slot .t{padding-top:0}
+}
+
+.checks{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chk{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:3px 10px 3px 6px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.chk::before{content:"";display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;border:2px solid var(--ink2);box-sizing:border-box;flex:none;font-size:10px;line-height:1;color:var(--okbg)}
+.chk[aria-checked="true"]{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.chk[aria-checked="true"]::before{content:"\2713";background:var(--ok);border-color:var(--ok)}
+.chk:disabled{cursor:default;opacity:.7}
+.socimg{display:block;max-width:320px}.socimg img{width:100%;height:auto;max-height:320px;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:var(--surface2);display:block}.socvid{max-width:320px;width:100%;border-radius:8px}
+.soc-det{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:10px}
+.calhead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calw{font-size:11px;font-weight:700;color:var(--ink2);text-align:center;padding:2px 0}
+.cal-day{min-height:84px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:5px;display:grid;align-content:start;gap:3px;text-align:left;cursor:pointer;min-width:0;font:inherit}
+.cal-day.off{opacity:.45}
+.cal-day.hs{border-bottom:3px solid var(--gold)}
+.cal-day.on{box-shadow:0 0 0 2px var(--focus) inset}
+.cal-day .dn{font-weight:800;font-size:12px;justify-self:start;min-width:20px;text-align:center}
+.cal-day.td .dn{background:var(--gold);color:#0D1F3C;border-radius:999px;padding:0 5px}
+.em{font-size:10px;color:var(--ink2);font-weight:600}
+.cchips{display:flex;flex-wrap:wrap;gap:2px}
+.cchip{display:inline-block;font-size:9px;font-weight:800;padding:0 4px;border-radius:4px;background:var(--mutebg);color:var(--mute);line-height:15px}
+.cchip.st1{background:var(--warnbg);color:var(--warn)} .cchip.st2{background:var(--infobg);color:var(--info)} .cchip.st3{background:var(--okbg);color:var(--ok)}
+.legend{margin-top:10px;font-size:11px}
+.legend .cchip{font-size:11px;padding:1px 8px;border-radius:999px}
+@media (max-width:600px){.cal-day{min-height:56px;padding:3px;gap:2px}.cal-day .em{display:none}.cal-day .cchip{font-size:0;width:8px;height:8px;padding:0;border-radius:50%;line-height:0}.calhead h3{font-size:15px}}
+
+.em-day{min-height:96px}
+.emlist{display:grid;gap:2px;min-width:0}
+.emitem{display:block;font-size:10px;line-height:1.25;padding:1px 4px;border-radius:4px;background:var(--mutebg);color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emitem.st1{background:var(--warnbg);color:var(--warn)} .emitem.st2{background:var(--infobg);color:var(--info)} .emitem.st3{background:var(--okbg);color:var(--ok)}
+.emdots{display:none;flex-wrap:wrap;gap:2px}
+@media (max-width:760px){.em-day .emlist{display:none}.em-day .emdots{display:flex}.em-day{min-height:56px}.em-day .cchip{font-size:0;width:8px;height:8px;padding:0;border-radius:50%;line-height:0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<header class="bar"><div class="bar-in">
+  <div class="brand"><span class="mark" aria-hidden="true">K</span><div><div class="bt">Kowit Listings Hub</div><div class="bs">Kowit and Company Real Estate Group</div></div></div>
+  <nav class="nav" id="nav" aria-label="Views"></nav>
+</div></header>
+<main class="wrap" id="app"><div class="empty"><b>Loading the listings</b><span>One moment.</span></div></main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="config.js"></script>
+<script>(function(){
+  var API=(window.HUB_API||'').replace(/\/$/,'');
+  var KEY='';try{KEY=localStorage.getItem('kowit.hubkey')||''}catch(e){}
+  var store={},listeners={},loaded=false,lastNow=0,pendingLoad=[],writing=Promise.resolve();
+  function gid(){var a='abcdefghijklmnopqrstuvwxyz0123456789',s='';for(var i=0;i<20;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
+  function isObj(v){return v&&typeof v==='object'&&!Array.isArray(v)}
+  function merge(b,p){var o=Object.assign({},b);Object.keys(p).forEach(function(k){var v=p[k];if(isObj(v)&&v.__delete__===true){delete o[k];return}if(isObj(v)&&isObj(o[k]))o[k]=merge(o[k],v);else o[k]=v});return o}
+  function api(path,body){
+    return fetch(API+path,{method:body?'POST':'GET',headers:{'x-hub-key':KEY,'content-type':'application/json'},body:body?JSON.stringify(body):undefined}).then(function(r){
+      if(r.status===401){try{localStorage.removeItem('kowit.hubkey')}catch(e){}var e=new Error('bad_password');e.code='bad_password';throw e}
+      if(!r.ok){var e2=new Error('http '+r.status);e2.code='http_'+r.status;throw e2}
+      return r.json();
+    });
+  }
+  function notify(c){(listeners[c]||[]).forEach(function(cb){try{cb(snap(c))}catch(e){}})}
+  function snap(c){var m=store[c]||{};return {docs:Object.keys(m).map(function(id){return {id:id,data:function(){return m[id]}}})}}
+  function apply(d){
+    var m=store[d.coll]=store[d.coll]||{};
+    if(d.deleted)delete m[d.id];else m[d.id]=d.data||{};
+  }
+  function pull(first){
+    return api('/api/all?since='+(first?0:Math.max(0,lastNow-5000))).then(function(r){
+      var touched={};
+      (r.docs||[]).forEach(function(d){apply(d);touched[d.coll]=1});
+      lastNow=r.now||Date.now();
+      var firstDone=!loaded;loaded=true;
+      Object.keys(touched).forEach(notify);
+      if(firstDone){Object.keys(listeners).forEach(notify)}
+      return (r.docs||[]).length;
+    });
+  }
+  function send(op){
+    writing=writing.then(function(){return api('/api/write',{ops:[op]})}).then(function(r){lastNow=Math.max(lastNow,r.now||0)},function(e){pull(false).catch(function(){});throw e});
+    return writing.catch(function(e){throw e});
+  }
+  function docRef(path){
+    var parts=path.split('/'),c=parts[0],id=parts[1];
+    return {id:id,
+      update:function(obj){var m=store[c]=store[c]||{};m[id]=merge(m[id]||{},obj);notify(c);return send({op:'update',path:path,data:obj})},
+      set:function(obj){var m=store[c]=store[c]||{};m[id]=JSON.parse(JSON.stringify(obj));notify(c);return send({op:'set',path:path,data:obj})},
+      delete:function(){var m=store[c]||{};delete m[id];notify(c);return send({op:'delete',path:path})}};
+  }
+  var db={
+    doc:docRef,
+    collection:function(c){return {
+      doc:function(id){return docRef(c+'/'+(id||gid()))},
+      add:function(obj){var r=docRef(c+'/'+gid());return r.set(obj).then(function(){return r})},
+      onSnapshot:function(cb){(listeners[c]=listeners[c]||[]).push(cb);if(loaded)setTimeout(function(){cb(snap(c))},0)}
+    }}
+  };
+  var user={can:function(){return Promise.resolve(true)},id:function(){return Promise.resolve('u_team')},profiles:function(){return Promise.resolve({})}};
+
+  function gate(){
+    return new Promise(function(resolve){
+      function ask(msg){
+        var ov=document.createElement('div');ov.id='gate';
+        ov.style.cssText='position:fixed;inset:0;background:#0e1b2e;z-index:200;display:grid;place-items:center;padding:16px;font-family:system-ui,sans-serif';
+        ov.innerHTML='<form style="background:#fff;border-radius:12px;padding:24px;max-width:340px;width:100%;display:grid;gap:12px"><h2 style="margin:0;font-size:20px">Kowit Listings Hub</h2><p style="margin:0;color:#556">Enter the team password to open the hub.</p><input type="password" id="gpw" autocomplete="current-password" style="padding:10px;font-size:16px;border:1px solid #bbc;border-radius:8px" placeholder="Password"><div id="gmsg" style="color:#b3261e;min-height:18px">'+(msg||'')+'</div><button type="submit" style="padding:10px;font-size:16px;border:0;border-radius:8px;background:#c8962b;color:#111;font-weight:600;cursor:pointer">Open</button></form>';
+        document.body.appendChild(ov);
+        var f=ov.querySelector('form'),i=ov.querySelector('#gpw');i.focus();
+        f.onsubmit=function(ev){ev.preventDefault();KEY=i.value;ov.querySelector('#gmsg').textContent='Checking...';
+          pull(true).then(function(n){try{localStorage.setItem('kowit.hubkey',KEY)}catch(e){}ov.remove();done(n)},function(e){ov.remove();ask(e&&e.code==='bad_password'?'That password did not work.':'Could not reach the hub right now. Try again.')})}
+      }
+      function done(n){resolve(n)}
+      if(KEY){pull(true).then(done,function(e){if(e&&e.code==='bad_password')ask('');else ask('Could not reach the hub right now. Try again.')})}else ask('');
+    });
+  }
+  var ready=null;
+  function boot(){if(!ready)ready=gate().then(function(n){if(n===0)importBox();setInterval(function(){if(!document.hidden)pull(false).catch(function(){})},8000);return db});return ready}
+  function importBox(){
+    var ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;display:grid;place-items:center;padding:16px;font-family:system-ui,sans-serif';
+    ov.innerHTML='<div style="background:#fff;border-radius:12px;padding:20px;max-width:560px;width:100%;display:grid;gap:10px"><h3 style="margin:0">Import your hub data</h3><p style="margin:0;color:#556">This hub is empty. In the Claude version, press Export all hub data, then paste it here.</p><textarea id="imptxt" style="height:160px;font-size:12px" placeholder="Paste here"></textarea><div id="impmsg" style="min-height:18px"></div><div style="display:flex;gap:8px"><button id="impgo" style="padding:8px 14px">Import</button><button id="impno" style="padding:8px 14px">Not now</button></div></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('#impno').onclick=function(){ov.remove()};
+    ov.querySelector('#impgo').onclick=function(){
+      var m=ov.querySelector('#impmsg');
+      try{var j=JSON.parse(ov.querySelector('#imptxt').value);if(!j||j.kind!=='kowit-hub-export'||!Array.isArray(j.docs))throw 0}catch(e){m.textContent='That does not look like a hub export.';return}
+      m.textContent='Importing '+j.docs.length+' records...';
+      api('/api/import',{docs:j.docs}).then(function(r){m.textContent='Imported '+r.imported+'. Loading...';return pull(true)}).then(function(){ov.remove()},function(){m.textContent='Import failed. Try again.'});
+    };
+  }
+  window.claude={use:function(n){
+    if(n==='db')return boot();
+    if(n==='user')return Promise.resolve(user);
+    return Promise.resolve(null);
+  }};
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>
+(function(){
+'use strict';
+var PLAT=[['canva','Canva flyer'],['wix','Wix'],['crexi','Crexi'],['costar','CoStar']];
+var PSTAT=['Not Started','In Progress','Complete','Needs Review','Not Applicable'];
+var SEND_STATUS=['Not Started','Scheduled','Complete'];
+var STATUSES=['Available','Under Contract','Leased','Sold','On Hold'];
+var TYPES=['Retail','Office','Industrial','Land','Residential','Other'];
+var BROKERS=['Brad Kowit','Carla Massara','Chuck Essreg','Amy Doroba','Myrna Previte','Michael Hirsch','CiCi Caver'];
+var CHANNELS=['LinkedIn Kowit page','Facebook','Instagram','Google Business','LinkedIn CiCi page','X'];
+var DAILY=['LinkedIn Kowit page','Facebook','Instagram','Google Business'];
+var KINDS=['Just Listed','Just Leased','Just Sold','Property of the Week','Price update','Custom'];
+var POST_STATUS=['Draft','Ready for Leah','Scheduled in Content 360','Posted'];
+var NOTE_KINDS=['Update log','Marketing','Broker update','Inquiry or showing','General'];
+var COLS=['listings','sends','posts','notes','images'];
+var HOLIDAYS=['12-25','01-01'];
+
+var state={listings:[],sends:[],posts:[],notes:[],images:[],loaded:{},ready:false,slow:false,dbNull:false,canWrite:true,uid:null,names:{},assets:null,sample:null};
+var ui={tq:'',tf:{},sf:{},sheet:{trk:{sort:'next',dir:1,hidden:{},w:{},compact:false,menu:false},snd:{sort:'date',dir:1,hidden:{},w:{},compact:false,menu:false}},view:'today',todayDate:'',sel:null,tab:'overview',q:'',fStatus:'',fType:'',fBroker:'',fCounty:'',backTo:'',fFlag:'',sort:'name',range:14,mobileDetail:false,addOpen:false,addDraft:{},
+  sendDraft:null,sendOpen:false,postDraft:null,noteDraft:{kind:'Update log',text:''},subjectIdeas:[],confirm:'',busy:'',ctl:null,showAllSends:false,socialChannel:'',socTab:'upcoming',socMonth:'',socDay:'',socQ:'',socStatus:'',socListing:'',socOpen:'',socNew:false,socNeedAll:false,c360Open:false,emMonth:'',emDay:'',emStatus:'',emListing:''};
+var db=null, D={}, dirty=false, toastT=null, queues={};
+
+function $(s){return document.querySelector(s)}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad(n){return String(n).padStart(2,'0')}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parseD(s){var p=String(s).split('-').map(Number);return new Date(p[0],p[1]-1,p[2])}
+function addDays(s,n){var d=parseD(s);d.setDate(d.getDate()+n);return ymd(d)}
+function today(){return ymd(new Date())}
+function fmtD(s,o){if(!s)return '';return parseD(s).toLocaleDateString('en-US',o||{month:'short',day:'numeric',year:'numeric'})}
+function fmtLong(s){return fmtD(s,{weekday:'long',month:'long',day:'numeric'})}
+function slotMin(t){var m=/^(\d+):(\d+)\s*(AM|PM)$/i.exec(String(t||'').trim());if(!m)return 0;var h=Number(m[1])%12;if(/pm/i.test(m[3]))h+=12;return h*60+Number(m[2])}
+function slotsFor(ds){var w=parseD(ds).getDay();if(w>=1&&w<=4)return ['10:00 AM','1:00 PM'];if(w===5)return ['10:00 AM'];return []}
+function num(v){return Number(v)||0}
+function fmtN(v){return num(v).toLocaleString('en-US')}
+function getPath(o,p){return p.split('.').reduce(function(a,k){return a==null?a:a[k]},o)}
+function nest(p,v){var parts=p.split('.'),o={},c=o;for(var i=0;i<parts.length-1;i++){c[parts[i]]={};c=c[parts[i]]}c[parts[parts.length-1]]=v;return o}
+function safeUrl(u){u=String(u||'').trim();return /^https:\/\//i.test(u)?u:''}
+function clean(s){return String(s).replace(/\s*[–—]\s*/g,', ').replace(/(\S)-(\S)/g,'$1 $2').replace(/^\s*-\s+/gm,'')}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},4200)}
+
+/* ---------- derived data ---------- */
+function derive(){
+  D={sendsBy:{},postsBy:{},notesBy:{},imgsBy:{},lmap:{}};
+  state.listings.forEach(function(l){D.lmap[l.id]=l});
+  function push(m,k,x){(m[k]||(m[k]=[])).push(x)}
+  state.sends.forEach(function(s){push(D.sendsBy,s.listingId,s)});
+  state.posts.forEach(function(p){push(D.postsBy,p.listingId,p)});
+  state.notes.forEach(function(n){push(D.notesBy,n.listingId,n)});
+  state.images.forEach(function(i){push(D.imgsBy,i.listingId,i)});
+  Object.keys(D.sendsBy).forEach(function(k){D.sendsBy[k].sort(cmpSend)});
+  Object.keys(D.postsBy).forEach(function(k){D.postsBy[k].sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''))||num(b.at)-num(a.at)})});
+  Object.keys(D.notesBy).forEach(function(k){D.notesBy[k].sort(function(a,b){return String(b.at).localeCompare(String(a.at))})});
+  Object.keys(D.imgsBy).forEach(function(k){D.imgsBy[k].sort(function(a,b){return num(a.at)-num(b.at)})});
+}
+function cmpSend(a,b){return String(a.date).localeCompare(String(b.date))||slotMin(a.slot)-slotMin(b.slot)}
+function sendsOf(id){return D.sendsBy[id]||[]}
+function nextSend(id){var t=today();return sendsOf(id).filter(function(s){return s.date>=t})[0]}
+function lastDone(id){var t=today(),a=sendsOf(id).filter(function(s){return s.date<=t&&s.status==='Complete'});return a[a.length-1]}
+function pastDue(id){var t=today();return sendsOf(id).filter(function(s){return s.date<t&&s.status!=='Complete'})}
+function reviewReasons(l){
+  var r=[];
+  PLAT.forEach(function(p){if(getPath(l,'platforms.'+p[0])==='Needs Review')r.push(p[1]+' is marked Needs Review')});
+  if(String(l.issue||'').trim())r.push(String(l.issue).trim());
+  var n=sendsOf(l.id).filter(function(s){return s.status==='Needs Review'}).length;
+  if(n)r.push(n+' scheduled send'+(n===1?'':'s')+' marked Needs Review');
+  return r;
+}
+function missingOf(l){
+  var m=[];
+  if(!String(l.address||'').trim())m.push('street address');
+  if(!String(l.size||'').trim())m.push('size');
+  if(!String(l.broker||'').trim())m.push('broker');
+  if(!String(l.description||'').trim())m.push('description');
+  return m;
+}
+function leahCount(id){return (D.postsBy[id]||[]).filter(function(p){return p.status==='Ready for Leah'}).length}
+function flagsOf(l){
+  var avail=(l.status||'Available')==='Available';
+  return {review:reviewReasons(l),noSend:avail&&!nextSend(l.id),past:pastDue(l.id),missing:missingOf(l),leah:leahCount(l.id)};
+}
+function platDone(l){
+  var ok=['wix','crexi','costar'].every(function(k){var v=getPath(l,'platforms.'+k);return v==='Complete'||v==='Not Applicable'});
+  return ok&&!!nextSend(l.id);
+}
+function pillFor(v){return v==='Complete'||v==='Available'||v==='Posted'?'p-ok':v==='Needs Review'||v==='Under Contract'||v==='Ready for Leah'?'p-warn':v==='In Progress'||v==='Leased'||v==='Scheduled'||v==='Scheduled in Content 360'?'p-info':v==='Sold'?'p-info':''}
+
+/* ---------- writes ---------- */
+function queue(path,fn){var p=(queues[path]||Promise.resolve()).then(fn,fn).catch(function(e){toast('Could not save that change. '+((e&&e.code)||'')); });queues[path]=p;return p}
+function patch(coll,id,obj){if(!db||!state.canWrite)return Promise.resolve();return queue(coll+'/'+id,function(){return db.doc(coll+'/'+id).update(obj)})}
+function patchListing(id,path,v){var o=nest(path,v);o.updatedAt=Date.now();if(path.indexOf('stats.')===0)o.stats.updated=today();return patch('listings',id,o)}
+function newId(coll){return db.collection(coll).doc().id}
+
+/* ---------- boot ---------- */
+async function boot(){
+  try{ui.sel=localStorage.getItem('kowit.sel')}catch(e){}
+  var h=(location.hash||'').replace('#','');if(['today','tracker','emailcal','listings','social'].indexOf(h)>=0)ui.view=h;
+  var c=window.claude;
+  if(!c||!c.use){state.dbNull=true;state.ready=true;renderApp();return}
+  var got=await Promise.all(['db','user','assets','sample'].map(function(n){return c.use(n).catch(function(){return null})}));
+  db=got[0];var user=got[1];state.assets=got[2];state.sample=got[3];
+  if(user){
+    try{var cw=await user.can('data.write');state.canWrite=cw!==false}catch(e){}
+    try{state.uid=await user.id()}catch(e){}
+    state.user=user;
+  }
+  if(!db){state.dbNull=true;state.ready=true;renderApp();return}
+  var timer=setTimeout(function(){state.slow=true;state.ready=true;renderApp()},10000);
+  COLS.forEach(function(name){
+    db.collection(name).onSnapshot(function(snap){
+      state[name]=snap.docs.map(function(d){var x=Object.assign({},d.data()||{});x.id=d.id;return x});
+      state.loaded[name]=true;
+      if(COLS.every(function(k){return state.loaded[k]})){clearTimeout(timer);state.slow=false;state.ready=true}
+      derive();
+      if(name==='notes')loadNames();
+      scheduleRender();
+    },function(err){state.err=(err&&err.code)||'error';state.ready=true;scheduleRender()});
+  });
+  renderApp();
+}
+async function loadNames(){
+  if(!state.user)return;
+  var ids=[];state.notes.forEach(function(n){if(n.by&&ids.indexOf(n.by)<0&&!state.names[n.by])ids.push(n.by)});
+  if(!ids.length)return;
+  try{var ps=await state.user.profiles(ids);ids.forEach(function(i){state.names[i]=(ps[i]&&ps[i].name)||'Team member'});scheduleRender()}catch(e){}
+}
+function scheduleRender(){
+  var a=document.activeElement;
+  if(a&&a.matches&&a.matches('#app input,#app textarea,#app select')&&a.id!=='q'&&a.id!=='tq'){dirty=true;return}
+  renderApp();
+}
+document.addEventListener('focusout',function(){setTimeout(function(){if(dirty){var a=document.activeElement;if(!(a&&a.matches&&a.matches('#app input,#app textarea,#app select'))){dirty=false;renderApp()}}},60)});
+
+/* ---------- rendering ---------- */
+function counts(){
+  var rev=0,leah=state.posts.filter(function(p){return p.status==='Ready for Leah'}).length,past=0;
+  state.listings.forEach(function(l){if(reviewReasons(l).length)rev++});
+  var t=today();state.sends.forEach(function(s){if(s.date<t&&s.status!=='Complete')past++});
+  return {rev:rev,leah:leah,past:past};
+}
+function renderNav(){
+  var c=counts();
+  var items=[['today','Today',0],['tracker','Tracker',0],['emailcal','Email Calendar',0],['listings','Listings',0],['social','Social Queue',c.leah]];
+  $('#nav').innerHTML=items.map(function(i){return '<button type="button" data-act="view" data-v="'+i[0]+'"'+(ui.view===i[0]?' aria-current="page"':'')+'>'+i[1]+(i[2]?'<span class="badge">'+i[2]+'</span>':'')+'</button>'}).join('');
+}
+
+var pdfDocs={};
+function mountPdfs(){
+  var boxes=document.querySelectorAll('.pdfview[data-pdf]:not([data-done])');
+  Array.prototype.forEach.call(boxes,function(box){
+    box.setAttribute('data-done','1');
+    var id=box.getAttribute('data-pdf');
+    function fail(){box.innerHTML='<div class="pdfmsg">The PDF could not be shown here. Use the Canva link below to open the live flyer.</div>'}
+    try{
+      if(!window.pdfjsLib){fail();return}
+      var load=pdfDocs[id]||(pdfDocs[id]=fetch('_blob/'+id).then(function(r){if(!r.ok)throw new Error('http');return r.arrayBuffer()}).then(function(b){return window.pdfjsLib.getDocument({data:b}).promise}));
+      load.then(function(doc){
+        box.innerHTML='';
+        var chain=Promise.resolve();
+        for(var n=1;n<=doc.numPages;n++)(function(n){chain=chain.then(function(){
+          if(!document.body.contains(box))return;
+          return doc.getPage(n).then(function(pg){
+            var vp=pg.getViewport({scale:1.6}),c=document.createElement('canvas');
+            c.width=vp.width;c.height=vp.height;
+            var lab=document.createElement('p');lab.className='pgno';lab.textContent='Page '+n+' of '+doc.numPages;
+            box.appendChild(lab);box.appendChild(c);
+            return pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+          });
+        })})(n);
+        return chain;
+      }).catch(function(){delete pdfDocs[id];if(document.body.contains(box))fail()});
+    }catch(e){fail()}
+  });
+}
+function renderApp(){
+  var app=$('#app');
+  var act=document.activeElement,fid=act&&act.id,s0=null,e0=null;
+  if(fid&&act.selectionStart!=null){s0=act.selectionStart;e0=act.selectionEnd}
+  var rl=app.querySelector('.rail-list'),rs=rl?rl.scrollTop:0;
+  var html;
+  if(state.dbNull)html='<div class="card"><div class="empty"><b>Sign in to open the hub</b><span>This page keeps the listings in a shared store, and it only opens for people signed in to Claude with access to it.</span></div></div>';
+  else if(!state.ready)html='<div class="empty"><b>Loading the listings</b><span>One moment.</span></div>';
+  else if(ui.view==='today')html=todayView();
+  else if(ui.view==='tracker')html=trackerView();
+    else if(ui.view==='emailcal')html=emcView();
+  else if(ui.view==='listings')html=listingsView();
+  else if(ui.view==='social')html=socialView();
+  else html=todayView();
+  if(state.slow)html='<div class="callout" style="margin-bottom:12px">The shared store has not answered yet. What you see may be out of date.</div>'+html;
+  if(state.err)html='<div class="callout" style="margin-bottom:12px">Some data could not be loaded ('+esc(state.err)+'). Reload the page to try again.</div>'+html;
+  if(state.ready&&!state.dbNull)html+='<div style="margin:28px 0 8px"><button type="button" class="btn small ghost" data-act="exportAll">Export all hub data</button></div>';
+  app.innerHTML=html;
+  renderNav();
+  mountPdfs();
+  var nl=app.querySelector('.rail-list');if(nl)nl.scrollTop=rs;
+  if(fid){var el=document.getElementById(fid);if(el){el.focus();try{if(s0!=null)el.setSelectionRange(s0,e0)}catch(e){}}}
+}
+
+/* listings view */
+function filtered(){
+  var q=ui.q.trim().toLowerCase();
+  var arr=state.listings.filter(function(l){
+    if(ui.fStatus&&(l.status||'Available')!==ui.fStatus)return false;
+    if(ui.fType&&l.type!==ui.fType)return false;
+    if(ui.fBroker&&String(l.broker||'').indexOf(ui.fBroker)<0)return false;
+    if(ui.fCounty&&l.county!==ui.fCounty)return false;
+    if(q){var hay=[l.name,l.address,l.city,l.county,l.broker,l.type,l.zoning,l.description,l.closedWith].join(' ').toLowerCase();if(hay.indexOf(q)<0)return false}
+    if(ui.fFlag){var f=flagsOf(l);
+      if(ui.fFlag==='review'&&!f.review.length)return false;
+      if(ui.fFlag==='noSend'&&!f.noSend)return false;
+      if(ui.fFlag==='past'&&!f.past.length)return false;
+      if(ui.fFlag==='missing'&&!f.missing.length)return false;
+      if(ui.fFlag==='leah'&&!f.leah)return false}
+    return true});
+  arr.sort(function(a,b){
+    if(ui.sort==='broker')return String(a.broker||'~').localeCompare(String(b.broker||'~'))||String(a.name).localeCompare(String(b.name));
+    if(ui.sort==='attention'){var fa=flagsOf(a),fb=flagsOf(b);var sa=fa.review.length*3+fa.past.length+fa.missing.length,sb=fb.review.length*3+fb.past.length+fb.missing.length;return sb-sa||String(a.name).localeCompare(String(b.name))}
+    return String(a.name||'').localeCompare(String(b.name||''))});
+  return arr;
+}
+function selOf(list){
+  var l=D.lmap[ui.sel];
+  if(!l&&!ui.mobileDetail&&window.matchMedia&&window.matchMedia('(min-width:901px)').matches&&list.length){l=list[0];ui.sel=l.id}
+  return l||null;
+}
+function listingsView(){
+  var list=filtered(),sel=selOf(list);
+  var counties=Object.keys(state.listings.reduce(function(o,l){if(l.county)o[l.county]=1;return o},{})).sort();
+  var brokers=BROKERS.slice();
+  var rail='<aside class="rail"><div class="rail-head">'
+    +'<div class="row-flex" style="justify-content:space-between"><b>'+list.length+' of '+state.listings.length+' properties</b>'+(state.canWrite?'<button type="button" class="btn small" data-act="addOpen">Add property</button>':'')+'</div>'
+    +(ui.addOpen?addPanel():'')
+    +'<input id="q" type="search" placeholder="Search name, address, city, county, broker" value="'+esc(ui.q)+'" aria-label="Search properties">'
+    +'<div class="rail-row"><select data-f="fStatus" aria-label="Filter by status"><option value="">All statuses</option>'+STATUSES.map(function(s){return opt(s,ui.fStatus)}).join('')+'</select>'
+    +'<select data-f="fType" aria-label="Filter by type"><option value="">All types</option>'+TYPES.map(function(s){return opt(s,ui.fType)}).join('')+'</select></div>'
+    +'<div class="rail-row"><select data-f="fBroker" aria-label="Filter by broker"><option value="">All brokers</option>'+brokers.map(function(s){return opt(s,ui.fBroker)}).join('')+'</select>'
+    +'<select data-f="fCounty" aria-label="Filter by county"><option value="">All counties</option>'+counties.map(function(s){return opt(s,ui.fCounty)}).join('')+'</select></div>'
+    +'<div class="rail-row"><select data-f="sort" aria-label="Sort"><option value="name"'+(ui.sort==='name'?' selected':'')+'>Sort by name</option><option value="broker"'+(ui.sort==='broker'?' selected':'')+'>Sort by broker</option></select></div>'
+    +'</div><div class="rail-list">'+(list.length?list.map(function(l){return railItem(l,sel)}).join(''):'<div class="empty"><b>'+(state.listings.length?'No properties match':'No properties yet')+'</b><span>'+(state.listings.length?'Clear a filter or search to see more.':'Add the first property with the Add property button.')+'</span></div>')+'</div></aside>';
+  var det='<section class="detail">'+(sel?detail(sel):'<div class="card"><div class="empty"><b>Select a property</b><span>Its details, broker, Mailchimp campaign and subject, and flyer PDF open here.</span></div></div>')+'</section>';
+  return '<div class="pagehead"><div><h2>Listings</h2><p class="muted">The property database: address, city, county, broker, description, Mailchimp campaign and subject, and the current flyer PDF.</p></div></div><div class="split'+(ui.mobileDetail&&sel?' show-detail':'')+'">'+rail+det+'</div>';
+}
+function opt(v,cur){return '<option'+(v===cur?' selected':'')+'>'+esc(v)+'</option>'}
+function railItem(l,sel){
+  var ns=nextSend(l.id);
+  var line=[l.city,l.county?l.county+' County':''].filter(Boolean).join(', ');
+  var sub2=[l.type,l.broker].filter(Boolean).join('. ');
+  var sendTxt=ns?'Next email '+fmtD(ns.date,{month:'short',day:'numeric'}):'';
+  return '<button type="button" class="item" data-act="sel" data-id="'+esc(l.id)+'" aria-current="'+(sel&&sel.id===l.id)+'">'
+    +'<span class="nm">'+esc(l.name||'Untitled listing')+'</span>'
+    +'<span class="sub">'+esc(line)+'</span>'
+    +(sub2?'<span class="sub">'+esc(sub2)+'</span>':'')
+    +'<span class="row-flex"><span class="pill '+pillFor(l.status||'Available')+'">'+esc(l.status||'Available')+'</span>'
+    +(l.flyerAsset?'<span class="pill p-info">PDF saved</span>':'')
+    +(sendTxt?'<span class="muted">'+esc(sendTxt)+'</span>':'')+'</span></button>';
+}
+function addPanel(){
+  var d=ui.addDraft;
+  return '<div class="rowcard"><b>New listing</b>'
+   +'<label class="field"><span>Property name</span><input data-d="add.name" value="'+esc(d.name||'')+'"></label>'
+   +'<div class="rail-row"><label class="field"><span>Type</span><select data-d="add.type">'+TYPES.map(function(t){return opt(t,d.type||'Retail')}).join('')+'</select></label>'
+   +'<label class="field"><span>Broker</span><input list="brokerList" data-d="add.broker" value="'+esc(d.broker||'')+'"></label></div>'
+   +'<div class="rail-row"><label class="field"><span>Street address</span><input data-d="add.address" value="'+esc(d.address||'')+'"></label>'
+   +'<label class="field"><span>City</span><input data-d="add.city" value="'+esc(d.city||'')+'"></label></div>'
+   +'<div class="row-flex"><button type="button" class="btn small" data-act="addSave">Add listing</button><button type="button" class="btn small ghost" data-act="addClose">Cancel</button></div></div>';
+}
+
+/* listing detail */
+function detail(l){
+  var back={today:'Today',tracker:'Tracker',emailcal:'Email Calendar',social:'Social Queue'}[ui.backTo]||'';
+  var head=(back?'<button type="button" class="btn small" style="justify-self:start" data-act="backTo">Back to '+esc(back)+'</button>':'')
+   +'<button type="button" class="btn ghost small backbtn" data-act="back">Back to listings</button>'
+   +'<div class="card hdr"><div class="row-flex"><span class="pill '+pillFor(l.status||'Available')+'">'+esc(l.status||'Available')+'</span><span class="pill">'+esc(l.type||'Other')+'</span></div>'
+   +'<h2>'+esc(l.name||'Untitled listing')+'</h2>'
+   +'<div class="facts">'
+   +(l.address?'<span><b>Address</b> '+esc(l.address)+'</span>':'')
+   +(l.city?'<span><b>City</b> '+esc(l.city)+'</span>':'')
+   +(l.county?'<span><b>County</b> '+esc(l.county)+'</span>':'')
+   +(l.broker?'<span><b>Broker</b> '+esc(l.broker)+'</span>':'')
+   +(l.size?'<span><b>Size</b> '+esc(l.size)+'</span>':'')
+   +(l.price?'<span><b>Price or rate</b> '+esc(l.price)+'</span>':'')
+   +'</div></div>';
+  var tabs=[['overview','Property details'],['mail','Mailchimp sends'],['media','Photos'],['notes','Notes']];
+  var tabHtml='<div class="tabs" role="tablist">'+tabs.map(function(t){return '<button type="button" role="tab" data-act="tab" data-t="'+t[0]+'" aria-selected="'+(ui.tab===t[0])+'">'+t[1]+(t[0]==='notes'&&(D.notesBy[l.id]||[]).length?' ('+D.notesBy[l.id].length+')':'')+'</button>'}).join('')+'</div>';
+  var body=ui.tab==='media'?mediaTab(l):ui.tab==='mail'?mailTab(l):ui.tab==='notes'?notesTab(l):overviewTab(l);
+  return head+tabHtml+body+'<datalist id="brokerList">'+brokerOpts()+'</datalist>';
+}
+function brokerOpts(){var s={};BROKERS.forEach(function(b){s[b]=1});return Object.keys(s).map(function(b){return '<option value="'+esc(b)+'">'}).join('')}
+function dis(){return state.canWrite?'':' disabled'}
+function fText(l,key,label,o){
+  o=o||{};var v=getPath(l,key);v=v==null?'':v;
+  if(o.area)return '<label class="field wide"><span>'+label+'</span><textarea rows="'+(o.rows||3)+'" data-l="'+key+'"'+dis()+'>'+esc(v)+'</textarea></label>';
+  if(o.opts)return '<label class="field"><span>'+label+'</span><select data-l="'+key+'"'+dis()+'>'+(o.blank?'<option value="">Not set</option>':'')+o.opts.map(function(x){return opt(x,v)}).join('')+'</select></label>';
+  return '<label class="field"><span>'+label+'</span><input type="'+(o.type||'text')+'"'+(o.num?' inputmode="numeric"':'')+(o.list?' list="'+o.list+'"':'')+' data-l="'+key+'"'+(o.num?' data-n="1"':'')+' value="'+esc(v)+'"'+dis()+'></label>';
+}
+function mcInfo(l){
+  var all=sendsOf(l.id),t=today();
+  var up=all.filter(function(x){return x.date>=t}),past=all.filter(function(x){return x.date<t});
+  var ref=up[0]||past[past.length-1]||null;
+  var camp='',subj='',aud='';
+  var pool=up.concat(past.slice().reverse());
+  pool.forEach(function(x){if(!camp&&x.campaign)camp=x.campaign;if(!subj&&x.subject)subj=x.subject;if(!aud&&x.audience)aud=x.audience});
+  return {next:up[0]||null,last:lastDone(l.id)||null,upN:up.length,camp:camp,subj:subj,aud:aud};
+}
+function flyerCard(l){
+  var link=safeUrl(l.flyerLink),a=state.assets,ty=String(l.flyerType||'');
+  var viewer='';
+  if(l.flyerAsset&&ty.indexOf('image/')===0)viewer='<img class="flyerimg" src="_blob/'+esc(l.flyerAsset)+'" alt="Current flyer for '+esc(l.name)+'">';
+  else if(l.flyerAsset)viewer='<div class="pdfview" data-pdf="'+esc(l.flyerAsset)+'" role="document" aria-label="Current flyer PDF for '+esc(l.name)+'"><div class="pdfmsg">Loading flyer...</div></div>';
+  else viewer='<div class="callout">No PDF copy is saved on this page yet.'+(a&&state.canWrite?' Add the current PDF with the button below.':'')+(link?' The Canva link below opens the live flyer.':'')+'</div>';
+  return '<div class="card"><div class="rowhead"><h3>Current flyer PDF</h3>'+(l.flyerUpdated?'<span class="muted">Updated '+esc(fmtD(l.flyerUpdated))+'</span>':'')+'</div>'
+   +(l.flyerName?'<div class="facts"><span><b>Flyer name</b> '+esc(l.flyerName)+'</span></div>':'')
+   +viewer
+   +'<div class="row-flex">'+(link?'<a class="btn small ghost" href="'+esc(link)+'" target="_blank" rel="noopener">Open flyer in Canva</a>':'')
+   +(a&&state.canWrite?'<label class="btn small ghost" for="flyerFile">'+(ui.busy==='flyer'?'Uploading':(l.flyerAsset?'Replace PDF':'Add PDF'))+'</label><input id="flyerFile" type="file" accept="application/pdf,image/png,image/jpeg" hidden>':'')+'</div>'
+   +(a&&state.canWrite?'<span class="muted">PDF, PNG or JPG, up to 20 MB. Replace it whenever a new flyer is approved.</span>':'<p class="note-line">Uploading files needs Editor access to this page.</p>')
+   +'<div class="grid">'+fText(l,'flyerName','Exact flyer name')+fText(l,'flyerLink','Canva or Drive link (https)')+'</div></div>';
+}
+function overviewTab(l){
+  var m=mcInfo(l);
+  var info='<div class="card"><div class="rowhead"><h3>Property information</h3><span class="muted">Edits save as you go</span></div><div class="grid">'
+   +fText(l,'name','Property name')+fText(l,'address','Street address')+fText(l,'city','City')+fText(l,'county','County')
+   +fText(l,'type','Type',{opts:TYPES})+fText(l,'status','Listing status',{opts:STATUSES})+fText(l,'size','Size')+fText(l,'price','Asking price or lease rate')
+   +fText(l,'zoning','Zoning')+fText(l,'broker','Listing broker',{list:'brokerList'})+fText(l,'brokerContact','Broker phone and email')+fText(l,'owner','Owner or seller')
+   +fText(l,'description','Description',{area:1,rows:6})+fText(l,'highlights','Highlights',{area:1,rows:3})
+   +'</div></div>';
+  var mc='<div class="card"><div class="rowhead"><h3>Mailchimp</h3><button type="button" class="btn small ghost" data-act="tab" data-t="mail">All sends for this property</button></div><div class="facts">'
+   +'<span><b>Campaign name</b> '+(m.camp?esc(m.camp):'<span class="muted">Not set yet</span>')+'</span>'
+   +'<span><b>Subject line</b> '+(m.subj?esc(m.subj):'<span class="muted">No subject line yet</span>')+'</span>'
+   +(m.aud?'<span><b>Audience</b> '+esc(m.aud)+'</span>':'')
+   +'<span><b>Next email</b> '+(m.next?esc(fmtD(m.next.date,{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' at '+(m.next.slot||'')+' ('+m.next.status+')'):'<span class="muted">None scheduled</span>')+'</span>'
+   +(m.last?'<span><b>Last sent</b> '+esc(fmtD(m.last.date,{month:'short',day:'numeric',year:'numeric'}))+'</span>':'')
+   +'<span><b>Upcoming emails</b> '+m.upN+'</span></div>'
+   +'<p class="note-line">The campaign name and subject line come from this property\'s sends. Change them on the Mailchimp sends tab.</p></div>';
+  var rm=state.canWrite?'<div class="card"><h3>Remove this property</h3><p class="note-line">Removes the property with its sends, posts, notes and photos from the hub. This cannot be undone.</p><div><button type="button" class="btn danger small" data-act="listDel">'+(ui.confirm==='listDel'?'Click again to remove for good':'Remove property')+'</button></div></div>':'';
+  return info+mc+flyerCard(l)+rm;
+}
+
+/* media tab */
+function mediaTab(l){
+  var imgs=D.imgsBy[l.id]||[],a=state.assets;
+  var photos='<div class="card"><div class="rowhead"><h3>Property photos</h3><span class="muted">'+imgs.length+' photo'+(imgs.length===1?'':'s')+'</span></div>'
+   +(imgs.length?'<div class="photos">'+imgs.map(function(i){return '<div class="photo"><img loading="lazy" src="_blob/'+esc(i.assetId)+'" alt="'+esc(i.caption||'Property photo')+'"><input data-c="images" data-id="'+esc(i.id)+'" data-k="caption" value="'+esc(i.caption||'')+'" placeholder="Caption"'+dis()+'>'+(state.canWrite?'<button type="button" class="btn small danger" data-act="imgDel" data-id="'+esc(i.id)+'">'+(ui.confirm==='img'+i.id?'Confirm remove':'Remove')+'</button>':'')+'</div>'}).join('')+'</div>':'<div class="empty"><b>No photos yet</b><span>Add exterior, interior and aerial photos so they live with the listing.</span></div>')
+   +(a&&state.canWrite?'<div class="row-flex"><label class="btn small" for="photoFile">'+(ui.busy==='photos'?'Uploading':'Add photos')+'</label><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></div>':'')+'</div>';
+  return photos;
+}
+
+/* mailchimp tab */
+function ensureSend(listingId){
+  if(!ui.sendDraft){var o=nextOpen();var l=D.lmap[listingId];ui.sendDraft={listingId:listingId||'',date:o.date,slot:o.slot,campaign:l?l.name:'',subject:'',audience:'',status:'Not Started',notes:''}}
+  if(listingId&&!ui.sendDraft.listingId)ui.sendDraft.listingId=listingId;
+}
+function nextOpen(from){
+  var taken={};state.sends.forEach(function(s){taken[s.date+'|'+s.slot]=1});
+  var d=from||today(),now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  for(var i=0;i<200;i++){var ds=addDays(d,i);var sl=slotsFor(ds);for(var k=0;k<sl.length;k++){if(ds===today()&&slotMin(sl[k])<=nm)continue;if(!taken[ds+'|'+sl[k]])return {date:ds,slot:sl[k]}}}
+  return {date:today(),slot:'10:00 AM'};
+}
+function sendForm(fixed){
+  ensureSend(fixed?fixed.id:'');var d=ui.sendDraft;
+  var aud={};state.sends.forEach(function(s){if(s.audience)aud[s.audience]=1});
+  var clash=state.sends.filter(function(s){return s.date===d.date&&s.slot===d.slot&&s.status!=='Complete'}).length;
+  return '<div class="card"><h3>Schedule a send</h3><p class="note-line">Mailchimp still sends the email. This log keeps the rotation visible next to each listing. Reuse the last approved campaign, with the same audience, sender, day and time.</p><div class="grid">'
+   +(fixed?'':'<label class="field wide"><span>Listing</span><select data-d="send.listingId"><option value="">Select a listing</option>'+state.listings.slice().sort(function(a,b){return String(a.name).localeCompare(String(b.name))}).map(function(l){return '<option value="'+esc(l.id)+'"'+(l.id===d.listingId?' selected':'')+'>'+esc(l.name)+'</option>'}).join('')+'</select></label>')
+   +'<label class="field"><span>Send date</span><input type="date" data-d="send.date" value="'+esc(d.date)+'"></label>'
+   +'<label class="field"><span>Send time</span><input list="slotList" data-d="send.slot" value="'+esc(d.slot)+'"></label>'
+   +'<label class="field"><span>Status</span><select data-d="send.status">'+SEND_STATUS.map(function(s){return opt(s,d.status)}).join('')+'</select></label>'
+   +'<label class="field wide"><span>Mailchimp campaign name</span><input data-d="send.campaign" value="'+esc(d.campaign)+'"></label>'
+   +'<label class="field wide"><span>Subject line</span><input data-d="send.subject" value="'+esc(d.subject)+'"></label>'
+   +'<label class="field"><span>Audience</span><input list="audList" data-d="send.audience" value="'+esc(d.audience)+'"></label>'
+   +'<label class="field"><span>Notes</span><input data-d="send.notes" value="'+esc(d.notes)+'"></label></div>'
+   +(clash?'<p class="note-line">Another send already uses this day and time.</p>':'')
+   +(ui.subjectIdeas.length?'<div class="row-flex">'+ui.subjectIdeas.map(function(s,i){return '<button type="button" class="btn small ghost" data-act="subjPick" data-i="'+i+'">'+esc(s)+'</button>'}).join('')+'</div>':'')
+   +'<div class="row-flex"><button type="button" class="btn" data-act="sendAdd"'+dis()+'>Add to schedule</button>'+(state.sample?'<button type="button" class="btn ghost" data-act="subjIdeas"'+(ui.busy==='subj'?' disabled':'')+'>'+(ui.busy==='subj'?'Thinking':'Suggest subject lines')+'</button>':'')+'</div>'
+   +'<datalist id="slotList"><option value="10:00 AM"><option value="1:00 PM"></datalist><datalist id="audList">'+Object.keys(aud).map(function(a){return '<option value="'+esc(a)+'">'}).join('')+'</datalist></div>';
+}
+function sendRow(s,showListing){
+  var l=D.lmap[s.listingId];
+  return '<div class="rowcard"><div class="rowhead"><div class="sendline">'+(showListing?'<button type="button" class="l" data-act="openListing" data-id="'+esc(s.listingId)+'" data-t="mail">'+esc(l?l.name:'Unknown listing')+'</button>':'')+'<span class="pill '+pillFor(s.status)+'">'+esc(s.status)+'</span><span class="muted">'+esc(fmtD(s.date,{weekday:'short',month:'short',day:'numeric',year:'numeric'}))+' at '+esc(s.slot||'')+'</span></div>'
+   +(state.canWrite?'<button type="button" class="btn small danger" data-act="rowDel" data-c="sends" data-id="'+esc(s.id)+'">'+(ui.confirm==='sends'+s.id?'Confirm remove':'Remove')+'</button>':'')+'</div>'
+   +'<div class="grid">'
+   +cell('sends',s,'date','Date',{type:'date'})+cell('sends',s,'slot','Time',{})
+   +cell('sends',s,'status','Status',{opts:SEND_STATUS})
+   +cell('sends',s,'campaign','Campaign name',{})+cell('sends',s,'subject','Subject line',{})
+   +cell('sends',s,'opens','Opens',{type:'number',n:1})+cell('sends',s,'clicks','Clicks',{type:'number',n:1})
+   +cell('sends',s,'notes','Notes',{})+'</div></div>';
+}
+function cell(coll,row,k,label,o){
+  var v=row[k];v=v==null?'':v;
+  if(o.opts)return '<label class="field"><span>'+label+'</span><select data-c="'+coll+'" data-id="'+esc(row.id)+'" data-k="'+k+'"'+dis()+'>'+o.opts.map(function(x){return opt(x,v)}).join('')+'</select></label>';
+  if(o.area)return '<label class="field wide"><span>'+label+'</span><textarea rows="'+(o.rows||4)+'" data-c="'+coll+'" data-id="'+esc(row.id)+'" data-k="'+k+'"'+dis()+'>'+esc(v)+'</textarea></label>';
+  return '<label class="field"><span>'+label+'</span><input type="'+(o.type||'text')+'" data-c="'+coll+'" data-id="'+esc(row.id)+'" data-k="'+k+'"'+(o.n?' data-n="1"':'')+' value="'+esc(v)+'"'+dis()+'></label>';
+}
+function mailTab(l){
+  var all=sendsOf(l.id),t=today();
+  var up=all.filter(function(s){return s.date>=t}),past=all.filter(function(s){return s.date<t}).reverse();
+  var shown=ui.showAllSends?past:past.slice(0,6);
+  var pd=pastDue(l.id);
+  return '<div class="card"><div class="rowhead"><h3>Send schedule</h3><span class="muted">'+up.length+' upcoming, '+past.length+' past</span></div>'
+   +(pd.length?'<div class="callout"><b>'+pd.length+' past send'+(pd.length===1?' is':'s are')+' not marked Complete.</b> Update the status below once Mailchimp shows it went out.</div>':'')
+   +(up.length?'<div class="list">'+up.map(function(s){return sendRow(s,false)}).join('')+'</div>':'<div class="empty"><b>Nothing scheduled</b><span>Add the next send below.</span></div>')+'</div>'
+   +(state.canWrite?sendForm(l):'')
+   +(past.length?'<div class="card"><h3>Send history</h3><div class="list">'+shown.map(function(s){return sendRow(s,false)}).join('')+'</div>'+(past.length>6?'<div><button type="button" class="btn small ghost" data-act="toggleSends">'+(ui.showAllSends?'Show fewer':'Show all '+past.length)+'</button></div>':'')+'</div>':'');
+}
+
+/* social */
+function ensurePost(listingId){
+  if(!ui.postDraft)ui.postDraft={listingId:listingId||'',channel:CHANNELS[0],kind:KINDS[0],date:today(),time:'9:00 AM',copy:''};
+  if(listingId&&!ui.postDraft.listingId)ui.postDraft.listingId=listingId;
+}
+function postForm(l){
+  ensurePost(l.id);var d=ui.postDraft;
+  return '<div class="card"><h3>New social post</h3><p class="note-line">Write or draft the post here, then send it to Leah. Leah schedules it in Content 360 and marks it Scheduled, then Posted.</p><div class="grid">'
+   +'<label class="field"><span>Channel</span><select data-d="post.channel">'+CHANNELS.map(function(c){return opt(c,d.channel)}).join('')+'</select></label>'
+   +'<label class="field"><span>Post type</span><select data-d="post.kind">'+KINDS.map(function(c){return opt(c,d.kind)}).join('')+'</select></label>'
+   +'<label class="field"><span>Date</span><input type="date" data-d="post.date" value="'+esc(d.date)+'"></label>'
+   +'<label class="field"><span>Time</span><input data-d="post.time" value="'+esc(d.time)+'"></label>'
+   +'<label class="field wide"><span>Post copy</span><textarea id="postCopy" rows="7" data-d="post.copy">'+esc(d.copy)+'</textarea></label></div>'
+   +(state.assets&&state.canWrite?'<div class="row-flex">'+(d.imageAsset?'<div class="socimg"><img src="_blob/'+esc(d.imageAsset)+'" alt="Graphic added to this post"></div>':'')+'<label class="btn small ghost" for="socImgNew">'+(ui.busy==='imgnew'?'Uploading...':(d.imageAsset?'Replace graphic':'Upload graphic'))+'</label><input id="socImgNew" type="file" accept="image/png,image/jpeg,image/webp,video/mp4" hidden><span class="muted">PNG, JPG, WEBP or MP4, up to 20 MB</span></div>':'')
+   +'<div class="row-flex"><button type="button" class="btn" data-act="postSave" data-s="Ready for Leah"'+dis()+'>Send to Leah</button><button type="button" class="btn ghost" data-act="postSave" data-s="Draft"'+dis()+'>Save as draft</button>'
+   +(state.sample?(ui.busy==='draft'?'<button type="button" class="btn ghost" data-act="postStop">Stop</button>':'<button type="button" class="btn ghost" data-act="postAI">Draft with Claude</button>'):'')+'</div></div>';
+}
+function postRow(p,showListing){
+  var l=D.lmap[p.listingId];
+  return '<div class="rowcard"><div class="rowhead"><div class="sendline">'+(showListing?'<button type="button" class="l" data-act="openListing" data-id="'+esc(p.listingId)+'" data-t="social">'+esc(l?l.name:'Unknown listing')+'</button>':'')+'<span class="pill">'+esc(p.channel)+'</span><span class="pill '+pillFor(p.status)+'">'+esc(p.status)+'</span><span class="muted">'+esc(p.kind||'')+'</span></div>'
+   +'<div class="row-flex"><button type="button" class="btn small ghost" data-act="postCopy" data-id="'+esc(p.id)+'">Copy text</button>'+(state.canWrite?'<button type="button" class="btn small danger" data-act="rowDel" data-c="posts" data-id="'+esc(p.id)+'">'+(ui.confirm==='posts'+p.id?'Confirm remove':'Remove')+'</button>':'')+'</div></div>'
+   +'<div class="grid">'+cell('posts',p,'status','Status',{opts:POST_STATUS})+cell('posts',p,'channel','Channel',{opts:CHANNELS})+cell('posts',p,'date','Date',{type:'date'})+cell('posts',p,'time','Time',{})+'</div>'
+   +'<div class="grid">'+cell('posts',p,'copy','Post copy',{area:1,rows:5,id:1})+'</div>'
+   +(p.status==='Posted'?'<div class="grid g3">'+cell('posts',p,'views','Views',{type:'number',n:1})+cell('posts',p,'likes','Likes',{type:'number',n:1})+cell('posts',p,'comments','Comments',{type:'number',n:1})+cell('posts',p,'clicks','Clicks',{type:'number',n:1})+'</div>':'')+'</div>';
+}
+function socialTab(l){
+  var ps=D.postsBy[l.id]||[];
+  return (state.canWrite?postForm(l):'')+'<div class="card"><div class="rowhead"><h3>Posts for this listing</h3><span class="muted">'+ps.length+' total</span></div>'+(ps.length?'<div class="list">'+ps.map(function(p){return postRow(p,false)}).join('')+'</div>':'<div class="empty"><b>No posts yet</b><span>Draft the first one above. LinkedIn is the main channel for commercial listings.</span></div>')+'</div>';
+}
+
+/* notes */
+function notesTab(l){
+  var ns=D.notesBy[l.id]||[],d=ui.noteDraft;
+  return (state.canWrite?'<div class="card"><h3>Add a note</h3><div class="grid"><label class="field"><span>Type</span><select data-d="note.kind">'+NOTE_KINDS.map(function(k){return opt(k,d.kind)}).join('')+'</select></label>'
+   +'<label class="field wide"><span>Note</span><textarea rows="4" data-d="note.text" placeholder="Property information, a correction, a broker update, an inquiry">'+esc(d.text)+'</textarea></label></div><div><button type="button" class="btn" data-act="noteAdd">Add note</button></div></div>':'')
+   +'<div class="card"><div class="rowhead"><h3>Notes and update log</h3><span class="muted">Newest first</span></div>'
+   +(ns.length?'<div class="list">'+ns.map(function(n){return '<div class="rowcard"><div class="rowhead"><div class="sendline"><span class="pill">'+esc(n.kind||'General')+'</span><span class="muted">'+esc(n.by?(state.names[n.by]||'Team member'):'Imported')+' on '+esc(n.at?new Date(n.at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'')+'</span></div>'+(state.canWrite?'<button type="button" class="btn small danger" data-act="rowDel" data-c="notes" data-id="'+esc(n.id)+'">'+(ui.confirm==='notes'+n.id?'Confirm remove':'Remove')+'</button>':'')+'</div><p style="white-space:pre-wrap">'+esc(n.text)+'</p></div>'}).join('')+'</div>':'<div class="empty"><b>No notes yet</b><span>Record every correction here so the next person sees what changed.</span></div>')+'</div>';
+}
+
+/* schedule view */
+function scheduleView(){
+  var t=today(),end=addDays(t,ui.range-1);
+  var pd=state.sends.filter(function(s){return s.date<t&&s.status!=='Complete'}).sort(cmpSend);
+  var days=[];
+  for(var i=0;i<ui.range;i++){var ds=addDays(t,i);var sl=slotsFor(ds);var onDay=state.sends.filter(function(s){return s.date===ds});
+    var extra=[];onDay.forEach(function(s){if(sl.indexOf(s.slot)<0&&extra.indexOf(s.slot)<0)extra.push(s.slot)});
+    var all=sl.concat(extra).sort(function(a,b){return slotMin(a)-slotMin(b)});
+    if(all.length)days.push({ds:ds,slots:all,sends:onDay})}
+  var inWin={};state.sends.forEach(function(s){if(s.date>=t&&s.date<=end)inWin[s.listingId]=1});
+  var none=state.listings.filter(function(l){return (l.status||'Available')==='Available'&&!inWin[l.id]});
+  var ext=extendPlan();
+  return '<div class="pagehead"><div><h2>Mailchimp send schedule</h2><p class="muted">Monday to Thursday at 10:00 AM and 1:00 PM, Friday at 10:00 AM. The schedule currently runs through '+esc(ext.maxD?fmtD(ext.maxD):'no date')+'.</p></div>'
+   +'<div class="row-flex"><select data-f="range" aria-label="Days to show"><option value="14"'+(ui.range===14?' selected':'')+'>Next 2 weeks</option><option value="28"'+(ui.range===28?' selected':'')+'>Next 4 weeks</option></select>'
+   +(state.canWrite?'<button type="button" class="btn" data-act="sendOpen">'+(ui.sendOpen?'Close the form':'Schedule a send')+'</button>':'')+'</div></div>'
+   +(state.canWrite&&ext.items.length?'<div class="card" style="margin-bottom:14px"><h3>Fill the next 3 weeks</h3><p class="note-line">Copies the last 3 weeks of the rotation forward, same listings, same days and times, as Not Started so Leah can build each campaign in Mailchimp. Skips December 25 and January 1. This adds '+ext.items.length+' sends from '+esc(fmtD(ext.items[0].date))+' to '+esc(fmtD(ext.items[ext.items.length-1].date))+'.</p><div><button type="button" class="btn" data-act="extend">'+(ui.confirm==='extend'?'Click again to add '+ext.items.length+' sends':'Fill the next 3 weeks')+'</button></div></div>':'')
+   +(ui.sendOpen&&state.canWrite?'<div style="margin-bottom:14px">'+sendForm(null)+'</div>':'')
+   +(pd.length?'<div class="card" style="margin-bottom:14px"><div class="rowhead"><h3>Past sends not marked Complete</h3><span class="muted">'+pd.length+' to update</span></div><div class="list">'+pd.slice(-8).reverse().map(function(s){var l=D.lmap[s.listingId];return '<div class="rowcard"><div class="rowhead"><div class="sendline"><button type="button" class="l" data-act="openListing" data-id="'+esc(s.listingId)+'" data-t="mail">'+esc(l?l.name:'Unknown listing')+'</button><span class="pill '+pillFor(s.status)+'">'+esc(s.status)+'</span><span class="muted">'+esc(fmtD(s.date,{weekday:'short',month:'short',day:'numeric'}))+' at '+esc(s.slot)+'</span></div>'+(state.canWrite?'<button type="button" class="btn small" data-act="markDone" data-id="'+esc(s.id)+'">Mark Complete</button>':'')+'</div>'+(s.notes?'<p class="note-line">'+esc(s.notes)+'</p>':'')+'</div>'}).join('')+'</div>'+(pd.length>8?'<p class="note-line">Showing the 8 most recent. Open a listing to see the rest.</p>':'')+'</div>':'')
+   +'<div class="list">'+(days.length?days.map(function(d){return '<div class="day"><h4>'+esc(fmtLong(d.ds))+(d.ds===t?' (today)':'')+'</h4>'+d.slots.map(function(sl){
+      var here=d.sends.filter(function(s){return s.slot===sl});
+      return '<div class="slot"><div class="t">'+esc(sl)+'</div><div>'+(here.length?here.map(function(s){var l=D.lmap[s.listingId];return '<div><div class="sendline"><button type="button" class="l" data-act="openListing" data-id="'+esc(s.listingId)+'" data-t="mail">'+esc(l?l.name:'Unknown listing')+'</button><span class="pill '+pillFor(s.status)+'">'+esc(s.status)+'</span></div><div class="muted">'+esc(s.campaign||'')+'</div></div>'}).join(''):(state.canWrite?'<button type="button" class="btn small ghost" data-act="slotPick" data-date="'+esc(d.ds)+'" data-slot="'+esc(sl)+'">Open slot. Schedule a send</button>':'<span class="muted">Open slot</span>'))+'</div></div>'}).join('')+'</div>'}).join(''):'<div class="empty"><b>No send days in this range</b></div>')+'</div>'
+   +(none.length?'<div class="card" style="margin-top:14px"><div class="rowhead"><h3>Available listings with no send in this window</h3><span class="muted">'+none.length+' listing'+(none.length===1?'':'s')+'</span></div><div class="row-flex">'+none.map(function(l){return '<button type="button" class="btn small ghost" data-act="openListing" data-id="'+esc(l.id)+'" data-t="mail">'+esc(l.name)+'</button>'}).join('')+'</div></div>':'');
+}
+function extendPlan(){
+  var s=state.sends.filter(function(x){return x.date});
+  if(!s.length)return {maxD:'',items:[]};
+  var maxD=s.reduce(function(m,x){return x.date>m?x.date:m},'');
+  var start=addDays(maxD,-20);
+  var base=s.filter(function(x){return x.date>=start&&x.date<=maxD}).sort(cmpSend);
+  var shift=21,t=today();
+  while(addDays(base[0].date,shift)<t)shift+=21;
+  var have={};state.sends.forEach(function(x){have[x.listingId+'|'+x.date+'|'+x.slot]=1});
+  var items=[];
+  base.forEach(function(b){
+    var nd=addDays(b.date,shift);
+    if(HOLIDAYS.indexOf(nd.slice(5))>=0)return;
+    if(have[b.listingId+'|'+nd+'|'+b.slot])return;
+    items.push({listingId:b.listingId,date:nd,slot:b.slot,campaign:b.campaign||'',subject:b.subject||'',audience:b.audience||''});
+  });
+  items.sort(cmpSend);
+  return {maxD:maxD,items:items};
+}
+
+/* social planner */
+var CH_SHORT={'LinkedIn Kowit page':'LI','Facebook':'FB','Instagram':'IG','Google Business':'GB','LinkedIn CiCi page':'LC','X':'X'};
+var CHECKS=[['copy','Copy final',1],['image','Image ready',2],['leah','Sent to Leah',1],['sched','Scheduled in Content 360',2],['posted','Posted',3]];
+function pIdx(p){var i=POST_STATUS.indexOf(p.status);return i<0?0:i}
+function checksOf(p){var c=p.checks||{},i=pIdx(p);return {copy:!!c.copy||i>=1,image:!!c.image||i>=2,leah:i>=1,sched:i>=2,posted:i>=3}}
+function cmpPost(a,b){return String(a.date||'9999').localeCompare(String(b.date||'9999'))||(slotMin(a.time)-slotMin(b.time))||(CHANNELS.indexOf(a.channel)-CHANNELS.indexOf(b.channel))}
+function gcalUrl(p){
+  var l=D.lmap[p.listingId],d=p.date||today(),ok=/^\d+:\d+\s*(AM|PM)$/i.test(String(p.time||'').trim()),m=ok?slotMin(p.time):540,m2=Math.min(m+15,1439);
+  function st(mm){return d.replace(/-/g,'')+'T'+pad(Math.floor(mm/60))+pad(mm%60)+'00'}
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Post to '+p.channel+': '+(l?l.name:'listing'))+'&dates='+st(m)+'/'+st(m2)+'&details='+encodeURIComponent(String(p.copy||'').slice(0,1200))}
+function socFiltered(){
+  var q=String(ui.socQ||'').toLowerCase().trim();
+  return state.posts.filter(function(p){
+    if(ui.socialChannel&&p.channel!==ui.socialChannel)return false;
+    if(ui.socStatus&&p.status!==ui.socStatus)return false;
+    if(ui.socListing&&p.listingId!==ui.socListing)return false;
+    if(q){var l=D.lmap[p.listingId];var hay=((l?l.name:'')+' '+p.channel+' '+(p.kind||'')+' '+(p.copy||'')).toLowerCase();if(hay.indexOf(q)<0)return false}
+    return true}).sort(cmpPost);
+}
+function needPosts(){
+  var t=today(),end=addDays(t,7),out=[];
+  state.sends.filter(function(s){return s.date>=t&&s.date<=end}).sort(cmpSend).forEach(function(s){
+    var miss=DAILY.filter(function(c){return !state.posts.some(function(p){return p.listingId===s.listingId&&p.date===s.date&&p.channel===c})});
+    if(miss.length)out.push({s:s,miss:miss})});
+  return out;
+}
+function socMedia(p){
+  if(!p.imageAsset)return '';
+  var u='_blob/'+esc(p.imageAsset),ty=String(p.imageType||'');
+  if(ty.indexOf('image/')===0)return '<a class="socimg" href="'+u+'" target="_blank" rel="noopener" aria-label="Open the post graphic full size"><img loading="lazy" src="'+u+'" alt="Post graphic for '+esc(p.channel)+'"></a>';
+  if(ty.indexOf('video/')===0)return '<video class="socvid" controls preload="metadata" src="'+u+'"></video>';
+  return '<div><a class="btn small ghost" href="'+u+'" target="_blank" rel="noopener">Open the post file</a></div>';
+}
+function socUpload(p){
+  if(!state.canWrite||!state.assets)return '';
+  return '<div class="row-flex"><label class="btn small" for="socImg_'+esc(p.id)+'">'+(ui.busy==='img'+p.id?'Uploading...':(p.imageAsset?'Replace graphic':'Upload graphic'))+'</label><input id="socImg_'+esc(p.id)+'" type="file" accept="image/png,image/jpeg,image/webp,video/mp4" hidden>'
+   +(p.imageAsset?'<button type="button" class="btn small danger" data-act="socImgDel" data-id="'+esc(p.id)+'">'+(ui.confirm==='socimg'+p.id?'Confirm remove':'Remove graphic')+'</button>':'')+'<span class="muted">PNG, JPG, WEBP or MP4, up to 20 MB</span></div>';
+}
+function socCard(p,o){
+  o=o||{};var l=D.lmap[p.listingId],ck=checksOf(p),open=ui.socOpen===p.id,t=today(),late=p.status!=='Posted'&&p.date&&p.date<t;
+  var done=CHECKS.filter(function(c){return ck[c[0]]}).length;
+  return '<div class="pcard soc"><div class="rowhead"><div class="sendline"><button type="button" class="l" data-act="openListing" data-id="'+esc(p.listingId)+'" data-t="social">'+esc(l?l.name:'Unknown listing')+'</button><span class="pill">'+esc(p.channel)+'</span><span class="pill '+pillFor(p.status)+'">'+esc(p.status)+'</span>'+(late?'<span class="pill p-bad">Overdue</span>':'')+'</div>'
+   +'<span class="muted">'+esc(p.kind||'')+(p.date&&!o.noDate?'. '+esc(fmtD(p.date,{weekday:'short',month:'short',day:'numeric'})):'')+(p.time?' at '+esc(p.time):'')+'</span></div>'
+   +socMedia(p)+'<div class="clamp">'+esc(p.copy||'No copy yet')+'</div>'
+   +'<div class="checks" role="group" aria-label="Checklist for this post">'+CHECKS.map(function(c){return '<button type="button" class="chk" role="checkbox" aria-checked="'+(ck[c[0]]?'true':'false')+'" data-act="socCheck" data-id="'+esc(p.id)+'" data-k="'+c[0]+'"'+dis()+'>'+esc(c[1])+'</button>'}).join('')+'<span class="muted">'+done+' of '+CHECKS.length+' done</span></div>'
+   +'<div class="row-flex"><button type="button" class="btn small ghost" data-act="postCopy" data-id="'+esc(p.id)+'">Copy text</button>'+(!p.imageAsset&&state.canWrite&&state.assets?'<label class="btn small ghost" for="socImg_'+esc(p.id)+'">'+(ui.busy==='img'+p.id?'Uploading...':'Upload graphic')+'</label><input id="socImg_'+esc(p.id)+'" type="file" accept="image/png,image/jpeg,image/webp,video/mp4" hidden>':'')+'<a class="btn small ghost" href="'+esc(gcalUrl(p))+'" target="_blank" rel="noopener">Add to Google Calendar</a><button type="button" class="btn small ghost" data-act="socOpen" data-id="'+esc(p.id)+'" aria-expanded="'+(open?'true':'false')+'">'+(open?'Close details':'Details')+'</button></div>'
+   +(open?'<div class="soc-det">'+socUpload(p)+'<div class="grid">'+cell('posts',p,'status','Status',{opts:POST_STATUS})+cell('posts',p,'channel','Channel',{opts:CHANNELS})+cell('posts',p,'kind','Post type',{opts:KINDS})+cell('posts',p,'date','Date',{type:'date'})+cell('posts',p,'time','Time',{})+'</div><div class="grid">'+cell('posts',p,'copy','Post copy',{area:1,rows:6})+'</div>'
+     +'<div class="grid g3">'+cell('posts',p,'views','Views',{type:'number',n:1})+cell('posts',p,'likes','Likes',{type:'number',n:1})+cell('posts',p,'comments','Comments',{type:'number',n:1})+cell('posts',p,'clicks','Clicks',{type:'number',n:1})+'</div>'
+     +(state.canWrite?'<div><button type="button" class="btn small danger" data-act="rowDel" data-c="posts" data-id="'+esc(p.id)+'">'+(ui.confirm==='posts'+p.id?'Confirm remove':'Remove this post')+'</button></div>':'')+'</div>':'')
+   +'</div>';
+}
+function socNewForm(){
+  var d=ui.postDraft;if(!d)return '';
+  var ls=state.listings.slice().sort(function(a,b){return String(a.name).localeCompare(String(b.name))});
+  return '<div class="card" style="margin-bottom:14px"><div class="rowhead"><h3>New social post</h3><button type="button" class="btn small ghost" data-act="socNewClose">Cancel</button></div><div class="grid">'
+   +'<label class="field"><span>Listing</span><select data-d="post.listingId"><option value="">Pick a listing</option>'+ls.map(function(l){return '<option value="'+esc(l.id)+'"'+(l.id===d.listingId?' selected':'')+'>'+esc(l.name)+'</option>'}).join('')+'</select></label>'
+   +'<label class="field"><span>Channel</span><select data-d="post.channel">'+CHANNELS.map(function(c){return opt(c,d.channel)}).join('')+'</select></label>'
+   +'<label class="field"><span>Post type</span><select data-d="post.kind">'+KINDS.map(function(c){return opt(c,d.kind)}).join('')+'</select></label>'
+   +'<label class="field"><span>Date</span><input type="date" data-d="post.date" value="'+esc(d.date)+'"></label>'
+   +'<label class="field"><span>Time</span><input data-d="post.time" value="'+esc(d.time)+'"></label>'
+   +'<label class="field wide"><span>Post copy</span><textarea id="postCopy" rows="7" data-d="post.copy">'+esc(d.copy)+'</textarea></label></div>'
+   +(state.assets&&state.canWrite?'<div class="row-flex">'+(d.imageAsset?'<div class="socimg"><img src="_blob/'+esc(d.imageAsset)+'" alt="Graphic added to this post"></div>':'')+'<label class="btn small ghost" for="socImgNew">'+(ui.busy==='imgnew'?'Uploading...':(d.imageAsset?'Replace graphic':'Upload graphic'))+'</label><input id="socImgNew" type="file" accept="image/png,image/jpeg,image/webp,video/mp4" hidden><span class="muted">PNG, JPG, WEBP or MP4, up to 20 MB</span></div>':'')
+   +'<div class="row-flex"><button type="button" class="btn" data-act="postSave" data-s="Ready for Leah"'+dis()+'>Send to Leah</button><button type="button" class="btn ghost" data-act="postSave" data-s="Draft"'+dis()+'>Save as draft</button>'
+   +(state.sample?(ui.busy==='draft'?'<button type="button" class="btn ghost" data-act="postStop">Stop</button>':'<button type="button" class="btn ghost" data-act="postAI">Draft with Claude</button>'):'')+'</div></div>';
+}
+function socNeedBlock(){
+  var need=needPosts();if(!need.length)return '';
+  var tot=need.reduce(function(n,x){return n+x.miss.length},0),show=ui.socNeedAll?need:need.slice(0,4);
+  return '<div class="card" style="margin-bottom:14px"><div class="rowhead"><h3>Posts still to write this week</h3><span class="muted">'+tot+' posts across '+need.length+' email send'+(need.length===1?'':'s')+'</span></div>'
+   +'<p class="muted">Every Mailchimp send gets a LinkedIn, Facebook, Instagram and Google Business post the same day.</p>'
+   +'<div class="list">'+show.map(function(x){var l=D.lmap[x.s.listingId],busy=ui.busy==='day'+x.s.listingId;
+     return '<div class="rowcard"><div class="rowhead"><div class="sendline"><button type="button" class="l" data-act="openListing" data-id="'+esc(x.s.listingId)+'" data-t="social">'+esc(l?l.name:'Unknown listing')+'</button><span class="muted">'+esc(fmtD(x.s.date,{weekday:'short',month:'short',day:'numeric'}))+' at '+esc(x.s.slot||'')+'</span></div>'
+     +(state.canWrite?'<button type="button" class="btn small" data-act="dayDraft" data-id="'+esc(x.s.id)+'"'+(busy||ui.busy==='dayall'||!state.sample?' disabled':'')+'>'+(busy?'Drafting...':'Draft '+x.miss.length+' with Claude')+'</button>':'')+'</div><div class="muted">Missing: '+esc(x.miss.join(', '))+'</div></div>'}).join('')+'</div>'
+   +'<div class="row-flex" style="margin-top:10px">'+(need.length>4?'<button type="button" class="btn small ghost" data-act="socNeedAll">'+(ui.socNeedAll?'Show fewer':'Show all '+need.length)+'</button>':'')
+   +(state.canWrite?'<button type="button" class="btn small" data-act="socDraftWeek"'+(ui.busy==='dayall'||!state.sample?' disabled':'')+'>'+(ui.busy==='dayall'?'Drafting...':'Draft all '+tot+' missing posts')+'</button>':'')+'</div></div>';
+}
+function socUpcoming(ps){
+  var t=today(),tm=addDays(t,1);
+  var items=ps.filter(function(p){return p.status!=='Posted'});
+  if(!items.length)return '<div class="card"><div class="empty"><b>Nothing waiting to go out</b><span>Draft posts for the week above, or add one with New post.</span></div></div>';
+  var groups=[],map={};
+  items.forEach(function(p){var k=!p.date?'none':p.date<t?'late':p.date;if(!map[k]){map[k]={k:k,items:[]};groups.push(map[k])}map[k].items.push(p)});
+  groups.sort(function(a,b){function r(g){return g.k==='late'?'0':g.k==='none'?'z':g.k}return r(a).localeCompare(r(b))});
+  return groups.map(function(g){
+    var title=g.k==='late'?'Overdue':g.k==='none'?'No date yet':fmtLong(g.k)+(g.k===t?' (today)':g.k===tm?' (tomorrow)':'');
+    return '<div class="day"><h4>'+esc(title)+' <span class="muted">'+g.items.length+' post'+(g.items.length===1?'':'s')+'</span></h4><div class="list">'+g.items.map(function(p){return socCard(p,{noDate:g.k!=='late'&&g.k!=='none'})}).join('')+'</div></div>'}).join('<div style="height:12px"></div>');
+}
+function socCalendar(ps){
+  var t=today(),m=ui.socMonth||t.slice(0,7),y=Number(m.slice(0,4)),mo=Number(m.slice(5,7))-1;
+  var first=new Date(y,mo,1),dim=new Date(y,mo+1,0).getDate(),rows=Math.ceil((first.getDay()+dim)/7),start=addDays(ymd(first),-first.getDay());
+  var sel=ui.socDay&&ui.socDay.slice(0,7)===m?ui.socDay:(t.slice(0,7)===m?t:m+'-01');
+  var sendBy={},postBy={};
+  state.sends.forEach(function(s){(sendBy[s.date]=sendBy[s.date]||[]).push(s)});
+  ps.forEach(function(p){if(p.date)(postBy[p.date]=postBy[p.date]||[]).push(p)});
+  var h='<div class="calhead"><h3>'+esc(first.toLocaleDateString('en-US',{month:'long',year:'numeric'}))+'</h3><div class="row-flex"><button type="button" class="btn small ghost" data-act="socMonth" data-n="-1">Previous</button><button type="button" class="btn small ghost" data-act="socToday">Today</button><button type="button" class="btn small ghost" data-act="socMonth" data-n="1">Next</button></div></div>';
+  h+='<div class="calgrid">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(function(w){return '<div class="calw">'+w+'</div>'}).join('');
+  for(var i=0;i<rows*7;i++){
+    var ds=addDays(start,i),pp=postBy[ds]||[],ss=sendBy[ds]||[],off=ds.slice(0,7)!==m;
+    h+='<button type="button" class="cal-day'+(off?' off':'')+(ds===t?' td':'')+(ds===sel?' on':'')+(ss.length?' hs':'')+'" data-act="socDay" data-date="'+ds+'" aria-label="'+esc(fmtLong(ds)+', '+pp.length+' posts, '+ss.length+' emails')+'"><span class="dn">'+Number(ds.slice(8))+'</span>'
+      +(ss.length?'<span class="em">'+ss.length+' email'+(ss.length>1?'s':'')+'</span>':'')
+      +'<span class="cchips">'+pp.slice(0,4).map(function(p){return '<span class="cchip st'+pIdx(p)+'">'+esc(CH_SHORT[p.channel]||'')+'</span>'}).join('')+(pp.length>4?'<span class="cchip">+'+(pp.length-4)+'</span>':'')+'</span></button>';
+  }
+  h+='</div><div class="row-flex legend"><span class="cchip st0">Draft</span><span class="cchip st1">Ready for Leah</span><span class="cchip st2">Scheduled</span><span class="cchip st3">Posted</span><span class="muted">A gold line under a day means a Mailchimp email goes out.</span></div>';
+  var dps=(postBy[sel]||[]),dss=(sendBy[sel]||[]).slice().sort(function(a,b){return slotMin(a.slot)-slotMin(b.slot)});
+  h+='<div class="day" style="margin-top:14px"><div class="rowhead"><h4>'+esc(fmtLong(sel))+(sel===t?' (today)':'')+'</h4>'+(state.canWrite?'<button type="button" class="btn small" data-act="socNew" data-date="'+sel+'">Add a post for this day</button>':'')+'</div>'
+   +(dss.length?'<div class="list">'+dss.map(function(s){var l=D.lmap[s.listingId];var miss=DAILY.filter(function(c){return !state.posts.some(function(p){return p.listingId===s.listingId&&p.date===s.date&&p.channel===c})});var busy=ui.busy==='day'+s.listingId;
+      return '<div class="rowcard"><div class="rowhead"><div class="sendline"><span class="pill p-info">Email</span><button type="button" class="l" data-act="openListing" data-id="'+esc(s.listingId)+'" data-t="mail">'+esc(l?l.name:'Unknown listing')+'</button><span class="muted">'+esc(s.slot||'')+'</span><span class="pill '+pillFor(s.status)+'">'+esc(s.status)+'</span></div>'
+      +(state.canWrite&&miss.length?'<button type="button" class="btn small" data-act="dayDraft" data-id="'+esc(s.id)+'"'+(busy||!state.sample?' disabled':'')+'>'+(busy?'Drafting...':'Draft '+miss.length+' post'+(miss.length>1?'s':'')+' with Claude')+'</button>':'')+'</div></div>'}).join('')+'</div>':'')
+   +(dps.length?'<div class="list">'+dps.map(function(p){return socCard(p,{noDate:true})}).join('')+'</div>':(dss.length?'':'<p class="muted">Nothing planned for this day.</p>'))+'</div>';
+  return h;
+}
+function socAll(ps){
+  if(!ps.length)return '<div class="card"><div class="empty"><b>No posts match</b><span>Clear the filters or add a new post.</span></div></div>';
+  return '<div class="list">'+ps.map(function(p){return socCard(p,{})}).join('')+'</div>';
+}
+function socPosted(ps){
+  var items=ps.filter(function(p){return p.status==='Posted'}).sort(function(a,b){return cmpPost(b,a)});
+  if(!items.length)return '<div class="card"><div class="empty"><b>No posted items yet</b><span>When all five checks are done the post lands here, where you can add views, likes, comments and clicks.</span></div></div>';
+  var by={};items.forEach(function(p){var c=by[p.channel]=by[p.channel]||{n:0,v:0,l:0,m:0,k:0};c.n++;c.v+=num(p.views);c.l+=num(p.likes);c.m+=num(p.comments);c.k+=num(p.clicks)});
+  return '<div class="tiles" style="margin-bottom:14px">'+Object.keys(by).map(function(c){var x=by[c];return '<div class="tile"><b>'+x.n+'</b><span>'+esc(c)+'</span><span>'+fmtN(x.v)+' views, '+fmtN(x.l)+' likes, '+fmtN(x.m)+' comments, '+fmtN(x.k)+' clicks</span></div>'}).join('')+'</div>'
+   +'<div class="list">'+items.map(function(p){return socCard(p,{})}).join('')+'</div>';
+}
+function socialView(){
+  var t=today(),ps=socFiltered(),all=state.posts;
+  var need=needPosts(),tot=need.reduce(function(n,x){return n+x.miss.length},0);
+  var ym=t.slice(0,7),postedM=all.filter(function(p){return p.status==='Posted'&&String(p.date||'').slice(0,7)===ym}).length;
+  var late=all.filter(function(p){return p.status!=='Posted'&&p.date&&p.date<t}).length;
+  function cnt(s){return all.filter(function(p){return p.status===s}).length}
+  var tabs=[['upcoming','Upcoming'],['calendar','Calendar'],['all','All posts'],['posted','Posted']];
+  var tab=ui.socTab||'upcoming';
+  var ls=state.listings.slice().sort(function(a,b){return String(a.name).localeCompare(String(b.name))});
+  var body=tab==='calendar'?socCalendar(ps):tab==='all'?socAll(ps):tab==='posted'?socPosted(ps):socUpcoming(ps);
+  return '<div class="pagehead"><div><h2>Social planner</h2><p class="muted">Plan every post, tick off the steps, and track what went live. Open a post for its copy, calendar link and results.</p></div>'
+   +'<div class="row-flex">'+(state.canWrite?'<button type="button" class="btn" data-act="socNew" data-date="">'+(ui.socNew?'Close the form':'New post')+'</button>':'')+'</div></div>'
+   +'<div class="tiles" style="margin-bottom:14px"><div class="tile"><b>'+tot+'</b><span>Posts to write this week</span></div><div class="tile"><b>'+late+'</b><span>Overdue</span></div><div class="tile"><b>'+cnt('Draft')+'</b><span>Drafts</span></div><div class="tile"><b>'+cnt('Ready for Leah')+'</b><span>Ready for Leah</span></div><div class="tile"><b>'+cnt('Scheduled in Content 360')+'</b><span>Scheduled in Content 360</span></div><div class="tile"><b>'+postedM+'</b><span>Posted this month</span></div></div>'
+   +(ui.socNew?socNewForm():'')
+   +(tab==='upcoming'?socNeedBlock():'')
+   +'<div class="tabs" role="tablist" style="margin-bottom:12px">'+tabs.map(function(x){return '<button type="button" role="tab" aria-selected="'+(tab===x[0]?'true':'false')+'" data-act="socTab" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'
+   +'<div class="tfilters"><label class="field"><span>Search</span><input id="socq" type="search" value="'+esc(ui.socQ||'')+'" placeholder="Listing, channel or words in the post"></label>'
+   +'<label class="field"><span>Channel</span><select data-f="socialChannel"><option value="">All channels</option>'+CHANNELS.map(function(c){return opt(c,ui.socialChannel)}).join('')+'</select></label>'
+   +'<label class="field"><span>Status</span><select data-f="socStatus"><option value="">All statuses</option>'+POST_STATUS.map(function(c){return opt(c,ui.socStatus)}).join('')+'</select></label>'
+   +'<label class="field"><span>Listing</span><select data-f="socListing"><option value="">All listings</option>'+ls.map(function(l){return '<option value="'+esc(l.id)+'"'+(l.id===ui.socListing?' selected':'')+'>'+esc(l.name)+'</option>'}).join('')+'</select></label>'
+   +((ui.socQ||ui.socialChannel||ui.socStatus||ui.socListing)?'<div class="field"><span>&nbsp;</span><button type="button" class="btn small ghost" data-act="socClear">Clear filters</button></div>':'')+'</div>'
+   +body
+   +'<div style="margin-top:18px"><button type="button" class="btn small ghost" data-act="c360Toggle" aria-expanded="'+(ui.c360Open?'true':'false')+'">'+(ui.c360Open?'Hide Content 360 upload files':'Content 360 upload files')+'</button></div>'
+   +(ui.c360Open?'<div style="margin-top:10px">'+c360Panel()+'</div>':'');
+}
+
+/* email calendar */
+function emcView(){
+  var t=today(),m=ui.emMonth||t.slice(0,7),y=Number(m.slice(0,4)),mo=Number(m.slice(5,7))-1;
+  var first=new Date(y,mo,1),dim=new Date(y,mo+1,0).getDate(),rows=Math.ceil((first.getDay()+dim)/7),start=addDays(ymd(first),-first.getDay());
+  var sel=ui.emDay&&ui.emDay.slice(0,7)===m?ui.emDay:(t.slice(0,7)===m?t:m+'-01');
+  var all=state.sends.filter(function(s){
+    if(ui.emStatus&&s.status!==ui.emStatus)return false;
+    if(ui.emListing&&s.listingId!==ui.emListing)return false;return true}).sort(cmpSend);
+  var by={};all.forEach(function(s){(by[s.date]=by[s.date]||[]).push(s)});
+  var inM=all.filter(function(s){return s.date.slice(0,7)===m});
+  function cnt(st){return inM.filter(function(s){return s.status===st}).length}
+  var ls=state.listings.slice().sort(function(a,b){return String(a.name).localeCompare(String(b.name))});
+  var h='<div class="pagehead"><div><h2>Email calendar</h2><p class="muted">Every Mailchimp email blast by day. Click a day for details, or click a property name to open its full record.</p></div>'
+   +'<div class="row-flex"><button type="button" class="btn small ghost" data-act="emMonth" data-n="-1">Previous</button><button type="button" class="btn small ghost" data-act="emToday">Today</button><button type="button" class="btn small ghost" data-act="emMonth" data-n="1">Next</button></div></div>';
+  h+='<div class="tiles" style="margin-bottom:14px"><div class="tile"><b>'+inM.length+'</b><span>Emails in '+esc(first.toLocaleDateString('en-US',{month:'long'}))+'</span></div><div class="tile"><b>'+cnt('Not Started')+'</b><span>Not Started</span></div><div class="tile"><b>'+cnt('Scheduled')+'</b><span>Scheduled</span></div><div class="tile"><b>'+cnt('Complete')+'</b><span>Complete</span></div></div>';
+  h+='<div class="tfilters"><label class="field"><span>Status</span><select data-f="emStatus"><option value="">All statuses</option>'+SEND_STATUS.map(function(c){return opt(c,ui.emStatus)}).join('')+'</select></label>'
+   +'<label class="field"><span>Listing</span><select data-f="emListing"><option value="">All listings</option>'+ls.map(function(l){return '<option value="'+esc(l.id)+'"'+(l.id===ui.emListing?' selected':'')+'>'+esc(l.name)+'</option>'}).join('')+'</select></label>'
+   +((ui.emStatus||ui.emListing)?'<div class="field"><span>&nbsp;</span><button type="button" class="btn small ghost" data-act="emClear">Clear filters</button></div>':'')+'</div>';
+  h+='<div class="calhead"><h3>'+esc(first.toLocaleDateString('en-US',{month:'long',year:'numeric'}))+'</h3></div><div class="calgrid">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(function(w){return '<div class="calw">'+w+'</div>'}).join('');
+  var cls={'Not Started':'st0','Scheduled':'st2','Complete':'st3','Needs Review':'st1'};
+  for(var i=0;i<rows*7;i++){
+    var ds=addDays(start,i),ss=by[ds]||[],off=ds.slice(0,7)!==m;
+    h+='<button type="button" class="cal-day em-day'+(off?' off':'')+(ds===t?' td':'')+(ds===sel?' on':'')+'" data-act="emDay" data-date="'+ds+'" aria-label="'+esc(fmtLong(ds)+', '+ss.length+' emails')+'"><span class="dn">'+Number(ds.slice(8))+'</span>'
+     +'<span class="emlist">'+ss.slice(0,3).map(function(s){var l=D.lmap[s.listingId];return '<span class="emitem '+(cls[s.status]||'st0')+'" role="link" tabindex="0" data-act="openListing" data-id="'+esc(s.listingId)+'" data-t="overview" title="Open the property record"><b>'+esc(String(s.slot||'').replace(/ (AM|PM)/,'$1').toLowerCase())+'</b> '+esc(l?l.name:'Unknown')+'</span>'}).join('')+(ss.length>3?'<span class="em">+'+(ss.length-3)+' more</span>':'')+'</span>'
+     +(ss.length?'<span class="emdots">'+ss.map(function(s){return '<span class="cchip '+(cls[s.status]||'st0')+'"></span>'}).join('')+'</span>':'')+'</button>';
+  }
+  h+='</div><div class="row-flex legend"><span class="cchip st0">Not Started</span><span class="cchip st2">Scheduled</span><span class="cchip st3">Complete</span></div>';
+  var ds2=by[sel]||[];
+  h+='<div class="day" style="margin-top:14px"><div class="rowhead"><h4>'+esc(fmtLong(sel))+(sel===t?' (today)':'')+'</h4><span class="muted">'+ds2.length+' email'+(ds2.length===1?'':'s')+'</span></div>'
+   +(ds2.length?'<div class="list">'+ds2.map(function(s){var l=D.lmap[s.listingId];
+     return '<div class="rowcard"><div class="rowhead"><div class="sendline"><span class="pill">'+esc(s.slot||'')+'</span><button type="button" class="l" data-act="openListing" data-id="'+esc(s.listingId)+'" data-t="overview">'+esc(l?l.name:'Unknown listing')+'</button><span class="pill '+pillFor(s.status)+'">'+esc(s.status)+'</span></div>'
+     +(state.canWrite&&s.status!=='Complete'?'<button type="button" class="btn small" data-act="markDone" data-id="'+esc(s.id)+'">Mark Complete</button>':'')+'</div>'
+     +(s.campaign?'<div class="muted">Campaign: '+esc(s.campaign)+'</div>':'')+(s.subject?'<div>Subject: '+esc(s.subject)+'</div>':'<div class="muted">No subject line yet</div>')
+     +(l?'<div class="muted">'+esc([l.address,l.city,l.county?l.county+' County':''].filter(Boolean).join(', '))+(l.broker?' | Broker: '+esc(l.broker):'')+(l.size?' | '+esc(l.size):'')+'</div>':'')
+     +(l&&l.description?'<div class="desc2">'+esc(l.description)+'</div>':'')
+     +'<div class="row-flex" style="margin-top:6px"><button type="button" class="btn small ghost" data-act="openListing" data-id="'+esc(s.listingId)+'" data-t="overview">Open full record'+(l&&l.flyerAsset?' and flyer PDF':'')+'</button>'+(l&&safeUrl(l.flyerLink)?'<a class="btn small ghost" href="'+esc(safeUrl(l.flyerLink))+'" target="_blank" rel="noopener">Flyer in Canva</a>':'')+'</div></div>'}).join('')+'</div>':'<p class="muted">No emails on this day.</p>')+'</div>';
+  return h;
+}
+
+/* tracker spreadsheet */
+var SHEET_KEY='kowit.sheet';
+var DOWN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function loadSheet(){try{var s=JSON.parse(localStorage.getItem(SHEET_KEY)||'null');if(!s)return;['trk','snd'].forEach(function(id){if(!s[id])return;var t=ui.sheet[id];['hidden','w'].forEach(function(k){if(s[id][k]&&typeof s[id][k]==='object')t[k]=s[id][k]});if(typeof s[id].compact==='boolean')t.compact=s[id].compact})}catch(e){}}
+function saveSheet(){try{var o={};['trk','snd'].forEach(function(id){var t=ui.sheet[id];o[id]={hidden:t.hidden,w:t.w,compact:t.compact}});localStorage.setItem(SHEET_KEY,JSON.stringify(o))}catch(e){}}
+function cmpv(a,b){return a<b?-1:a>b?1:0}
+function T(v){v=v==null?'':String(v);return '<span class="tx" title="'+esc(v)+'">'+esc(v)+'</span>'}
+function lowv(v){return String(v==null?'':v).toLowerCase()}
+function trackerRows(){
+  var q=ui.tq.trim().toLowerCase(),f=ui.tf,t=today(),wk=addDays(t,-7);
+  return state.listings.filter(function(l){
+    if(q){var hay=[l.name,l.address,l.city,l.broker,l.type,l.size,l.description,l.issue].join(' ').toLowerCase();if(hay.indexOf(q)<0)return false}
+    if(f.status&&(l.status||'Available')!==f.status)return false;
+    if(f.type&&l.type!==f.type)return false;
+    if(f.broker&&String(l.broker||'').indexOf(f.broker)<0)return false;
+    var bad=false;
+    ['canva','wix','crexi','costar'].forEach(function(k){var v=getPath(l,'platforms.'+k)||'';if(f[k]){if(f[k]==='__blank'?v!=='':v!==f[k])bad=true}});
+    if(bad)return false;
+    if(f.issue==='has'&&!String(l.issue||'').trim())return false;
+    if(f.issue==='none'&&String(l.issue||'').trim())return false;
+    if(f.checked==='never'&&l.lastChecked)return false;
+    if(f.checked==='old'&&!(!l.lastChecked||l.lastChecked<wk))return false;
+    if(f.send==='none'&&nextSend(l.id))return false;
+    if(f.send==='has'&&!nextSend(l.id))return false;
+    return true});
+}
+function tsel(f,label,opts,blankLabel){
+  return '<label class="field"><span>'+label+'</span><select data-tf="'+f+'"><option value="">'+(blankLabel||'All')+'</option>'+opts.map(function(o){var v=Array.isArray(o)?o[0]:o,lab=Array.isArray(o)?o[1]:o;return '<option value="'+esc(v)+'"'+(ui.tf[f]===v?' selected':'')+'>'+esc(lab)+'</option>'}).join('')+'</select></label>';
+}
+function sheetHtml(id,cols,rows,tie,label,emptyHtml){
+  var S=ui.sheet[id];
+  var vis=cols.filter(function(c){return !S.hidden[c.k]});
+  if(!vis.length){S.hidden={};vis=cols}
+  var sc=cols.filter(function(c){return c.k===S.sort})[0]||cols[0];
+  rows=rows.slice().sort(function(a,b){return cmpv(sc.sv(a),sc.sv(b))*S.dir||tie(a,b)});
+  var wOf=function(c){return S.w[c.k]||(S.compact?c.cw:c.w)};
+  var total=vis.reduce(function(n,c){return n+wOf(c)},0);
+  var colg='<colgroup>'+vis.map(function(c){return '<col data-k="'+c.k+'" style="width:'+wOf(c)+'px">'}).join('')+'</colgroup>';
+  var head='<tr>'+vis.map(function(c){var on=sc.k===c.k;return '<th scope="col"'+(on?' aria-sort="'+(S.dir>0?'ascending':'descending')+'"':'')+'><button type="button" data-act="tsort" data-id="'+id+'" data-k="'+c.k+'" title="Sort by '+esc(c.label)+'">'+esc(c.label)+'<span class="arw">'+(on?(S.dir>0?' ▲':' ▼'):' ↕')+'</span></button><span class="rs" data-rs="'+id+'|'+c.k+'" role="separator" aria-label="Drag to resize this column"></span></th>'}).join('')+'</tr>';
+  var tools='<div class="row-flex" style="margin:0 0 8px">'
+   +'<button type="button" class="btn small'+(S.compact?'':' ghost')+'" data-act="tcompact" data-id="'+id+'" aria-pressed="'+S.compact+'">'+(S.compact?'Compact is on. Click to loosen':'Tighten columns')+'</button>'
+   +'<button type="button" class="btn small ghost" data-act="tcols" data-id="'+id+'" aria-expanded="'+(!!S.menu)+'">Show or hide columns</button>'
+   +'<button type="button" class="btn small ghost" data-act="twreset" data-id="'+id+'">Reset column widths</button>'
+   +'<span class="muted">Click a heading to sort. Drag the edge of a heading to resize.</span></div>'
+   +(S.menu?'<div class="rowcard" style="margin-bottom:8px"><div class="row-flex">'+cols.map(function(c){return '<label class="row-flex" style="gap:6px;font-size:12.5px"><input type="checkbox" data-colchk="'+id+'|'+c.k+'"'+(S.hidden[c.k]?'':' checked')+'> '+esc(c.label)+'</label>'}).join('')+'</div></div>':'');
+  var body=rows.map(function(r){return '<tr>'+vis.map(function(c){return '<td>'+c.r(r)+'</td>'}).join('')+'</tr>'}).join('');
+  return tools+'<div class="twrap'+(S.compact?' cmp':'')+'" tabindex="0" role="region" aria-label="'+esc(label)+'"><table class="trk" data-sheet="'+id+'" style="width:'+total+'px">'+colg+'<thead>'+head+'</thead><tbody>'+(rows.length?body:'<tr><td colspan="'+vis.length+'">'+emptyHtml+'</td></tr>')+'</tbody></table></div>';
+}
+function trackerCols(){
+  function psel(l,k){var v=getPath(l,'platforms.'+k)||'';return '<select data-tl="platforms.'+k+'" data-id="'+esc(l.id)+'" aria-label="'+esc(l.name)+' '+k+'"'+dis()+'><option value=""'+(v===''?' selected':'')+'>Not set</option>'+PSTAT.map(function(x){return opt(x,v)}).join('')+'</select>'}
+  function pv(k){return function(l){return lowv(getPath(l,'platforms.'+k))}}
+  function ns(l){return nextSend(l.id)}
+  return [
+   {k:'next',label:'Next send date',w:116,cw:96,sv:function(l){var n=ns(l);return n?n.date:'9999'},r:function(l){var n=ns(l);return n?T(fmtD(n.date,{month:'short',day:'numeric',year:'numeric'})):'<span class="pill p-warn">None</span>'}},
+   {k:'nextday',label:'Day of week',w:104,cw:84,sv:function(l){var n=ns(l);return n?(parseD(n.date).getDay()+6)%7:9},r:function(l){var n=ns(l);return n?T(DOWN[parseD(n.date).getDay()]):''}},
+   {k:'nexttime',label:'Send time',w:92,cw:74,sv:function(l){var n=ns(l);return n?slotMin(n.slot):9999},r:function(l){var n=ns(l);return n?T(n.slot):''}},
+   {k:'nextstatus',label:'Mailchimp status',w:124,cw:104,sv:function(l){var n=ns(l);return n?n.status:'zzz'},r:function(l){var n=ns(l);return n?'<span class="pill '+pillFor(n.status)+'">'+esc(n.status)+'</span>':''}},
+   {k:'name',label:'Property name',w:250,cw:180,sv:function(l){return lowv(l.name)},r:function(l){return '<button type="button" class="sendline l tx" style="font-weight:700;margin:0" title="'+esc(l.name)+'" data-act="openListing" data-id="'+esc(l.id)+'" data-t="overview">'+esc(l.name||'Untitled listing')+'</button>'}},
+   {k:'type',label:'Type',w:90,cw:70,sv:function(l){return lowv(l.type)},r:function(l){return T(l.type)}},
+   {k:'status',label:'Listing status',w:130,cw:110,sv:function(l){return lowv(l.status||'Available')},r:function(l){return '<select data-tl="status" data-id="'+esc(l.id)+'" aria-label="Status"'+dis()+'>'+STATUSES.map(function(x){return opt(x,l.status||'Available')}).join('')+'</select>'}},
+   {k:'address',label:'Street address',w:190,cw:140,sv:function(l){return lowv(l.address)},r:function(l){return T(l.address)}},
+   {k:'city',label:'City',w:110,cw:84,sv:function(l){return lowv(l.city)},r:function(l){return T(l.city)}},
+   {k:'county',label:'County',w:100,cw:80,sv:function(l){return lowv(l.county)},r:function(l){return T(l.county)}},
+   {k:'size',label:'Size',w:100,cw:72,sv:function(l){return lowv(l.size)},r:function(l){return T(l.size)}},
+   {k:'broker',label:'Broker',w:140,cw:104,sv:function(l){return lowv(l.broker)||'~'},r:function(l){return T(l.broker)}},
+   {k:'canva',label:'Canva flyer',w:132,cw:112,sv:pv('canva'),r:function(l){return psel(l,'canva')}},
+   {k:'wix',label:'Wix',w:132,cw:112,sv:pv('wix'),r:function(l){return psel(l,'wix')}},
+   {k:'crexi',label:'Crexi',w:132,cw:112,sv:pv('crexi'),r:function(l){return psel(l,'crexi')}},
+   {k:'costar',label:'CoStar',w:132,cw:112,sv:pv('costar'),r:function(l){return psel(l,'costar')}},
+   {k:'issue',label:'Issue or approval need',w:240,cw:170,sv:function(l){return lowv(l.issue)||'~'},r:function(l){return '<input data-tl="issue" data-id="'+esc(l.id)+'" value="'+esc(l.issue||'')+'" aria-label="Issue or approval need"'+dis()+'>'}},
+   {k:'lastChecked',label:'Last checked',w:140,cw:120,sv:function(l){return l.lastChecked||'0000'},r:function(l){return '<input type="date" data-tl="lastChecked" data-id="'+esc(l.id)+'" value="'+esc(l.lastChecked||'')+'" aria-label="Last checked"'+dis()+'>'}},
+   {k:'camp',label:'Mailchimp campaign',w:240,cw:170,sv:function(l){return lowv(mcInfo(l).camp)},r:function(l){return T(mcInfo(l).camp)}},
+   {k:'subj',label:'Mailchimp subject line',w:300,cw:200,sv:function(l){return lowv(mcInfo(l).subj)},r:function(l){return T(mcInfo(l).subj)}},
+   {k:'description',label:'Description',w:320,cw:200,sv:function(l){return lowv(l.description)},r:function(l){return '<div class="desc" title="'+esc(l.description||'')+'">'+esc(l.description||'')+'</div>'}}
+  ];
+}
+function sendCols(){
+  function inp(s,k,type){return '<input'+(type?' type="'+type+'"':'')+' data-c="sends" data-id="'+esc(s.id)+'" data-k="'+k+'" value="'+esc(s[k]||'')+'" aria-label="'+k+'"'+dis()+'>'}
+  return [
+   {k:'date',label:'Send date',w:140,cw:120,sv:function(s){return (s.date||'')+'|'+(1000+slotMin(s.slot))},r:function(s){return inp(s,'date','date')}},
+   {k:'day',label:'Day of week',w:104,cw:84,sv:function(s){return s.date?(parseD(s.date).getDay()+6)%7:9},r:function(s){return T(s.date?DOWN[parseD(s.date).getDay()]:'')}},
+   {k:'time',label:'Send time',w:92,cw:74,sv:function(s){return slotMin(s.slot)},r:function(s){return T(s.slot)}},
+   {k:'status',label:'Mailchimp status',w:134,cw:112,sv:function(s){return lowv(s.status)},r:function(s){return '<select data-c="sends" data-id="'+esc(s.id)+'" data-k="status" aria-label="Mailchimp status"'+dis()+'>'+SEND_STATUS.map(function(x){return opt(x,s.status)}).join('')+'</select>'}},
+   {k:'property',label:'Property',w:250,cw:180,sv:function(s){return lowv((D.lmap[s.listingId]||{}).name)},r:function(s){var l=D.lmap[s.listingId]||{};return '<button type="button" class="sendline l tx" style="font-weight:700;margin:0" title="'+esc(l.name||'')+'" data-act="openListing" data-id="'+esc(s.listingId)+'" data-t="mail">'+esc(l.name||'Unknown listing')+'</button>'}},
+   {k:'address',label:'Street address',w:190,cw:140,sv:function(s){return lowv((D.lmap[s.listingId]||{}).address)},r:function(s){return T((D.lmap[s.listingId]||{}).address)}},
+   {k:'campaign',label:'Campaign name',w:250,cw:180,sv:function(s){return lowv(s.campaign)},r:function(s){return inp(s,'campaign')}},
+   {k:'notes',label:'Notes',w:280,cw:180,sv:function(s){return lowv(s.notes)||'~'},r:function(s){return inp(s,'notes')}}
+  ];
+}
+function trackerView(){
+  var rows=trackerRows();
+  var pOpts=PSTAT.map(function(s){return [s,s]}).concat([['__blank','Not set']]);
+  var filt='<div class="tfilters"><label class="field"><span>Search</span><input id="tq" type="search" value="'+esc(ui.tq)+'" placeholder="Name, address, broker, issue"></label>'
+   +tsel('status','Listing status',STATUSES)+tsel('type','Type',TYPES)+tsel('broker','Broker',BROKERS)
+   +tsel('canva','Canva flyer',pOpts)+tsel('wix','Wix',pOpts)+tsel('crexi','Crexi',pOpts)+tsel('costar','CoStar',pOpts)
+   +tsel('issue','Issue or approval need',[['has','Has an issue'],['none','No issue']])
+   +tsel('checked','Last checked',[['never','Never checked'],['old','Not in the last 7 days']])
+   +tsel('send','Mailchimp',[['has','Has a send scheduled'],['none','No send scheduled']])+'</div>';
+  var any=ui.tq||Object.keys(ui.tf).some(function(k){return ui.tf[k]})||Object.keys(ui.sf).some(function(k){return ui.sf[k]});
+  return '<div class="pagehead"><div><h2>Marketing tracker</h2><p class="muted">The same columns as Leah\'s spreadsheet, with the next send date, day and time first. '+rows.length+' of '+state.listings.length+' listings shown.</p></div>'+(any?'<button type="button" class="btn ghost" data-act="tclear">Clear filters</button>':'')+'</div>'
+   +filt
+   +sheetHtml('trk',trackerCols(),rows,function(a,b){return String(a.name).localeCompare(String(b.name))},'Marketing tracker table','<div class="empty"><b>No listings match these filters</b><span>Clear a filter to see more.</span></div>')
+   +sendsSheet();
+}
+function sendsSheet(){
+  var q=ui.tq.trim().toLowerCase(),f=ui.sf,t=today();
+  var rows=state.sends.filter(function(s){
+    var l=D.lmap[s.listingId]||{};
+    if(q){var hay=[l.name,l.address,l.city,l.broker,s.campaign,s.notes].join(' ').toLowerCase();if(hay.indexOf(q)<0)return false}
+    if(f.status&&s.status!==f.status)return false;
+    if(f.when==='upcoming'&&s.date<t)return false;
+    if(f.when==='past'&&s.date>=t)return false;
+    if(f.when==='pastdue'&&!(s.date<t&&s.status!=='Complete'))return false;
+    if(f.day&&DOWN[parseD(s.date).getDay()]!==f.day)return false;
+    if(f.time&&s.slot!==f.time)return false;
+    if(f.broker&&String(l.broker||'').indexOf(f.broker)<0)return false;
+    return true});
+  var sel=function(k,label,opts){return '<label class="field"><span>'+label+'</span><select data-sf="'+k+'"><option value="">All</option>'+opts.map(function(o){var v=Array.isArray(o)?o[0]:o,lab=Array.isArray(o)?o[1]:o;return '<option value="'+esc(v)+'"'+(ui.sf[k]===v?' selected':'')+'>'+esc(lab)+'</option>'}).join('')+'</select></label>'};
+  var filt='<div class="tfilters">'+sel('when','When',[['upcoming','Upcoming'],['past','Past'],['pastdue','Past and not Complete']])+sel('status','Mailchimp status',SEND_STATUS)+sel('day','Day of week',['Monday','Tuesday','Wednesday','Thursday','Friday'])+sel('time','Send time',['10:00 AM','1:00 PM'])+sel('broker','Broker',BROKERS)+'</div>';
+  return '<div class="pagehead" style="margin-top:28px"><div><h2>Mailchimp send log</h2><p class="muted">Every scheduled and past send, like the Mailchimp Schedule tab in Leah\'s spreadsheet, with the date, day and time first. '+rows.length+' of '+state.sends.length+' sends shown. The search box above also filters this table.</p></div></div>'
+   +filt+sheetHtml('snd',sendCols(),rows,cmpSend,'Mailchimp send log table','<div class="empty"><b>No sends match these filters</b><span>Clear a filter to see more.</span></div>');
+}
+var rz=null;
+document.addEventListener('pointerdown',function(e){
+  var h=e.target.closest&&e.target.closest('.rs');if(!h)return;e.preventDefault();
+  var p=h.dataset.rs.split('|'),tbl=document.querySelector('table[data-sheet="'+p[0]+'"]');if(!tbl)return;
+  var col=tbl.querySelector('col[data-k="'+p[1]+'"]');if(!col)return;
+  rz={id:p[0],k:p[1],x:e.clientX,w:col.getBoundingClientRect().width,col:col,tbl:tbl,tw:tbl.getBoundingClientRect().width,nw:0};
+  try{h.setPointerCapture(e.pointerId)}catch(x){}
+});
+document.addEventListener('pointermove',function(e){if(!rz)return;var w=Math.max(44,Math.round(rz.w+e.clientX-rz.x));rz.col.style.width=w+'px';rz.tbl.style.width=Math.round(rz.tw+(w-rz.w))+'px';rz.nw=w});
+document.addEventListener('pointerup',function(){if(!rz)return;if(rz.nw){ui.sheet[rz.id].w[rz.k]=rz.nw;saveSheet()}rz=null});
+
+/* needs review */
+function reviewView(){
+  var rows=state.listings.map(function(l){return {l:l,r:reviewReasons(l)}}).filter(function(x){return x.r.length}).sort(function(a,b){return b.r.length-a.r.length||String(a.l.name).localeCompare(String(b.l.name))});
+  return '<div class="pagehead"><div><h2>Needs Review</h2><p class="muted">Items Leah marked as needing a decision, missing information or access. Clear the status on the listing once it is resolved.</p></div></div>'
+   +(rows.length?'<div class="list">'+rows.map(function(x){var l=x.l;return '<div class="card"><div class="rowhead"><div class="hdr"><h3>'+esc(l.name)+'</h3><span class="muted">'+esc([l.address,l.city].filter(Boolean).join(', '))+(l.broker?'. '+esc(l.broker):'')+'</span></div><button type="button" class="btn small" data-act="openListing" data-id="'+esc(l.id)+'" data-t="overview">Open listing</button></div><ul class="tight">'+x.r.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>':'<div class="card"><div class="empty"><b>Nothing needs review</b><span>When Leah marks a platform or a send as Needs Review, it shows up here.</span></div></div>');
+}
+
+
+
+function csvCell(v){v=String(v==null?'':v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function c360Rows(ch){return state.posts.filter(function(p){return p.channel===ch&&p.status==='Ready for Leah'&&p.date&&String(p.copy||'').trim()}).sort(function(a,b){return String(a.date).localeCompare(String(b.date))||slotMin(a.time)-slotMin(b.time)})}
+function c360Csv(ch){
+  var head=['Text','Year','Month (1 to 12)','Date','Hour (From 0 to 23)','Minutes','Post Type (Post, Story, Reel)','Media URL (.mp4 recommended for videos)','No. of Repetitions (From 1-100)','Time Gap between Repetitions (DAILY, WEEKLY, MONTHLY OR YEARLY)','Pinterest Title','Pinterest Link','Youtube Title','First Comment (Facebook, Instagram, LinkedIn, Threads, Bluesky, Mastodon, X)'];
+  var out=[head.map(csvCell).join(',')];
+  c360Rows(ch).forEach(function(p){
+    var d=parseD(p.date),m=slotMin(p.time||'9:00 AM');
+    var r=[p.copy,d.getFullYear(),d.getMonth()+1,d.getDate(),Math.floor(m/60),m%60,'Post','','','','','','',''];
+    out.push(r.map(csvCell).join(','));
+  });
+  return out.join('\r\n');
+}
+function c360Panel(){
+  return '<div class="card" style="margin-bottom:14px"><h3>Send posts to Content 360</h3><p class="muted">Content 360 takes a CSV on its Bulk Posts page. Each platform needs its own file because the wording is different. Copy the file for a platform, save it as a .csv, then on Bulk Posts pick the matching group of accounts and upload it. Only posts marked Ready for Leah are included.</p>'
+   +'<div class="row-flex">'+DAILY.map(function(c){var n=c360Rows(c).length;return '<button type="button" class="btn small'+(n?'':' ghost')+'" data-act="c360Copy" data-c="'+esc(c)+'"'+(n?'':' disabled')+'>'+esc(c)+' CSV ('+n+')</button>'}).join('')+'</div>'
+   +(ui.c360Text?'<label class="field"><span>Select all and copy if the copy button did not work</span><textarea id="c360Text" rows="6" readonly>'+esc(ui.c360Text)+'</textarea></label>':'')+'</div>';
+}
+
+/* ---------- Today view ---------- */
+function todayView(){
+  var d=ui.todayDate||today();
+  var ss=state.sends.filter(function(x){return x.date===d}).sort(function(a,b){return slotMin(a.slot)-slotMin(b.slot)});
+  var cards=ss.map(function(sd){
+    var l=D.lmap[sd.listingId];
+    var mine=state.posts.filter(function(p){return p.listingId===sd.listingId&&p.date===d});
+    var missing=DAILY.filter(function(c){return !mine.some(function(p){return p.channel===c})});
+    var chips=DAILY.map(function(c){
+      var p=mine.filter(function(x){return x.channel===c})[0];
+      return '<div class="chiprow"><span class="pill">'+esc(c)+'</span>'+(p?'<span class="muted">'+esc(p.status)+'</span> <button type="button" class="btn small ghost" data-act="postCopy" data-id="'+esc(p.id)+'">Copy</button>'+(state.canWrite&&p.status==='Draft'?' <button type="button" class="btn small" data-act="postMove" data-id="'+esc(p.id)+'" data-s="Ready for Leah">Send to Leah</button>':'')+(state.canWrite&&p.status==='Ready for Leah'?' <button type="button" class="btn small" data-act="postMove" data-id="'+esc(p.id)+'" data-s="Scheduled in Content 360">Mark scheduled</button>':'')+(state.canWrite&&p.status==='Scheduled in Content 360'?' <button type="button" class="btn small" data-act="postMove" data-id="'+esc(p.id)+'" data-s="Posted">Mark posted</button>':''):'<span class="muted">Not drafted</span>')+'</div>';
+    }).join('');
+    var busy=ui.busy==='day'+sd.listingId;
+    return '<div class="card"><div class="rowhead"><h3><button type="button" class="l" data-act="openListing" data-id="'+esc(sd.listingId)+'" data-t="social">'+esc(l?l.name:'Unknown listing')+'</button></h3><span class="pill">'+esc(sd.slot||'')+'</span></div>'
+      +'<div class="row-flex"><span class="muted">Mailchimp email: '+esc(sd.status||'Not Started')+(l&&l.broker?'. Broker: '+esc(l.broker):'')+'</span>'+(state.canWrite&&sd.status!=='Complete'?'<button type="button" class="btn small ghost" data-act="sendDone" data-id="'+esc(sd.id)+'">Mark email sent</button>':'')+'</div>'
+      +'<div class="list">'+chips+'</div>'
+      +(state.canWrite&&missing.length?'<div class="row-flex"><button type="button" class="btn small" data-act="dayDraft" data-id="'+esc(sd.id)+'"'+(busy||!state.sample?' disabled':'')+'>'+(busy?'Drafting...':'Draft '+missing.length+' post'+(missing.length>1?'s':'')+' with Claude')+'</button></div>':'')+'</div>';
+  }).join('');
+  var need=ss.filter(function(sd){return DAILY.some(function(c){return !state.posts.some(function(p){return p.listingId===sd.listingId&&p.date===d&&p.channel===c})})}).length;
+  return '<div class="pagehead"><div><h2>Today</h2><p class="muted">'+esc(fmtLong(d))+'. Each listing that gets a Mailchimp email also gets a LinkedIn, Facebook, Instagram and Google Business post the same day.</p></div>'
+    +'<div class="row-flex"><button type="button" class="btn small ghost" data-act="dayShift" data-n="-1">Previous day</button><input type="date" data-f="todayDate" value="'+esc(d)+'" aria-label="Pick a day"><button type="button" class="btn small ghost" data-act="dayShift" data-n="1">Next day</button>'+(state.canWrite&&need?'<button type="button" class="btn small" data-act="dayDraftAll"'+(ui.busy==='dayall'||!state.sample?' disabled':'')+'>'+(ui.busy==='dayall'?'Drafting...':'Draft all missing posts ('+need+')')+'</button>':'')+'</div></div>'
+    +(ss.length?'<div class="list">'+cards+'</div>':'<div class="card"><div class="empty"><b>No Mailchimp sends on this day</b><span>Pick another day, or open Send Schedule and use Fill the next 3 weeks to plan the rotation.</span></div></div>');
+}
+async function dayDraftFor(sd){
+  var l=D.lmap[sd.listingId];if(!l||!state.sample)return 0;
+  var mine=state.posts.filter(function(p){return p.listingId===sd.listingId&&p.date===sd.date});
+  var missing=DAILY.filter(function(c){return !mine.some(function(p){return p.channel===c})});
+  if(!missing.length)return 0;
+  var prompt='You write social posts for Kowit and Company Real Estate Group, a commercial real estate brokerage in Northeast Ohio. Write one post for each of these channels: '+missing.join(', ')+'. Return only a JSON object whose keys are exactly those channel names and whose values are the post text.\n\nRules: use only the facts given and never invent numbers, tenants, prices or details. Plain, confident, helpful tone. No emojis. Never use hyphens or dashes of any kind, including em dashes and en dashes; use commas and colons instead. LinkedIn Kowit page: under 900 characters, professional. Facebook: under 600 characters, friendly. Instagram: under 500 characters, short lines, 5 hashtags. Google Business: under 300 characters, plain, no hashtags. End each with a clear call to action to contact the listing broker, using the contact details if given. Hashtags must contain no hyphens.\n\nListing facts:\n'+facts(l);
+  var o=await state.sample.json(prompt,{cache:false});
+  var n=0;
+  for(var i=0;i<missing.length;i++){
+    var c=missing[i],t=o&&o[c];if(!t)continue;
+    await db.collection('posts').add({listingId:sd.listingId,channel:c,kind:'Property of the Week',date:sd.date,time:sd.slot||'',copy:clean(String(t)),status:'Draft',views:null,likes:null,comments:null,clicks:null,at:Date.now(),by:state.uid});n++;
+  }
+  return n;
+}
+
+/* ---------- Claude drafting ---------- */
+function facts(l){
+  return [['Name',l.name],['Address',[l.address,l.city].filter(Boolean).join(', ')],['Type',l.type],['Status',l.status],['Size',l.size],['Lot size',l.lotSize],['Price or rate',l.price],['Zoning',l.zoning],['Highlights',l.highlights],['Description',l.description],['Target market',l.targetMarket],['Listing broker',l.broker],['Broker contact',l.brokerContact],['Sold or leased',l.closedWith?(l.closedWith+(l.closedDate?' on '+l.closedDate:'')):'']].filter(function(x){return x[1]}).map(function(x){return x[0]+': '+x[1]}).join('\n');
+}
+async function draftPost(){
+  var d=ui.postDraft,l=D.lmap[d.listingId||ui.sel];if(!l||!state.sample)return;
+  var lim=d.channel==='X'?'under 260 characters':d.channel==='LinkedIn Kowit page'||d.channel==='LinkedIn CiCi page'?'under 900 characters':'under 600 characters';
+  var prompt='You write social posts for Kowit and Company Real Estate Group, a commercial real estate brokerage in Northeast Ohio. Write one '+d.channel+' post of the type "'+d.kind+'" for the listing below.\n\nRules: use only the facts given and never invent numbers, tenants, prices or details. Plain, confident, helpful tone. No emojis. Never use hyphens or dashes of any kind, including em dashes and en dashes; use commas and colons instead. Keep it '+lim+'. End with a clear call to action to contact the listing broker, using the contact details if given. Add 3 to 5 hashtags that contain no hyphens. Return only the post text.\n\nListing facts:\n'+facts(l);
+  ui.busy='draft';ui.ctl=new AbortController();renderApp();
+  try{
+    var r=await state.sample(prompt,{signal:ui.ctl.signal,cache:false,onText:function(u){ui.postDraft.copy=clean(u.text);var el=document.getElementById('postCopy');if(el)el.value=ui.postDraft.copy}});
+    ui.postDraft.copy=clean(r.text);
+  }catch(e){if(e&&e.text)ui.postDraft.copy=clean(e.text);if(!e||e.code!=='cancelled')toast(sampleMsg(e))}
+  ui.busy='';ui.ctl=null;renderApp();
+}
+function sampleMsg(e){var c=e&&e.code;return c==='not_granted'||c==='sampling_disabled'?'Claude drafting is not turned on for this view.':c==='rate_limited'?'Too many requests right now. Try again in a minute.':'Claude could not finish that draft. Try again.'}
+async function subjectIdeas(){
+  var d=ui.sendDraft,l=D.lmap[d.listingId];if(!l||!state.sample){toast('Choose a listing first.');return}
+  ui.busy='subj';renderApp();
+  try{
+    var arr=await state.sample.json('Reply with only a JSON array of 4 short email subject lines (strings, under 70 characters each) for a Mailchimp blast about this commercial listing. Use only the facts given, do not invent anything, no emojis, and never use hyphens or dashes of any kind.\n\nListing facts:\n'+facts(l),{modelTier:'quick',cache:false});
+    ui.subjectIdeas=(Array.isArray(arr)?arr:[]).slice(0,4).map(function(s){return clean(String(s))});
+  }catch(e){toast(sampleMsg(e))}
+  ui.busy='';renderApp();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async function(e){
+  var b=e.target.closest&&e.target.closest('[data-act]');if(!b)return;
+  var a=b.dataset.act;
+  var cf=['listDel','imgDel','rowDel','extend'].indexOf(a)>=0;
+  if(!cf&&ui.confirm)ui.confirm='';
+  if(a==='tsort'){var Sx=ui.sheet[b.dataset.id],k0=b.dataset.k;if(Sx.sort===k0)Sx.dir=-Sx.dir;else{Sx.sort=k0;Sx.dir=1}renderApp()}
+  else if(a==='tcompact'){var S2=ui.sheet[b.dataset.id];S2.compact=!S2.compact;S2.w={};saveSheet();renderApp()}
+  else if(a==='tcols'){var S3=ui.sheet[b.dataset.id];S3.menu=!S3.menu;renderApp()}
+  else if(a==='twreset'){var S4=ui.sheet[b.dataset.id];S4.w={};saveSheet();renderApp()}
+  else if(a==='tclear'){ui.tq='';ui.tf={};ui.sf={};renderApp()}
+  else if(a==='view'){ui.view=b.dataset.v;ui.backTo='';ui.mobileDetail=false;try{location.hash=ui.view}catch(x){}renderApp();window.scrollTo(0,0)}
+  else if(a==='flag'){ui.fFlag=b.dataset.k;renderApp()}
+  else if(a==='sel'){ui.sel=b.dataset.id;ui.tab='overview';ui.mobileDetail=true;ui.sendDraft=null;ui.postDraft=null;ui.subjectIdeas=[];ui.showAllSends=false;try{localStorage.setItem('kowit.sel',ui.sel)}catch(x){}renderApp();window.scrollTo(0,0)}
+  else if(a==='back'){ui.mobileDetail=false;renderApp()}
+  else if(a==='tab'){ui.tab=b.dataset.t;renderApp()}
+  else if(a==='openListing'){if(ui.view!=='listings')ui.backTo=ui.view;ui.view='listings';ui.sel=b.dataset.id;ui.tab=(b.dataset.t==='mail'?'mail':'overview');ui.mobileDetail=true;ui.sendDraft=null;ui.postDraft=null;ui.fFlag='';ui.q='';ui.fStatus='';ui.fType='';ui.fBroker='';ui.fCounty='';try{location.hash='listings';localStorage.setItem('kowit.sel',ui.sel)}catch(x){}renderApp();window.scrollTo(0,0)}
+  else if(a==='exportAll'){
+    var docs=[];COLS.forEach(function(c){(state[c]||[]).forEach(function(x){var d=Object.assign({},x);var id=d.id;delete d.id;docs.push({path:c+'/'+id,data:d})})});
+    var txt=JSON.stringify({kind:'kowit-hub-export',exportedAt:new Date().toISOString(),docs:docs});
+    var ov=document.createElement('div');ov.id='exportov';ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99;display:grid;place-items:center;padding:16px';
+    ov.innerHTML='<div class="card" style="max-width:640px;width:100%;background:var(--surface,#fff)"><h3>Export all hub data</h3><p class="muted">'+docs.length+' records. Press Copy, then paste it into the Import box on the new hub.</p><textarea id="exporttxt" readonly style="width:100%;height:160px;font-size:12px"></textarea><div class="row-flex"><button type="button" class="btn small" id="exportcopy">Copy</button><button type="button" class="btn small ghost" id="exportclose">Close</button></div></div>';
+    document.body.appendChild(ov);var ta=document.getElementById('exporttxt');ta.value=txt;ta.focus();ta.select();
+    document.getElementById('exportclose').onclick=function(){ov.remove()};
+    document.getElementById('exportcopy').onclick=function(){ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(x){}if(!ok&&navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){toast('Copied')},function(){toast('Press Ctrl C to copy')});return}toast(ok?'Copied':'Press Ctrl C to copy')};
+  }
+  else if(a==='backTo'){ui.view=ui.backTo||'today';ui.backTo='';ui.mobileDetail=false;try{location.hash=ui.view}catch(x){}renderApp();window.scrollTo(0,0)}
+  else if(a==='addOpen'){ui.addOpen=true;renderApp()}
+  else if(a==='addClose'){ui.addOpen=false;ui.addDraft={};renderApp()}
+  else if(a==='addSave'){
+    var d=ui.addDraft;if(!String(d.name||'').trim()){toast('Add a property name first.');return}
+    var id=newId('listings');
+    try{await db.doc('listings/'+id).set({name:d.name.trim(),type:d.type||'Retail',broker:d.broker||'',address:d.address||'',city:d.city||'',status:'Available',platforms:{},createdAt:Date.now()});
+      ui.addOpen=false;ui.addDraft={};ui.sel=id;ui.tab='overview';ui.mobileDetail=true;toast('Listing added')}catch(x){toast('Could not add the listing.')}
+    renderApp();
+  }
+  else if(a==='checkedToday'){var l=D.lmap[ui.sel];if(l)patchListing(l.id,'lastChecked',today())}
+  else if(a==='listDel'){
+    if(ui.confirm!=='listDel'){ui.confirm='listDel';renderApp();return}
+    var l2=D.lmap[ui.sel];if(!l2)return;ui.confirm='';
+    try{
+      var jobs=[];['sends','posts','notes','images'].forEach(function(c){(D.sendsBy&&state[c]).forEach(function(r){if(r.listingId===l2.id)jobs.push([c,r])})});
+      for(var i=0;i<jobs.length;i++){await db.doc(jobs[i][0]+'/'+jobs[i][1].id).delete();if(jobs[i][0]==='images'&&state.assets){try{await state.assets.delete(jobs[i][1].assetId)}catch(x){}}}
+      await db.doc('listings/'+l2.id).delete();ui.sel=null;ui.mobileDetail=false;toast('Listing removed');
+    }catch(x){toast('Could not remove everything. Try again.')}
+    renderApp();
+  }
+  else if(a==='sendOpen'){ui.sendOpen=!ui.sendOpen;if(ui.sendOpen&&!ui.sendDraft)ensureSend('');renderApp()}
+  else if(a==='slotPick'){ensureSend('');ui.sendDraft.date=b.dataset.date;ui.sendDraft.slot=b.dataset.slot;ui.sendOpen=true;renderApp();window.scrollTo(0,0)}
+  else if(a==='sendAdd'){
+    var sd=ui.sendDraft;if(!sd||!sd.listingId){toast('Choose a listing first.');return}
+    if(!sd.date||!String(sd.slot).trim()){toast('Add a send date and time.');return}
+    var ls=D.lmap[sd.listingId];
+    try{await db.collection('sends').add({listingId:sd.listingId,date:sd.date,slot:sd.slot.trim(),campaign:(sd.campaign||(ls?ls.name:'')).trim(),subject:sd.subject||'',audience:sd.audience||'',status:sd.status||'Not Started',notes:sd.notes||'',opens:null,clicks:null,createdAt:Date.now(),by:state.uid});
+      var o=nextOpen(addDays(sd.date,0));ui.sendDraft=null;ui.subjectIdeas=[];ui.sendOpen=false;toast('Added to the schedule')}catch(x){toast('Could not add the send.')}
+    renderApp();
+  }
+  else if(a==='subjIdeas'){subjectIdeas()}
+  else if(a==='subjPick'){var i2=Number(b.dataset.i);if(ui.subjectIdeas[i2]){ui.sendDraft.subject=ui.subjectIdeas[i2];renderApp()}}
+  else if(a==='toggleSends'){ui.showAllSends=!ui.showAllSends;renderApp()}
+  else if(a==='markDone'){patch('sends',b.dataset.id,{status:'Complete'})}
+  else if(a==='extend'){
+    if(ui.confirm!=='extend'){ui.confirm='extend';renderApp();return}
+    ui.confirm='';var plan=extendPlan();toast('Adding '+plan.items.length+' sends');
+    try{for(var k=0;k<plan.items.length;k++){var it=plan.items[k];await db.collection('sends').add({listingId:it.listingId,date:it.date,slot:it.slot,campaign:it.campaign,subject:it.subject,audience:it.audience,status:'Not Started',notes:'',opens:null,clicks:null,createdAt:Date.now(),by:state.uid})}toast('Rotation extended')}catch(x){toast('Stopped part way. Check the schedule and try again.')}
+    renderApp();
+  }
+  else if(a==='rowDel'){
+    var key=b.dataset.c+b.dataset.id;
+    if(ui.confirm!==key){ui.confirm=key;renderApp();return}
+    ui.confirm='';try{await db.doc(b.dataset.c+'/'+b.dataset.id).delete()}catch(x){toast('Could not remove that.')}renderApp();
+  }
+  else if(a==='imgDel'){
+    var k2='img'+b.dataset.id;if(ui.confirm!==k2){ui.confirm=k2;renderApp();return}
+    ui.confirm='';var im=state.images.filter(function(x){return x.id===b.dataset.id})[0];
+    try{await db.doc('images/'+b.dataset.id).delete();if(im&&state.assets){try{await state.assets.delete(im.assetId)}catch(x){}}}catch(x){toast('Could not remove the photo.')}renderApp();
+  }
+  else if(a==='c360Copy'){
+    var csv=c360Csv(b.dataset.c);ui.c360Text='';
+    try{await navigator.clipboard.writeText(csv);toast('CSV copied for '+b.dataset.c)}catch(x){ui.c360Text=csv;toast('Select the text below and copy it.')}
+    renderApp();
+  }
+  else if(a==='dayShift'){ui.todayDate=addDays(ui.todayDate||today(),Number(b.dataset.n));renderApp()}
+  else if(a==='sendDone'){patch('sends',b.dataset.id,{status:'Complete'})}
+  else if(a==='dayDraft'){
+    var sd=state.sends.filter(function(x){return x.id===b.dataset.id})[0];if(!sd)return;
+    ui.busy='day'+sd.listingId;renderApp();
+    try{var n=await dayDraftFor(sd);toast(n?n+' posts drafted':'Nothing to draft')}catch(x){toast(sampleMsg(x))}
+    ui.busy='';renderApp();
+  }
+  else if(a==='dayDraftAll'){
+    var dd=ui.todayDate||today(),tot=0;ui.busy='dayall';renderApp();
+    var list=state.sends.filter(function(x){return x.date===dd});
+    try{for(var i=0;i<list.length;i++){tot+=await dayDraftFor(list[i])}toast(tot?tot+' posts drafted':'Nothing to draft')}catch(x){toast(sampleMsg(x))}
+    ui.busy='';renderApp();
+  }
+  else if(a==='emMonth'){var em0=ui.emMonth||today().slice(0,7);var emd=new Date(Number(em0.slice(0,4)),Number(em0.slice(5,7))-1+Number(b.dataset.n),1);ui.emMonth=emd.getFullYear()+'-'+pad(emd.getMonth()+1);ui.emDay='';renderApp()}
+  else if(a==='emToday'){ui.emMonth=today().slice(0,7);ui.emDay=today();renderApp()}
+  else if(a==='emDay'){ui.emDay=b.dataset.date;renderApp()}
+  else if(a==='emClear'){ui.emStatus='';ui.emListing='';renderApp()}
+  else if(a==='socTab'){ui.socTab=b.dataset.v;renderApp()}
+  else if(a==='socMonth'){var cm=ui.socMonth||today().slice(0,7);var dm=new Date(Number(cm.slice(0,4)),Number(cm.slice(5,7))-1+Number(b.dataset.n),1);ui.socMonth=dm.getFullYear()+'-'+pad(dm.getMonth()+1);ui.socDay='';renderApp()}
+  else if(a==='socToday'){ui.socMonth=today().slice(0,7);ui.socDay=today();renderApp()}
+  else if(a==='socDay'){ui.socDay=b.dataset.date;renderApp()}
+  else if(a==='socOpen'){ui.socOpen=ui.socOpen===b.dataset.id?'':b.dataset.id;renderApp()}
+  else if(a==='socClear'){ui.socialChannel='';ui.socStatus='';ui.socListing='';ui.socQ='';renderApp()}
+  else if(a==='socImgDel'){
+    var kd='socimg'+b.dataset.id;if(ui.confirm!==kd){ui.confirm=kd;renderApp();return}
+    ui.confirm='';var pi=state.posts.filter(function(x){return x.id===b.dataset.id})[0];if(!pi)return;
+    var ck5=Object.assign({},pi.checks||{});ck5.image=false;
+    try{await patch('posts',pi.id,{imageAsset:null,imageType:null,imageName:null,checks:ck5});if(state.assets&&pi.imageAsset){try{await state.assets.delete(pi.imageAsset)}catch(x){}}}catch(x){toast('Could not remove the graphic.')}
+    renderApp();
+  }
+  else if(a==='socNeedAll'){ui.socNeedAll=!ui.socNeedAll;renderApp()}
+  else if(a==='c360Toggle'){ui.c360Open=!ui.c360Open;renderApp()}
+  else if(a==='socNew'){
+    if(ui.socNew&&!b.dataset.date){ui.socNew=false;ui.postDraft=null}
+    else{ui.socNew=true;ui.postDraft={listingId:'',channel:CHANNELS[0],kind:KINDS[0],date:b.dataset.date||today(),time:'9:00 AM',copy:''}}
+    renderApp();window.scrollTo(0,0)}
+  else if(a==='socNewClose'){ui.socNew=false;ui.postDraft=null;renderApp()}
+  else if(a==='socCheck'){
+    var p3=state.posts.filter(function(x){return x.id===b.dataset.id})[0];if(!p3||!state.canWrite)return;
+    var k3=b.dataset.k,ck3=checksOf(p3),on3=!ck3[k3],need3=0;CHECKS.forEach(function(c){if(c[0]===k3)need3=c[2]});
+    var cur3=pIdx(p3),ni3=cur3,o3={};
+    if(k3==='copy'||k3==='image'){o3.checks=Object.assign({},p3.checks||{});o3.checks[k3]=on3}
+    if(on3){if(k3==='leah'||k3==='sched'||k3==='posted')ni3=Math.max(cur3,need3)}else ni3=Math.min(cur3,need3-1);
+    if(ni3!==cur3)o3.status=POST_STATUS[ni3];
+    patch('posts',p3.id,o3);
+  }
+  else if(a==='socDraftWeek'){
+    var tot3=0;ui.busy='dayall';renderApp();
+    try{var ns3=needPosts();for(var j3=0;j3<ns3.length;j3++){tot3+=await dayDraftFor(ns3[j3].s)}toast(tot3?tot3+' posts drafted':'Nothing to draft')}catch(x){toast(sampleMsg(x))}
+    ui.busy='';renderApp();
+  }
+  else if(a==='postAI'){draftPost()}
+  else if(a==='postStop'){if(ui.ctl)ui.ctl.abort()}
+  else if(a==='postSave'){
+    var pd=ui.postDraft;if(!pd||!pd.listingId){toast('Pick a listing first.');return}
+    if(!String(pd.copy||'').trim()){toast('Write the post copy first.');return}
+    try{await db.collection('posts').add({listingId:pd.listingId,channel:pd.channel,kind:pd.kind,date:pd.date,time:pd.time,copy:pd.copy,status:b.dataset.s,imageAsset:pd.imageAsset||null,imageType:pd.imageType||null,imageName:pd.imageName||null,checks:pd.imageAsset?{image:true}:{},views:null,likes:null,comments:null,clicks:null,at:Date.now(),by:state.uid});
+      ui.postDraft=null;ui.socNew=false;toast(b.dataset.s==='Ready for Leah'?'Sent to Leah':'Saved as a draft')}catch(x){toast('Could not save the post.')}
+    renderApp();
+  }
+  else if(a==='postMove'){patch('posts',b.dataset.id,{status:b.dataset.s})}
+  else if(a==='postCopy'){
+    var p=state.posts.filter(function(x){return x.id===b.dataset.id})[0];if(!p)return;
+    try{await navigator.clipboard.writeText(p.copy||'');toast('Post copied')}catch(x){
+      var ta=document.querySelector('textarea[data-id="'+b.dataset.id+'"]');if(ta){ta.focus();ta.select();toast('Text selected. Copy it with your keyboard.')}else toast('Open the listing to copy this post.')}
+  }
+  else if(a==='noteAdd'){
+    var nd=ui.noteDraft;if(!String(nd.text||'').trim()){toast('Write the note first.');return}
+    try{await db.collection('notes').add({listingId:ui.sel,kind:nd.kind,text:nd.text.trim(),by:state.uid,at:new Date().toISOString()});ui.noteDraft={kind:nd.kind,text:''};toast('Note added')}catch(x){toast('Could not add the note.')}
+    renderApp();
+  }
+});
+document.addEventListener('change',async function(e){
+  var t=e.target;if(!t||!t.dataset)return;
+  if(t.dataset.colchk){var cp=t.dataset.colchk.split('|'),S5=ui.sheet[cp[0]];if(t.checked)delete S5.hidden[cp[1]];else S5.hidden[cp[1]]=true;saveSheet();renderApp();return}
+  if(t.dataset.tl){patchListing(t.dataset.id,t.dataset.tl,t.value);return}
+  if(t.dataset.tf){ui.tf[t.dataset.tf]=t.value;renderApp();return}
+  if(t.dataset.sf){ui.sf[t.dataset.sf]=t.value;renderApp();return}
+  if(t.dataset.l!==undefined&&t.dataset.l!==''){
+    var l=D.lmap[ui.sel];if(!l)return;var v=t.value;
+    if(t.dataset.n)v=t.value===''?null:Number(t.value);
+    patchListing(l.id,t.dataset.l,v);
+  }else if(t.dataset.c){
+    var v2=t.value;if(t.dataset.n)v2=t.value===''?null:Number(t.value);
+    var o={};o[t.dataset.k]=v2;patch(t.dataset.c,t.dataset.id,o);
+  }else if(t.dataset.f){
+    var k=t.dataset.f;ui[k]=k==='range'?Number(t.value):t.value;renderApp();
+  }else if(t.dataset.d==='send.date'){
+    var o2=nextOpen(t.value);var sl=slotsFor(t.value);
+    ui.sendDraft.date=t.value;if(sl.length&&sl.indexOf(ui.sendDraft.slot)<0)ui.sendDraft.slot=sl[0];renderApp();
+  }else if(t.id&&t.id.indexOf('socImg_')===0&&t.files&&t.files[0]&&state.assets){
+    var pid=t.id.slice(7),pf=t.files[0],pp=state.posts.filter(function(x){return x.id===pid})[0];if(!pp)return;
+    ui.busy='img'+pid;renderApp();
+    try{var r5=await state.assets.upload(pf);var ck6=Object.assign({},pp.checks||{});ck6.image=true;await patch('posts',pid,{imageAsset:r5.id,imageType:r5.contentType,imageName:pf.name,checks:ck6});toast('Graphic added')}catch(x){toast(upMsg(x))}
+    ui.busy='';renderApp();
+  }else if(t.id==='socImgNew'&&t.files&&t.files[0]&&state.assets){
+    var pf2=t.files[0];ui.busy='imgnew';renderApp();
+    try{var r6=await state.assets.upload(pf2);ui.postDraft.imageAsset=r6.id;ui.postDraft.imageType=r6.contentType;ui.postDraft.imageName=pf2.name;toast('Graphic added')}catch(x){toast(upMsg(x))}
+    ui.busy='';renderApp();
+  }else if(t.id==='flyerFile'&&t.files&&t.files[0]&&state.assets){
+    var f=t.files[0],l3=D.lmap[ui.sel];if(!l3)return;
+    ui.busy='flyer';renderApp();
+    try{var r=await state.assets.upload(f);await patch('listings',l3.id,{flyerAsset:r.id,flyerType:r.contentType,flyerFileName:f.name,flyerUpdated:today(),updatedAt:Date.now()});toast('Flyer added')}catch(x){toast(upMsg(x))}
+    ui.busy='';renderApp();
+  }else if(t.id==='photoFile'&&t.files&&t.files.length&&state.assets){
+    var fl=Array.prototype.slice.call(t.files),l4=D.lmap[ui.sel];if(!l4)return;
+    ui.busy='photos';renderApp();var ok=0;
+    for(var i=0;i<fl.length;i++){try{var r2=await state.assets.upload(fl[i]);await db.collection('images').add({listingId:l4.id,assetId:r2.id,caption:'',at:Date.now(),by:state.uid});ok++}catch(x){toast(upMsg(x));break}}
+    ui.busy='';renderApp();if(ok)toast(ok+' photo'+(ok===1?'':'s')+' added');
+  }
+});
+function upMsg(x){var c=x&&x.code;return c==='too_large'?'That file is over the 20 MB limit.':c==='unsupported_type'?'That file type is not supported. Use PNG, JPG, WEBP or MP4.':c==='quota_or_state'?'This page is out of file storage.':'The upload did not finish. Try again.'}
+document.addEventListener('input',function(e){
+  var t=e.target;if(!t||!t.dataset)return;
+  if(t.id==='q'){ui.q=t.value;renderApp();return}
+  if(t.id==='tq'){ui.tq=t.value;renderApp();return}
+  if(t.id==='socq'){ui.socQ=t.value;renderApp();return}
+  var d=t.dataset.d;if(!d)return;
+  var p=d.split('.'),g=p[0],k=p[1];
+  var key=g==='add'?'addDraft':g==='send'?'sendDraft':g==='post'?'postDraft':'noteDraft';
+  if(!ui[key])ui[key]={};
+  ui[key][k]=t.value;
+});
+window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');if(['today','tracker','emailcal','listings','social'].indexOf(h)>=0&&h!==ui.view){ui.view=h;renderApp()}});
+document.addEventListener('change',function(e){var t=e.target;if(t&&t.dataset&&t.dataset.d&&(t.tagName==='SELECT')&&t.dataset.d!=='send.date'){var g=t.dataset.d.split('.')[0];if(g==='send'&&t.dataset.d==='send.listingId'){var l=D.lmap[t.value];if(l&&ui.sendDraft&&!ui.sendDraft.campaign)ui.sendDraft.campaign=l.name;renderApp()}}});
+
+loadSheet();
+derive();
+boot();
+})();
+</script>
+
+</body></html>
