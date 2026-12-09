@@ -169,7 +169,7 @@ const PIPE_BAR = { "Planned": "#C9CDDA", "Outlined": "#7C9BFF", "Draft": "#A777F
 const COLS = {
   lessons: { label: "Lessons", group: "Department", intro: "Story based lessons in 12 departments. <b>Storybooks</b> for ages 4 to 6, <b>story adventures</b> for ages 7 to 10. Each one pager shows the website lesson fields and what is still missing." },
   feelings: { label: "Big Feelings", group: "Feeling", intro: "Twenty picture books, each built on one feeling problem and one coping tool. Filed under Social & Emotional Learning in the Feel & Grow world." },
-  greats: { label: "The Greats", group: "Type", intro: "<b>The Greats: Untold Stories of Courage That Changed the World.</b> Extraordinary People. Real History. Inspiring Young Minds. Book numbers are proposed; two books are already written." },
+  greats: { label: "The Greats", group: "Type", intro: "<b>The Greats: Untold Stories of Courage That Changed the World.</b> Extraordinary People. Real History. Inspiring Young Minds. Book numbers are proposed; two books are already written. The <b>African Royalty</b> group holds 26 kings, queens and emperors, each with the kingdom or region they ruled." },
   people: { label: "People Directory", group: "Category", intro: "Every person from your A to Z master directory, with the story page written for ages 4 to 10. Filed under History & Culture in the People & Perspectives world." },
   stories: { label: "History Stories", group: "Category", intro: "Thirty video hooks for Mrs. Evans' channel, aimed at teens. Facts were checked; open any entry to see what changed." },
   activities: { label: "Activities", group: "Topic", intro: "Family and classroom activities from your website, each linked to the department it supports." },
@@ -181,6 +181,25 @@ const COLS = {
 };
 const CONTENT = ["lessons", "feelings", "greats", "people", "stories", "activities", "books"];
 const SITE = ["characters", "departments", "worlds", "programs"];
+/* African Royalty group inside The Greats: the four royals already listed are regrouped, and the rest are added as Books 21 and up. */
+const ROYAL_GROUP = "African Royalty", ROYAL_COLOR = "#C77B00", GREATS_SERIES = "The Greats: Untold Stories of Courage That Changed the World";
+[["greats-1", "Zazzau, Nigeria"], ["greats-2", "Mali Empire"], ["greats-3", "Ndongo and Matamba, Angola"], ["greats-4", "Asante Empire, Ghana"]].forEach(([k, r]) => {
+  const it = ITEMS.find(i => i.key === k);
+  if (it) { it.group = ROYAL_GROUP; it.color = ROYAL_COLOR; it.fields.push(["Kingdom or region", r, "text"]); }
+});
+[["Queen Makeda", "Sheba, Ethiopian tradition"], ["Queen Hatshepsut", "Ancient Egypt"], ["Queen Nefertiti", "Ancient Egypt"], ["Queen Tiye", "Ancient Egypt"],
+ ["Queen Nandi", "Zulu Kingdom"], ["Queen Moremi Ajasoro", "Ile Ife, Yoruba tradition"], ["Queen Idia", "Kingdom of Benin"], ["Queen Ranavalona I", "Madagascar"],
+ ["Queen Amanishakheto", "Kingdom of Kush"], ["Queen Shanakdakhete", "Kingdom of Kush"], ["Sundiata Keita", "Mali Empire"], ["Shaka Zulu", "Zulu Kingdom"],
+ ["King Piye", "Kingdom of Kush"], ["King Taharqa", "Kingdom of Kush and Egypt"], ["King Tenkamenin", "Ghana Empire"], ["Sunni Ali", "Songhai Empire"],
+ ["Askia Muhammad", "Songhai Empire"], ["Oba Ewuare", "Kingdom of Benin"], ["King Moshoeshoe I", "Basotho Kingdom"], ["Emperor Menelik II", "Ethiopia"],
+ ["Emperor Ezana", "Kingdom of Aksum"], ["Queen Amanirenas", "Kingdom of Kush, Sudan"]].forEach(([name, region], n) => {
+  const num = 21 + n;
+  ITEMS.push({ key: "greats-" + num, col: "greats", code: "Book " + num, title: name, sub: region, group: ROYAL_GROUP, world: "People & Perspectives", color: ROYAL_COLOR,
+    ageMin: 6, ageMax: 10, genre: "Picture book biography", base: "Planned",
+    fields: [["Series", GREATS_SERIES, "text"], ["Kingdom or region", region, "text"]], chars: [], quiz: [], related: [], dept: "History & Culture",
+    wix: [["Title", name], ["Collection", "The Greats"], ["Department", "History & Culture"], ["Status", "Planned"], ["Description", ""], ["Recommended ages", "Ages 6 to 10"], ["Reading level (verified only)", ""], ["Educational objectives", ""], ["Featured characters", ""], ["Cover", ""], ["Cover approved", "No"], ["Purchase link", ""], ["Featured", ""]],
+    grade: "Grade 1 to Grade 5" });
+});
 const BYKEY = {}; ITEMS.forEach(i => { BYKEY[i.key] = i; });
 
 ITEMS.forEach(it => {
