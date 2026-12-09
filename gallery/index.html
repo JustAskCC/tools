@@ -1787,63 +1787,15 @@ characters.forEach((c, i) => {
 });
 
 
-const fixes = [
-  ["Decided on the voice call (applied)", [
-    "Principal is Ms. Vivian Hawthorne (text sheet added; views and expressions still to upload).",
-    "Mr. Thaddeus Whitmore keeps his name; history teacher.",
-    "Grandpa Robert and Grandma Lu are divorced and he never remarried. Margaret is gone from his sheet; Mr. Harrison is the only widower named Margaret.",
-    "Grandma Lu is CiCi's mother. Her name is just Grandma Lu. Tagline is The Root of the Family; CiCi keeps The Heart of the Family.",
-    "CiCi goes by Caver (her dad's name). Chloe, Carter, Reggie and Fred keep their dad's name, Charles. Reggie and Fred are Big Brother Reggie and Big Brother Fred, with no last names.",
-    "Great Cobbler War: Grandma Lu and Grandpa Robert argue over whose peach cobbler is best.",
-    "Twins Zoe and Zuri are the Banks Sisters, both age 11, mischievous hallway judges who whisper rumors.",
-    "Aaliyah Smith, age 16, sister of Malik Smith (the picture book hero, also called Little M). They are neighbors.",
-    "Ava Lawson (feeling overwhelmed by noise, then finding calm). Skylar Price, the volleyball athlete (handling pressure and losing gracefully). Amara Collins (shyness and making a new friend).",
-    "Mr. Brooks keeps his name and teaches math and chess. Beret, round glasses and long beard as drawn. The mistakes line is painted on his wall: Mistakes prove you're thinking.",
-    "Mr. Andre Smith (Black, 6 feet 2) teaches financial literacy and is Chloe's 6th grade teacher. Says Nobody is on day one. Let's get some reps in.",
-    "Mrs. Noelle Bellamy keeps the Not yet gag and the Every student has a story line. Chloe's 6th grade Language Arts teacher.",
-    "Mr. Jordan Ellis teaches everyday science to the younger kids. Mr. Mateo Rivera runs the robotics club and competition team in The Garage; his niece is Gabby.",
-    "Izzy (locs, green red and gold head wrap) is the creative writing and poetry teacher, with a Stories Change Everything banner. Her full name comes later.",
-    "Ms. Harmony Reyes teaches instruments and band. Professor Santiago handles voice, choir and songwriting; Jules handles production.",
-    "Carter's discoverers: Mr. Love sees his ideas first, Jules pushes his beats, Professor Santiago helps with lyrics, Mr. Brooks sharpens chess strategy, Reggie mentors his production.",
-    "Mr. Love teaches Carter. Mrs. Bellamy and Mr. Smith teach Chloe.",
-    "Ms. Lily Thompson is Chloe and Carter's former 3rd grade teacher. Her saying is Be kind. Be brave. Be you. Her dream is a cozy children's bookstore.",
-    "Ms. Ramirez, the counselor, has her own saying: Big feelings don't make you bad. They make you human. She helps Lily Grace with her worries, and the lock checking stays.",
-    "Coach Brielle Daniels teaches dance fitness (Zumba is a trademark).",
-    "Mr. Murphy keeps only a few small shamrock touches.",
-    "Jules keeps the Korean name Park Jun Yong on his robe. Kaito is Jules's nephew (Jules's sister's son), Korean and Japanese American, and a beat builder with Carter. Maya is the coder and designer.",
-    "Mrs. Grumble does cinnamon rolls on Friday now, not cookies. Mr. Harrison keeps his famous chocolate chip cookies.",
-    "Alicia (CiCi's sister) has four girls: Bailey (8), BeBe (Bianca, 6), and twins Cameila and Celina, age 4. Her four girls are Chloe and Carter's cousins. Her husband Mike, an electrician, is the girls' dad.",
-    "Reggie is 5'8\", shorter, huskier and more muscular. Navy veteran turned music producer. Locs are canon for both him and Fred.",
-    "Fred is 19 and in college, taller and leaner.",
-    "Darius's sheet softened for young readers; the lessons stay.",
-    "Carter wears glasses; add them to his own sheet.",
-    "Grandpa Robert keeps the Medal of Honor on purpose, to teach hard lessons about discipline.",
-    "Ms. Chanel is 38.",
-    "Everyone is stylized Pixar. Mr. Love and Mr. Brooks use their stylized sheets.",
-    "Real brands come off. The cast wears Cool Kids University gear, with simple look alike styles where needed.",
-    "Every school is Cool Kids University. Sugarbear, Westview, Friendly Elementary and Maple Grove are gone, along with the Sugarbear crests.",
-    "Maple Grove neighborhood is dropped; new neighborhood names come later.",
-    "Reggie keeps locs and Fred keeps locs."
-  ]],
-  ["Still open", [
-    "Chloe: upload her sheet (she has braids). Her friendship panels in other sheets need to match her.",
-    "Izzy's full name.",
-    "Mia, Micah and Michael, and Principal Hawthorne's views and expressions.",
-    "New neighborhood names.",
-    "Redraw sheets that still show old names or logos: Mr. Smith's name tag, Mr. Brooks's sheet, Izzy's head wrap, Mrs. Grumble's school text, Lily Thompson's school text.",
-    "Replace real brand logos on every sheet with Cool Kids University designs (Nike, Jordan, Converse, Vans, Apple, Dodgers, Bulls, alo, Dunks, LEGO, Takis, EpiPen, Apple Watch).",
-    "Add a Cool Kids University logo to every sheet.",
-    "Mr. Murphy's shamrock touches and Jules's robe text need one more pass.",
-    "Carter's sheet needs glasses added.",
-    "Art: Chloe looks different in other sheets' friendship panels."
-  ]]
-];
+const fixes = [];
+if (fixes.length) {
 nav.insertAdjacentHTML("beforeend", `<span class="glab">Notes</span><a href="#fix-list" style="border-color:var(--flag);color:var(--flag)">Fix List</a>`);
 main.insertAdjacentHTML("beforeend", `<section id="fix-list" class="fix">
   <div class="top"><span class="num">Running Notes</span><h2>Fix List</h2></div>
   <p class="note">Everything we need to change or decide. We'll go through it together.</p>
   ${fixes.map(([t, items]) => `<div class="grp"><h3>${esc(t)}</h3><ol>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`).join("")}
 </section>`);
+}
 
 main.insertAdjacentHTML("beforeend", `<section id="new-characters">
   <div class="top"><span class="num">Inbox</span><h2>New Characters</h2></div>
