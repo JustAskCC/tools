@@ -690,8 +690,13 @@ function bindBio() {
   if (ws) ws.addEventListener("click", async () => {
     const msg = $("wsMsg"); msg.textContent = "Getting the worksheet...";
     try {
-      const dl = await window.claude.use("downloads");
-      if (!dl) { msg.textContent = "Saving is not available in this view. Open the page directly in Claude and try again."; return; }
+      const dl = (window.claude && window.claude.use) ? await window.claude.use("downloads") : null;
+      if (!dl) {
+        const a = document.createElement("a"); a.href = b.worksheet; a.download = b.key + "-worksheet.pdf"; a.target = "_blank"; a.rel = "noopener";
+        document.body.appendChild(a); a.click(); a.remove();
+        msg.textContent = "Opening the worksheet. Save or print it from the PDF."; return;
+      }
+      if (false) { msg.textContent = "Saving is not available in this view. Open the page directly in Claude and try again."; return; }
       const r = await fetch(b.worksheet); if (!r.ok) throw 0;
       const buf = await r.arrayBuffer();
       await dl.save({ filename: b.key + "-worksheet.pdf", data: buf });
