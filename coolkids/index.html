@@ -680,12 +680,28 @@ function bioView() {
     <div class="bio-photo">Photo box: add a licensed or public domain photo here</div>
     ${secs}
     <div class="bio-src"><b>Sources:</b> ${esc(b.sources)}</div>
-    <div class="bio-actions"><button type="button" class="bio-btn" id="wsSave">Save printable worksheet and answer key (PDF)</button><span id="wsMsg" style="align-self:center;font-size:13px"></span></div>
+    <div class="bio-actions"><button type="button" class="bio-btn" id="bpSave">Save this biography as a PDF</button><button type="button" class="bio-btn" id="wsSave">Save printable worksheet and answer key (PDF)</button><span id="wsMsg" style="align-self:center;font-size:13px"></span></div>
     <div class="bio-quiz"><h2 style="margin-top:0">Quick Quiz</h2>${quiz}<div id="bioScore" style="font-weight:700"></div></div></div>`;
 }
 function bindBio() {
   const back = $("bioBack"); if (back) back.addEventListener("click", () => go("bio"));
   const b = BIOS.find(x => x.key === state.bio) || BIOCACHE[state.bio]; if (!b) return;
+  const bp = $("bpSave");
+  if (bp) bp.addEventListener("click", async () => {
+    const msg = $("wsMsg"); msg.textContent = "Getting the biography...";
+    const path = "biopdfs/" + b.key + ".pdf";
+    try {
+      const dl = (window.claude && window.claude.use) ? await window.claude.use("downloads") : null;
+      if (dl) {
+        const r = await fetch(path); if (!r.ok) throw 0;
+        await dl.save({ filename: b.key + "-biography.pdf", data: await r.arrayBuffer() });
+        msg.textContent = "Saved. Open the PDF to read or print it."; return;
+      }
+      const a = document.createElement("a"); a.href = path; a.download = b.key + "-biography.pdf"; a.target = "_blank"; a.rel = "noopener";
+      document.body.appendChild(a); a.click(); a.remove();
+      msg.textContent = "Opening the biography. Save or print it from the PDF.";
+    } catch (e) { msg.textContent = (e && e.code === "declined") ? "Cancelled." : "Could not save. Please try again."; }
+  });
   const ws = $("wsSave");
   if (ws) ws.addEventListener("click", async () => {
     const msg = $("wsMsg"); msg.textContent = "Getting the worksheet...";
