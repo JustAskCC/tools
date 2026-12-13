@@ -392,7 +392,8 @@ function tabs() {
   const n = c => ITEMS.filter(i => i.col === c).length;
   const b = (k, label, count) => `<button type="button" data-v="${k}" aria-current="${state.view === k}">${label}${count != null ? ` <span class="n">${count}</span>` : ""}</button>`;
   $("tabs").innerHTML = b("tracker", "Tracker", ITEMS.length) + `<span class="sep"></span>` + CONTENT.map(c => b(c, COLS[c].label, n(c))).join("") +
-    `<span class="sep"></span>` + SITE.map(c => b(c, COLS[c].label, n(c))).join("");
+    `<span class="sep"></span>` + SITE.map(c => b(c, COLS[c].label, n(c))).join("") +
+    `<span class="sep"></span>` + b("bio", "Extensive Biographies", BIOS.length + BIO_INDEX.length);
   $("tabs").querySelectorAll("button").forEach(x => x.addEventListener("click", () => go(x.dataset.v)));
 }
 
