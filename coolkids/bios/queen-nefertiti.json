@@ -1,0 +1,125 @@
+{
+ "key": "queen-nefertiti",
+ "name": "Queen Nefertiti",
+ "title": "The Queen Whose Name Means The Beautiful One Has Come",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 23",
+ "born": "About 1370 BC, in Egypt (exact place uncertain)",
+ "died": "About 1330 BC, in Egypt (exact date unknown)",
+ "known": "Being a powerful queen of ancient Egypt beside her husband Pharaoh Akhenaten, and being remembered in a world famous painted bust",
+ "sections": [
+  [
+   "Nefertiti was born in ancient Egypt around 1370 BC. Historians do not know exactly where she was born or who her family was, because records from that time are broken and incomplete. Some think she may have come from a noble family in Egypt.",
+   "Her name, Nefertiti, means 'the beautiful one has come.' It is one of the most famous names in history."
+  ],
+  [
+   "Nefertiti lived during the time called the New Kingdom, when Egypt was rich and powerful. Egyptians honored many gods, such as Amun, Ra and Isis, and temples with strong priests were all over the land.",
+   "Egypt's pharaohs often married royal women who helped them rule. A queen could be a partner with the pharaoh in important ceremonies."
+  ],
+  [
+   "As a young woman, Nefertiti married a prince who became Pharaoh Amenhotep IV. He later changed his name to Akhenaten. She became the Great Royal Wife, the most important queen.",
+   "Because there are few written records about her early life, what we know about her education is limited. But she clearly understood religion, ceremonies and royal duty, because she held a big role in them."
+  ],
+  [
+   "Nefertiti and Akhenaten made big changes to Egyptian life. They worshiped one main god, called the Aten, the disc of the sun, instead of the many traditional gods. They moved the capital to a brand new city that they built in the desert, called Akhetaten, now known as Amarna.",
+   "Nefertiti was shown in art almost as an equal to the pharaoh. In some pictures she wears the tall flat topped crown and appears in important ceremonies. She and Akhenaten had six daughters, and the family was often shown together, which was unusual for royal art at the time."
+  ],
+  [
+   "Nefertiti helped lead a new style of art. Pictures from this time are called Amarna art, and they show people in softer, more natural ways, such as playing and hugging their children. They show the royal family bathed in the sun's rays.",
+   "The most famous piece of art is a painted limestone bust of Nefertiti, found in 1912 in the workshop of the sculptor Thutmose at Amarna. It is now in a museum in Berlin, Germany, and it is one of the most recognized artworks from the ancient world.",
+   "Nefertiti is also remembered as one of the most powerful queens in history."
+  ],
+  [
+   "The big changes the royal couple made were not welcomed by everyone. The priests of the older gods lost power and wealth. After Akhenaten died, the new rulers went back to the old gods and moved the capital away from Amarna.",
+   "Records of Nefertiti stop around the twelfth year of Akhenaten's rule. No one knows for sure what happened to her. Some historians think she may have ruled for a short time after him under a different name, but that is still being debated.",
+   "Her tomb and mummy have not been identified, and people are still searching."
+  ],
+  [
+   "Nefertiti's face has become a symbol of beauty and power. The bust of Nefertiti is shown in books, on posters and in museums, and people still debate whether it should be returned to Egypt.",
+   "Her daughter Ankhesenamun married a young pharaoh named Tutankhamun, who is one of the most famous kings of all time. This means Nefertiti is part of the family story of a famous young king.",
+   "Her story also reminds us how mysterious ancient history can be. There are still things we do not know, and every new discovery can change what we think."
+  ],
+  {
+   "list": [
+    "Her name means the beautiful one has come.",
+    "She had six daughters.",
+    "Her husband changed his name to Akhenaten.",
+    "The family worshiped the sun disc, called the Aten.",
+    "The new capital city was called Akhetaten, now Amarna.",
+    "The famous bust was found in 1912.",
+    "The bust is now in a museum in Berlin.",
+    "Her mummy has not been identified for sure."
+   ]
+  },
+  [
+   {
+    "q": "Beauty is strongest when it comes with courage.",
+    "t": " This is not a quote from Nefertiti. It is a lesson from her story: she is remembered for her beauty and also for her important role as a leader."
+   },
+   "Lessons from her life: stand beside the people you work with, welcome new ideas, and remember that being remembered is a gift we give to each other."
+  ],
+  [
+   "Nefertiti matters because she shows that women in ancient Egypt could hold great power. Her image is among the most famous in the world.",
+   "She also reminds us that history is still being discovered. Every year, archaeologists learn more about ancient Egypt, and every discovery helps us understand real people from long ago."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; Neues Museum, Berlin; Metropolitan Museum of Art; British Museum; National Geographic. Much about Nefertiti is uncertain, including her family and her fate, and the profile says so.",
+ "quiz": [
+  {
+   "q": "What does Nefertiti's name mean?",
+   "o": [
+    "The beautiful one has come",
+    "The sun king",
+    "The golden crown",
+    "The river queen"
+   ],
+   "a": 0,
+   "e": "Nefertiti means 'the beautiful one has come.'"
+  },
+  {
+   "q": "Who was her husband?",
+   "o": [
+    "Akhenaten",
+    "Ramses",
+    "Tutankhamun",
+    "Menelik"
+   ],
+   "a": 0,
+   "e": "She married Pharaoh Akhenaten, who first had the name Amenhotep IV."
+  },
+  {
+   "q": "What did the royal family worship?",
+   "o": [
+    "The Aten, the sun disc",
+    "A giant crocodile",
+    "A mountain",
+    "A star in Orion"
+   ],
+   "a": 0,
+   "e": "They worshiped the Aten, the disc of the sun."
+  },
+  {
+   "q": "What famous object shows Nefertiti's face?",
+   "o": [
+    "A painted bust",
+    "A pyramid",
+    "A gold coin",
+    "A ship"
+   ],
+   "a": 0,
+   "e": "A painted limestone bust, found in 1912, is one of the most famous artworks from ancient Egypt."
+  },
+  {
+   "q": "How many daughters did she have?",
+   "o": [
+    "Six",
+    "One",
+    "Ten",
+    "None"
+   ],
+   "a": 0,
+   "e": "Nefertiti and Akhenaten had six daughters."
+  }
+ ],
+ "worksheet": "worksheets/queen-nefertiti.pdf"
+}

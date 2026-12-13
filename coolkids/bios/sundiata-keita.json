@@ -1,0 +1,126 @@
+{
+ "key": "sundiata-keita",
+ "name": "Sundiata Keita",
+ "title": "The Boy Who Could Not Walk and Became a Great King",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 31",
+ "born": "About 1217, in Niani, in the Mali region of West Africa",
+ "died": "About 1255, in West Africa, at about age 38",
+ "known": "Founding the Mali Empire, defeating the king Sumanguru at the Battle of Kirina, and being remembered in the Epic of Sundiata",
+ "sections": [
+  [
+   "Sundiata was born around 1217 in the land of Manden, in West Africa. His father, Maghan Kon Fatta, was a king of a small kingdom called Kangaba. His mother, Sogolon, was said to be strong and wise, and she is remembered in the epic as the Buffalo Woman.",
+   "The story of Sundiata is told in a long poem called the Epic of Sundiata. It was first told aloud by special storytellers called griots, who kept history alive by memory and song. Some details are history and some are legend."
+  ],
+  [
+   "In the 1200s, West Africa was a place of many small kingdoms. A powerful king named Sumanguru Kante ruled the Sosso kingdom and had conquered many neighbors. The people of Manden were afraid.",
+   "Gold from West Africa, along with salt from the desert, was traded across the Sahara. Whoever controlled the trade routes could become very rich."
+  ],
+  [
+   "According to the epic, Sundiata could not walk when he was a child. Other children teased him, and his mother was sad. The legend says he did not stand until he was about seven years old.",
+   "One day, he asked the blacksmith to make an iron rod. He pulled himself up with it, and the rod bent as he stood. After that day, Sundiata grew strong. He also learned from hunters, soldiers and the wise people of his kingdom."
+  ],
+  [
+   "When Sundiata's father died, other people took power and sent Sundiata and his mother away. They traveled to other kingdoms for years, and Sundiata learned to lead and to gain friends.",
+   "Meanwhile, Sumanguru conquered the Manden. Many people asked Sundiata to come back and help. He gathered an army of allies from different groups.",
+   "Around 1235, Sundiata's army met Sumanguru's at the Battle of Kirina. Sundiata won, and Sumanguru's power ended. After the victory, Sundiata became the first emperor, or mansa, of a new empire called Mali."
+  ],
+  [
+   "Sundiata united many clans and kingdoms into the Mali Empire. He made his capital at Niani and brought peace to the region. Mali soon became one of the richest empires in the world, thanks to gold and trade.",
+   "According to tradition, he held a great meeting around 1236 where laws were announced. This agreement is called the Manden Charter, or Kouroukan Fouga. It said things like every life is precious and that everyone has the right to speak and be safe. It is one of the oldest records of human rights in the world.",
+   "UNESCO has recognized the Manden Charter as an important cultural treasure."
+  ],
+  [
+   "Sundiata's early life was very hard. He was teased, left out, and forced to leave home. It must have taken great courage to keep going.",
+   "War was also part of his story. Battles can be frightening and cause suffering, even when they end well. The epic shows that peace is most important after a victory.",
+   "Because his story was told by memory, there are many versions, and historians study them carefully."
+  ],
+  [
+   "Sundiata died around 1255. Some stories say he drowned in a river, but no one is sure. His empire, Mali, lasted for hundreds of years and reached its height under Mansa Musa about seventy years after Sundiata's time.",
+   "Griots still tell his story today in Mali, Guinea and nearby countries. The epic has been written down, and it is studied in schools around the world.",
+   "He is often called the Lion King of Mali, and people say his story inspired stories, plays and even films."
+  ],
+  {
+   "list": [
+    "His mother was called the Buffalo Woman.",
+    "He could not walk until about age seven, according to the epic.",
+    "An iron rod bent when he first stood.",
+    "The story is told by griots, who keep history in songs.",
+    "He won at the Battle of Kirina around 1235.",
+    "He founded the Mali Empire.",
+    "The Manden Charter is one of the oldest records of human rights.",
+    "Mansa Musa ruled Mali about seventy years after he died."
+   ]
+  },
+  [
+   {
+    "q": "Even when you start slowly, you can still rise.",
+    "t": " This is not a quote from Sundiata. It is a lesson from his story: he could not walk as a child, but he became a great king."
+   },
+   "Lessons from his life: do not let teasing stop you, keep going when things are hard, and bring people together."
+  ],
+  [
+   "Sundiata matters because he founded one of Africa's greatest empires. His story is also a reminder that being different does not mean being less.",
+   "He is a symbol of hope. People remember a boy who started with a struggle and used courage, friends and wisdom to help his whole land."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; D. T. Niane, Sundiata: An Epic of Old Mali; UNESCO, Manden Charter oral tradition; British Museum; Oxford Research Encyclopedia of African History. The epic is part legend, so dates and details are approximate.",
+ "quiz": [
+  {
+   "q": "What are the storytellers who tell Sundiata's epic called?",
+   "o": [
+    "Griots",
+    "Pharaohs",
+    "Oba",
+    "Scribes"
+   ],
+   "a": 0,
+   "e": "Griots keep history alive with stories and songs."
+  },
+  {
+   "q": "What did Sundiata use to stand up in the epic?",
+   "o": [
+    "An iron rod",
+    "A rope",
+    "A horse",
+    "A tree branch"
+   ],
+   "a": 0,
+   "e": "The blacksmith made an iron rod that he used to stand."
+  },
+  {
+   "q": "Who did Sundiata defeat at Kirina?",
+   "o": [
+    "Sumanguru",
+    "Menelik",
+    "Tutankhamun",
+    "Shaka"
+   ],
+   "a": 0,
+   "e": "He defeated Sumanguru Kante at the Battle of Kirina."
+  },
+  {
+   "q": "What empire did he found?",
+   "o": [
+    "Mali",
+    "Zulu",
+    "Benin",
+    "Songhai"
+   ],
+   "a": 0,
+   "e": "Sundiata founded the Mali Empire."
+  },
+  {
+   "q": "What is the Manden Charter?",
+   "o": [
+    "An old record of rights and rules",
+    "A kind of boat",
+    "A song for dancing",
+    "A map"
+   ],
+   "a": 0,
+   "e": "It is one of the oldest records of human rights."
+  }
+ ],
+ "worksheet": "worksheets/sundiata-keita.pdf"
+}

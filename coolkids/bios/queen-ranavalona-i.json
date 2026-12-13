@@ -1,0 +1,126 @@
+{
+ "key": "queen-ranavalona-i",
+ "name": "Queen Ranavalona I",
+ "title": "The Queen Who Kept Madagascar Independent",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 28",
+ "born": "About 1778, in Ambatomanoina, Madagascar",
+ "died": "August 16, 1861, in Antananarivo, Madagascar, at about age 83",
+ "known": "Ruling Madagascar for 33 years, keeping the island independent from European control, and also being remembered for harsh rules and hard times for many people",
+ "sections": [
+  [
+   "Ranavalona was born around 1778 in a village in the highlands of the island of Madagascar, off the east coast of Africa. Her birth name was Ramavo. She came from a family that was part of the royal circle, but she was not born to be queen.",
+   "Madagascar is a large island with many different peoples and kingdoms. Ramavo grew up in the Merina kingdom, which was getting stronger and bigger in the late 1700s and early 1800s."
+  ],
+  [
+   "The Merina kingdom was led by powerful kings who wanted to unite the whole island. Europeans, especially the British and the French, were interested in Madagascar and wanted to trade with it and sometimes control it.",
+   "Around this time, Madagascar's rulers had to decide how much to work with outsiders and how much to protect their own customs. These were important and difficult choices."
+  ],
+  [
+   "Ramavo learned about court life and about what it meant to be part of the Merina royal family. As a young woman, she married Prince Radama, who became King Radama I.",
+   "Radama I welcomed some European ideas, including schools, new weapons and Christian missionaries. He worked with the British. His wife watched all of this closely."
+  ],
+  [
+   "When Radama I died in 1828, there was a quick and tense struggle over who would rule. Ramavo took the throne and took the name Ranavalona. She was queen of the Merina kingdom for 33 years.",
+   "Ranavalona wanted Madagascar to stay in charge of itself. She was suspicious of foreign powers who she thought wanted to take over, and she ended many agreements her husband had made. She sent foreign missionaries and teachers away.",
+   "She also kept her army strong, and she built up the royal palace at Antananarivo, the capital."
+  ],
+  [
+   "Ranavalona's biggest achievement is that Madagascar stayed independent during her reign. In a time when European powers were taking control of much of Africa, Madagascar remained under its own rule. She even fought off French and British ships that attacked the port of Tamatave in 1845.",
+   "Her reign also saw big building projects and the strengthening of a government that could run the island.",
+   "Many Malagasy people today are proud that their island kept its independence for so long."
+  ],
+  [
+   "Ranavalona's rule was also very harsh. She forbade Christianity, which she saw as a danger to Malagasy customs, and many Christians were punished, some very severely. This is a painful part of history, and it is important to remember that no one should be hurt for their beliefs.",
+   "She also required people to do forced labor for the government, building roads, working in factories and fighting in the army. Many people suffered, and historians believe that a lot of people lost their lives during those years.",
+   "Because her rule was so difficult, historians still disagree about how she should be remembered."
+  ],
+  [
+   "Ranavalona died in 1861, and her son became King Radama II. His rule opened the island to foreigners again, but Madagascar remained independent for another thirty five years, until the French took control in 1896.",
+   "Today the queen's palace, called the Rova of Antananarivo, still stands on a hill above the capital, and it is a symbol of Madagascar's history.",
+   "Historians continue to study her, because she is a good example of a leader who protected her country and also hurt many of her own people."
+  ],
+  {
+   "list": [
+    "Her birth name was Ramavo.",
+    "She ruled Madagascar for 33 years.",
+    "She took power in 1828 after her husband died.",
+    "Her kingdom stayed independent during her time.",
+    "She fought off a French and British attack in 1845.",
+    "She banned Christianity, and many Christians suffered.",
+    "People were forced to do labor for the government.",
+    "Her son became King Radama II."
+   ]
+  },
+  [
+   {
+    "q": "A leader must care for the freedom and the safety of every person.",
+    "t": " This is not a quote from Ranavalona. It is a lesson from her story: she protected the island's independence, but she did not protect all of her people."
+   },
+   "Lessons from her life: protecting your home is important, but how you treat people matters too. Good leaders must be fair as well as strong."
+  ],
+  [
+   "Ranavalona I matters because she kept Madagascar independent in a time when many African lands were taken by Europeans. She is part of the island's pride.",
+   "She also reminds us that history is complicated. A leader can protect a country and still cause great harm, and it is our job to learn about both parts of the story."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; Oxford Research Encyclopedia of African History; Malagasy history sources compiled by the University of Antananarivo; Gwyn Campbell, An Economic History of Imperial Madagascar. Historians disagree about the number of people who died from forced labor and persecution, so numbers are not given.",
+ "quiz": [
+  {
+   "q": "What island did Ranavalona rule?",
+   "o": [
+    "Madagascar",
+    "Cuba",
+    "Zanzibar",
+    "Sicily"
+   ],
+   "a": 0,
+   "e": "She ruled the island of Madagascar, off the coast of southeastern Africa."
+  },
+  {
+   "q": "How long did she rule?",
+   "o": [
+    "33 years",
+    "3 years",
+    "100 years",
+    "1 year"
+   ],
+   "a": 0,
+   "e": "She ruled for 33 years, from 1828 to 1861."
+  },
+  {
+   "q": "What did she keep Madagascar from becoming?",
+   "o": [
+    "A colony of a European country",
+    "A desert",
+    "A big city",
+    "A museum"
+   ],
+   "a": 0,
+   "e": "Madagascar stayed independent during her reign."
+  },
+  {
+   "q": "What was her palace called?",
+   "o": [
+    "The Rova of Antananarivo",
+    "The Louvre",
+    "Buckingham Palace",
+    "The Alhambra"
+   ],
+   "a": 0,
+   "e": "The Rova of Antananarivo is the royal palace complex in the capital."
+  },
+  {
+   "q": "What is a fair way to describe her?",
+   "o": [
+    "She protected independence but was also harsh",
+    "She never made any decisions",
+    "She lived in Europe",
+    "She was a sailor"
+   ],
+   "a": 0,
+   "e": "Historians look at both the independence she protected and the harm she caused."
+  }
+ ],
+ "worksheet": "worksheets/queen-ranavalona-i.pdf"
+}

@@ -1,0 +1,126 @@
+{
+ "key": "king-tenkamenin",
+ "name": "King Tenkamenin",
+ "title": "The King Who Welcomed Traders and Heard His People",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 35",
+ "born": "About 1037, in the Ghana Empire (some sources say earlier), in present day Mauritania and Mali",
+ "died": "About 1078 (uncertain), in the Ghana Empire",
+ "known": "Ruling the Ghana Empire at the height of its gold trade, and being described by a famous writer for his fair courts and his grand royal court",
+ "sections": [
+  [
+   "Tenkamenin was born in the Ghana Empire, a great kingdom of West Africa. This was not the country called Ghana today. The old empire was in the area that is now southeastern Mauritania and western Mali. Its people called their land Wagadu.",
+   "Sources disagree about when he was born. One account says about 1037. He is also known in some books as Tunka Manin. 'Tunka' was a title for a king."
+  ],
+  [
+   "The Ghana Empire was one of the earliest great empires in West Africa. It grew rich from gold and from trade across the Sahara desert. Merchants brought salt from the desert, and cloth and copper from the north, and left with gold.",
+   "The empire's capital, Koumbi Saleh, had two towns. One was where the king lived, and the other was where Muslim traders and scholars lived, with many mosques."
+  ],
+  [
+   "Tenkamenin was the son of the king's sister, which was the custom for choosing the next ruler in Ghana. This meant that a king was followed by his sister's son, not by his own son.",
+   "As he grew up, he learned about justice, trade and the power of the kingdom. He was also taught the importance of welcoming visitors, since trade was the lifeblood of the empire."
+  ],
+  [
+   "Tenkamenin became king around 1062. A Spanish writer named al Bakri wrote about him in a famous book in 1068. Al Bakri never visited Ghana, but he gathered stories from travelers who had been there.",
+   "He wrote that the king sat in a pavilion with guards and dogs wearing gold and silver collars. Horses stood nearby in cloths of gold. Young men wore gold in their hair. When people came to see the king, they approached with respect and sprinkled dust on their heads.",
+   "He also said the king heard his people's complaints himself and worked to be fair, and that he welcomed traders and Muslims to his kingdom."
+  ],
+  [
+   "During Tenkamenin's time, the gold trade was at its peak. The king taxed goods that came in and out, which helped make the empire strong. He kept the roads safe for merchants, and his court was one of the most splendid in the world.",
+   "He was also known as a fair leader. He listened to disputes and he allowed people of different religions to live in the empire. Muslims in his court served as advisers and officials.",
+   "The empire also had a large army, which helped protect its lands and its trade."
+  ],
+  [
+   "Trouble came from the north. A group called the Almoravids, who were Muslim warriors from the Sahara, grew strong and wanted to control the gold trade. They attacked Ghana, and in 1076 they captured Koumbi Saleh.",
+   "After that, the empire was weaker, and Tenkamenin's kingdom lost much of its power and land. Historians are not sure exactly what happened to him. It was a hard time for the kingdom and its people.",
+   "Over the next generations, new empires took Ghana's place, including Mali."
+  ],
+  [
+   "Tenkamenin is remembered as a king of the Ghana Empire at its greatest. Al Bakri's writing gives us one of the best pictures we have of a West African court from this time.",
+   "The empire of Ghana is also remembered as an early example of strong organization, trade and fair rules. When the modern country of Gold Coast became independent in 1957, its leaders chose the name Ghana to honor this old kingdom.",
+   "His story shows that great kingdoms existed in Africa long before European explorers came."
+  ],
+  {
+   "list": [
+    "His title Tunka means king.",
+    "His kingdom was called Wagadu.",
+    "The capital was Koumbi Saleh.",
+    "He was the son of the previous king's sister.",
+    "Al Bakri wrote about him in 1068.",
+    "The empire grew rich from gold and salt.",
+    "The Almoravids captured the capital in 1076.",
+    "The modern country Ghana took its name from this empire."
+   ]
+  },
+  [
+   {
+    "q": "A good ruler listens to the people.",
+    "t": " This is not a quote from Tenkamenin. It is a lesson drawn from al Bakri's writing, which says the king heard complaints himself and tried to be fair."
+   },
+   "Lessons from his life: listen, be fair, and welcome people who bring new ideas and goods."
+  ],
+  [
+   "King Tenkamenin matters because he ruled during a high point of West African history. He shows that Africa had rich, organized kingdoms with trade and fair courts.",
+   "He also reminds us how we learn history. Much of what we know about him comes from one writer who never visited, so we should always read carefully and look for more clues."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; al Bakri, Book of Routes and Realms (1068) as translated in Corpus of Early Arabic Sources for West African History; Boston University African Studies Center; UNESCO General History of Africa. Birth and death dates differ in sources and are given as 'about.'",
+ "quiz": [
+  {
+   "q": "What did people call the Ghana Empire?",
+   "o": [
+    "Wagadu",
+    "Zazzau",
+    "Kush",
+    "Meroë"
+   ],
+   "a": 0,
+   "e": "The Ghana Empire was called Wagadu by its people."
+  },
+  {
+   "q": "What trade made the empire rich?",
+   "o": [
+    "Gold and salt",
+    "Cars and phones",
+    "Fish only",
+    "Books"
+   ],
+   "a": 0,
+   "e": "The trade in gold and salt made it very wealthy."
+  },
+  {
+   "q": "Who wrote about Tenkamenin in 1068?",
+   "o": [
+    "Al Bakri",
+    "Ibn Battuta",
+    "Strabo",
+    "Herodotus"
+   ],
+   "a": 0,
+   "e": "Al Bakri, a Spanish writer, described the king and his court."
+  },
+  {
+   "q": "Who captured the capital in 1076?",
+   "o": [
+    "The Almoravids",
+    "The Romans",
+    "The Zulu",
+    "The Greeks"
+   ],
+   "a": 0,
+   "e": "The Almoravids captured Koumbi Saleh in 1076."
+  },
+  {
+   "q": "What modern country took its name from the Ghana Empire?",
+   "o": [
+    "Ghana",
+    "Egypt",
+    "Madagascar",
+    "Libya"
+   ],
+   "a": 0,
+   "e": "Ghana chose its name in 1957 to honor the old empire."
+  }
+ ],
+ "worksheet": "worksheets/king-tenkamenin.pdf"
+}

@@ -1,0 +1,125 @@
+{
+ "key": "oba-ewuare",
+ "name": "Oba Ewuare",
+ "title": "The Great King Who Built Benin City",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 38",
+ "born": "Date unknown, about 1400, in the Kingdom of Benin (present day Nigeria)",
+ "died": "About 1473, in Benin City, in the Kingdom of Benin",
+ "known": "Ruling the Kingdom of Benin in the 1400s, building great walls and wide streets in Benin City, and setting up the ceremonies and offices of the royal court",
+ "sections": [
+  [
+   "Ewuare was born in the Kingdom of Benin, in what is now southern Nigeria. Historians do not know exactly when. Most say it was about 1400. In the stories of the Edo people, he is also called Ogun, and later Ewuare the Great.",
+   "He was a prince of the royal family, and his father was the Oba, or king, of Benin. As a young man, he lived in difficult times for the kingdom."
+  ],
+  [
+   "Benin was a kingdom of the Edo people. Its capital was Benin City. The kingdom was known for its skilled artists who made brass, ivory and wood works, and for its strong rulers.",
+   "Because many men in the royal family wanted the throne, Benin had struggles about who should rule. This sometimes led to fights."
+  ],
+  [
+   "As a prince, Ewuare learned about the royal court, the traditions of his people and the strength of the army. In the Edo stories, he is described as a brave warrior and a person with deep knowledge of medicine and the spirit world.",
+   "He was said to have traveled and learned from different people. These stories show that people thought he was wise."
+  ],
+  [
+   "After his father died, Ewuare had to fight for the throne. According to tradition, there was a civil war, and he was driven out of the city for a time. He returned with an army, took back Benin City, and became Oba around 1440.",
+   "Ewuare then worked to rebuild the kingdom and make it stronger. He made the city larger and gave it a new name, Edo, from which the name Benin City comes. He set up new customs, ceremonies and titles for the royal court."
+  ],
+  [
+   "Ewuare is famous for building a great wall and ditch around Benin City. These earthworks made the city safer. Over time, the walls of Benin grew into one of the largest earthworks in the world. People built wide, straight roads inside the city, and the palace grew bigger.",
+   "He also expanded Benin's lands by sending armies to nearby kingdoms. The kingdom's trade grew, and its artists made more beautiful works.",
+   "Because of his work, Benin became a strong and organized kingdom that lasted for hundreds of years."
+  ],
+  [
+   "Becoming Oba was not easy for Ewuare. He had to deal with family rivals and years of unrest. He also had to take care of the many people in his kingdom, from farmers to craftspeople to soldiers.",
+   "Some of his expansion meant war with neighbors, and war is always hard on the people who live through it.",
+   "Because there were no written records in Benin at that time, many of the stories of Ewuare come from oral history and from later European visitors, so historians use them carefully."
+  ],
+  [
+   "Ewuare died around 1473. Soon after, in 1472 or 1486 depending on the source, Portuguese sailors reached Benin, and the kingdom began trading with Europe. It became wealthy and well known.",
+   "Benin City's walls are still being studied by archaeologists. They are one of the biggest man made structures in Africa. Today the Oba of Benin is still a respected figure, and the royal family traces its line to Ewuare's time.",
+   "People remember him as the great builder who made Benin a mighty and beautiful kingdom."
+  ],
+  {
+   "list": [
+    "He is called Ewuare the Great.",
+    "He became Oba around 1440.",
+    "He gave the city the name Edo.",
+    "He built walls and ditches around Benin City.",
+    "The walls are some of the biggest earthworks in the world.",
+    "He set up royal titles and ceremonies.",
+    "Portuguese sailors reached Benin soon after his time.",
+    "He died around 1473."
+   ]
+  },
+  [
+   {
+    "q": "A city is strong when its people feel safe.",
+    "t": " This is not a quote from Ewuare. It is a lesson from his story: he built walls and roads to protect and organize his people."
+   },
+   "Lessons from his life: build things that help people, welcome new ideas, and honor your traditions."
+  ],
+  [
+   "Oba Ewuare matters because he shaped Benin City and the kingdom. His building projects are still visible in the land.",
+   "He shows how a leader can use planning to help a whole community, and he reminds us that African cities were large and well planned long ago."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; The Metropolitan Museum of Art, Heilbrunn Timeline, Kingdom of Benin; British Museum; Patrick Darling, Archaeology and History in Southern Nigeria (Benin walls). Dates are approximate because the history comes from oral tradition and later accounts.",
+ "quiz": [
+  {
+   "q": "What did Ewuare build around Benin City?",
+   "o": [
+    "Walls and ditches",
+    "A skyscraper",
+    "A giant ship",
+    "A bridge to Europe"
+   ],
+   "a": 0,
+   "e": "He built walls and ditches that helped protect Benin City."
+  },
+  {
+   "q": "What was the king of Benin called?",
+   "o": [
+    "Oba",
+    "Pharaoh",
+    "Mansa",
+    "Kandake"
+   ],
+   "a": 0,
+   "e": "The king of Benin was called the Oba."
+  },
+  {
+   "q": "What new name did he give the city?",
+   "o": [
+    "Edo",
+    "Gao",
+    "Meroë",
+    "Kano"
+   ],
+   "a": 0,
+   "e": "He gave the city the name Edo."
+  },
+  {
+   "q": "Which Europeans arrived soon after his time?",
+   "o": [
+    "The Portuguese",
+    "The Vikings",
+    "The Romans",
+    "The Greeks"
+   ],
+   "a": 0,
+   "e": "Portuguese sailors reached Benin soon after."
+  },
+  {
+   "q": "What is true about the walls of Benin?",
+   "o": [
+    "They are one of the largest earthworks in the world",
+    "They are made of gold",
+    "They are on the moon",
+    "They are very small"
+   ],
+   "a": 0,
+   "e": "The walls of Benin City are among the largest man made earthworks."
+  }
+ ],
+ "worksheet": "worksheets/oba-ewuare.pdf"
+}

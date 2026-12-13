@@ -1,0 +1,126 @@
+{
+ "key": "sunni-ali",
+ "name": "Sunni Ali",
+ "title": "The Warrior King Who Built the Songhai Empire",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 36",
+ "born": "Date unknown, about 1440, in the Songhai region of West Africa",
+ "died": "1492, near Gao, in the Songhai Empire, West Africa",
+ "known": "Ruling the Songhai kingdom from 1464 to 1492, building a river navy and strong cavalry, and growing Songhai into a mighty empire",
+ "sections": [
+  [
+   "Sunni Ali was born in the Songhai kingdom, which sat along the middle of the Niger River in West Africa. We do not know the exact year, but it was probably around 1440. His family ruled Songhai, and Songhai paid taxes to the larger Mali Empire at that time.",
+   "His name is often written Sunni Ali Ber, and Ber means great."
+  ],
+  [
+   "In the 1400s, the Mali Empire was becoming weaker, and smaller kingdoms were growing stronger. Songhai was one of them. Its capital was Gao, a river town on the Niger.",
+   "The Niger River was like a highway, and cities like Timbuktu and Djenné grew rich by controlling river and desert trade."
+  ],
+  [
+   "Sunni Ali grew up in a warrior culture. He learned to ride horses, fight with spears and plan battles. He also learned about the beliefs of his people, who respected spirits and ancestors, and about Islam, which was growing in the region.",
+   "Songhai leaders had to balance different groups. This skill would be important later."
+  ],
+  [
+   "Sunni Ali became ruler in 1464. He soon began to enlarge the kingdom. He built a strong cavalry, which is a group of soldiers who ride horses, and a river navy, a fleet of boats on the Niger. This made the army fast on land and on the water.",
+   "In 1468 he took the city of Timbuktu. In 1473, after a long siege that lasted several years, he took the important trading city of Djenné. These cities brought wealth to Songhai.",
+   "In about twenty eight years, he turned Songhai from a small kingdom into a great empire."
+  ],
+  [
+   "Sunni Ali is remembered for building the Songhai Empire. He spent much of his life on horseback or on the river, winning battles and holding together a large land. He is considered one of the greatest military leaders in African history.",
+   "He also organized the empire into provinces and put loyal officials in charge. He encouraged farming along the river, and he gave land to people who would work it.",
+   "His empire became the base for the even greater Songhai Empire under his successors."
+  ],
+  [
+   "Not everyone liked Sunni Ali. Some scholars in Timbuktu, who were mostly Muslim, said he treated them badly when he took the city. They wrote about him in a harsh way. He followed older Songhai traditions as well as Islam, which caused disagreements.",
+   "Much of what we know about him comes from writers who did not like him, so historians try to read carefully. A strong ruler can look very different depending on who is telling the story.",
+   "War was also a harsh thing for the people in the cities he took."
+  ],
+  [
+   "Sunni Ali died in 1492, probably on his way home from a campaign. The stories say he drowned while crossing a river, but some say he was poisoned. No one can be sure.",
+   "After his death, one of his generals, Muhammad Ture, took over and became Askia Muhammad. He made Songhai even greater. But he built on what Sunni Ali had done.",
+   "Today, Sunni Ali is remembered in Mali, Niger and across West Africa as a great leader and builder of an empire."
+  ],
+  {
+   "list": [
+    "He ruled for about twenty eight years.",
+    "He built a river navy on the Niger.",
+    "He took Timbuktu in 1468.",
+    "He took Djenné in 1473 after a long siege.",
+    "His capital was Gao.",
+    "He is sometimes called Sunni Ali Ber.",
+    "He died in 1492.",
+    "His general Askia Muhammad took over after him."
+   ]
+  },
+  [
+   {
+    "q": "Great leaders learn the land they lead.",
+    "t": " This is not a quote from Sunni Ali. It is a lesson from his story: he learned to use the river and the horse together, which made his army strong."
+   },
+   "Lessons from his life: use your strengths, plan carefully, and remember that your story is told by many voices."
+  ],
+  [
+   "Sunni Ali matters because he created the Songhai Empire, one of the largest empires in African history. He shows how a smart leader can use geography to build strength.",
+   "His story also reminds us to ask who wrote the history we read. Different writers can tell different stories about the same person."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; UNESCO General History of Africa; Oxford Research Encyclopedia of African History; Timbuktu chronicles Tarikh al Sudan and Tarikh al Fattash, as summarized by the Boston University African Studies Center. Dates are approximate, and early writers disagreed about him.",
+ "quiz": [
+  {
+   "q": "Which river was important to Songhai?",
+   "o": [
+    "The Niger",
+    "The Nile",
+    "The Amazon",
+    "The Thames"
+   ],
+   "a": 0,
+   "e": "The Niger River was the heart of Songhai."
+  },
+  {
+   "q": "What city was the capital?",
+   "o": [
+    "Gao",
+    "Cairo",
+    "Lagos",
+    "Accra"
+   ],
+   "a": 0,
+   "e": "The capital of Songhai was Gao."
+  },
+  {
+   "q": "Which two things made his army strong?",
+   "o": [
+    "Cavalry and a river navy",
+    "Trains and planes",
+    "Castles and moats",
+    "Elephants and camels only"
+   ],
+   "a": 0,
+   "e": "He used horse soldiers and boats on the river."
+  },
+  {
+   "q": "Which city did he take in 1468?",
+   "o": [
+    "Timbuktu",
+    "Rome",
+    "London",
+    "Tokyo"
+   ],
+   "a": 0,
+   "e": "He took Timbuktu in 1468."
+  },
+  {
+   "q": "Who took over after him?",
+   "o": [
+    "Askia Muhammad",
+    "Mansa Musa",
+    "Shaka",
+    "Taharqa"
+   ],
+   "a": 0,
+   "e": "His general Muhammad Ture became Askia Muhammad."
+  }
+ ],
+ "worksheet": "worksheets/sunni-ali.pdf"
+}

@@ -1,0 +1,126 @@
+{
+ "key": "king-moshoeshoe-i",
+ "name": "King Moshoeshoe I",
+ "title": "The Mountain King Who Chose Peace",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 39",
+ "born": "About 1786, at Menkhoaneng, in present day Lesotho",
+ "died": "March 11, 1870, at Thaba Bosiu, in present day Lesotho, at about age 83",
+ "known": "Founding the Basotho nation, protecting his people from fighting by using wisdom and peace, and making his mountain Thaba Bosiu a safe home",
+ "sections": [
+  [
+   "Moshoeshoe was born around 1786 in a village called Menkhoaneng, in the mountains of southern Africa, in what is now Lesotho. His birth name was Lepoqo. His father, Mokhachane, was a village chief in a small clan called the Bakoteli.",
+   "He grew up herding cattle and playing the games of the village. As a young boy he was bold and clever. Later he took the name Moshoeshoe, which is the sound of a razor shaving, because he was said to have taken the cattle of his rival so neatly, like a smooth shave."
+  ],
+  [
+   "When Moshoeshoe was young, many peoples in southern Africa were on the move. There were wars over land and cattle, and droughts that made food scarce. This period is called the Difaqane, a Sesotho word that means forced migration or scattering.",
+   "Many people lost their homes and had to look for safe places. That is the world in which Moshoeshoe grew up."
+  ],
+  [
+   "As a young man Moshoeshoe visited a famous wise leader named Mohlomi. Mohlomi taught him that a ruler should be kind and just, listen to his people, and look after the poor and the stranger.",
+   "These lessons stayed with Moshoeshoe all his life. He believed that peace and kindness could be stronger than fighting."
+  ],
+  [
+   "In the 1820s, as fighting grew worse, Moshoeshoe led his people to a mountain called Butha Buthe and later, in 1824, to a more powerful place called Thaba Bosiu, which means the mountain at night. It was a flat topped mountain with steep cliffs that was hard to attack.",
+   "He welcomed people who had lost their homes. They came from many groups, and he gave them land and protection. Over time, they joined together as one people, called the Basotho. He also gave cattle to people in need, which won him loyalty.",
+   "He used diplomacy, which means solving problems by talking, and he made friends with strong neighbors."
+  ],
+  [
+   "Moshoeshoe built the Basotho nation from scattered people. Because of his wisdom, his kingdom survived years of war and trouble. His mountain fortress was never captured.",
+   "He welcomed French missionaries in 1833, and they helped him with letters and schools. He invited traders and learned to use guns and horses. He was careful to take what was useful and keep what was important to his people.",
+   "He is remembered for his kindness. Stories tell how he even sent cattle to enemies who were hungry."
+  ],
+  [
+   "Moshoeshoe's later years brought new challenges. Settlers called Boers wanted the rich farmland of his kingdom, and several wars were fought. The Basotho lost some of their best land.",
+   "To protect his people, Moshoeshoe asked the British government for help, and in 1868 Lesotho became a British protectorate, called Basutoland. This was a hard choice. He hoped it would keep his people safe.",
+   "He died in 1870, at about age eighty three, and did not live to see the full result of his plans."
+  ],
+  [
+   "Today the country of Lesotho is the home of the Basotho people. Moshoeshoe is honored as the founder of the nation, and there is a national holiday called Moshoeshoe Day on March 11.",
+   "Lesotho gained independence in 1966, and its national motto is Khotso, Pula, Nala, which means Peace, Rain, Prosperity. It reflects his love of peace.",
+   "He is remembered across Africa as a model of wise and fair leadership."
+  ],
+  {
+   "list": [
+    "His birth name was Lepoqo.",
+    "His new name came from the sound of a razor.",
+    "He learned about kindness from a wise leader named Mohlomi.",
+    "His mountain home was Thaba Bosiu.",
+    "He welcomed people who had lost their homes.",
+    "Lesotho is a small country inside South Africa.",
+    "Moshoeshoe Day is celebrated on March 11.",
+    "Lesotho's motto is Peace, Rain, Prosperity."
+   ]
+  },
+  [
+   {
+    "q": "Peace, Rain, Prosperity.",
+    "t": " This is the national motto of Lesotho, in Sesotho: Khotso, Pula, Nala. It is a good summary of what Moshoeshoe stood for, though it is not a quote from him."
+   },
+   "Lessons from his life: welcome others, solve problems by talking, and use wisdom as your strongest tool."
+  ],
+  [
+   "King Moshoeshoe I matters because he showed that a leader can protect people with kindness and cleverness. He built a nation out of people who had been scattered.",
+   "His life also shows how smaller nations can survive pressure from large powers. His story gives hope to people who want peace."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; South African History Online; Lesotho National Museum; Oxford Research Encyclopedia of African History; Peter Sanders, Moshoeshoe, Chief of the Sotho. Dates are approximate, and some details come from oral tradition.",
+ "quiz": [
+  {
+   "q": "What was his birth name?",
+   "o": [
+    "Lepoqo",
+    "Mokhachane",
+    "Mohlomi",
+    "Thaba"
+   ],
+   "a": 0,
+   "e": "He was born Lepoqo and later took the name Moshoeshoe."
+  },
+  {
+   "q": "What is the name of his mountain fortress?",
+   "o": [
+    "Thaba Bosiu",
+    "Table Mountain",
+    "Kilimanjaro",
+    "Mount Everest"
+   ],
+   "a": 0,
+   "e": "Thaba Bosiu means the mountain at night."
+  },
+  {
+   "q": "What is Lesotho's motto?",
+   "o": [
+    "Peace, Rain, Prosperity",
+    "Fast, Strong, Brave",
+    "Work, Learn, Play",
+    "Gold, Salt, Cattle"
+   ],
+   "a": 0,
+   "e": "Khotso, Pula, Nala means Peace, Rain, Prosperity."
+  },
+  {
+   "q": "Who taught him about kindness and justice?",
+   "o": [
+    "Mohlomi",
+    "Shaka",
+    "Sundiata",
+    "Tenkamenin"
+   ],
+   "a": 0,
+   "e": "The wise leader Mohlomi taught him to be kind and just."
+  },
+  {
+   "q": "What day is Moshoeshoe Day?",
+   "o": [
+    "March 11",
+    "July 4",
+    "December 25",
+    "January 1"
+   ],
+   "a": 0,
+   "e": "It is celebrated each year on March 11."
+  }
+ ],
+ "worksheet": "worksheets/king-moshoeshoe-i.pdf"
+}

@@ -1,0 +1,125 @@
+{
+ "key": "queen-amina",
+ "name": "Queen Amina",
+ "title": "The Warrior Queen of Zazzau",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 1",
+ "born": "About 1533 in Zazzau (Zaria), in present day Nigeria (traditional date)",
+ "died": "About 1610 near Atagara, in present day Nigeria (traditional date)",
+ "known": "Leading armies, expanding her kingdom, and building strong walls and trade routes in the Hausa land of Zazzau",
+ "sections": [
+  [
+   "Amina was born in Zazzau, a Hausa city state in what is now northern Nigeria. The city is also called Zaria. According to the stories passed down for hundreds of years, she was the daughter of Queen Bakwa Turunku, who ruled Zazzau.",
+   "Because Amina's early life was remembered in stories more than in written records, historians are careful with exact dates. Many say she lived in the 1500s. She grew up in a royal home, but not a quiet one. Zazzau was a busy kingdom on trade roads, and people there knew that kingdoms had to be protected."
+  ],
+  [
+   "Zazzau was one of several Hausa city states. Each one had walls, markets and its own ruler. They traded with each other and with faraway lands across the Sahara desert. Cities like Kano, Katsina and Zazzau competed for trade, land and power.",
+   "Hausa traders sold leather, cloth, kola nuts, metal tools and crops. Caravans of camels and horses carried goods across the desert. A city with strong walls and good roads could grow wealthy."
+  ],
+  [
+   "As a young girl Amina is said to have loved watching the soldiers and learning about the army. She admired people who were brave and could protect their city. Stories say she asked questions about horses, weapons and how to plan a defense.",
+   "She also learned the work of leading: how to listen to advisers, how to make decisions, and how to keep people safe. Her grandmother and mother were queens, which means she saw leadership up close."
+  ],
+  [
+   "According to tradition, Amina became a respected military leader in Zazzau while her brother Karama was the king. When Karama died, around the middle or late 1500s, she became queen.",
+   "As queen, she led armies into lands around Zazzau. Stories say she won many battles and made her kingdom bigger and stronger. Her soldiers were loyal to her because she planned well and stood with them.",
+   "She is also remembered for building walls around cities and camps. Those earth walls are sometimes called Amina's walls, and some are still talked about in Nigeria today."
+  ],
+  [
+   "Amina made Zazzau a major power. Trade routes grew safer and busier, and markets in her cities filled with goods from far away. Her kingdom became rich from trade in goods like kola nuts, leather and cloth.",
+   "She is remembered as a brave warrior and a smart ruler. Her walls helped protect people, and later builders in Hausa land followed her example. Her story is told in songs, poems and plays."
+  ],
+  [
+   "Being a woman ruler and army leader was unusual in her time, and Amina had to prove herself again and again. Some men may not have wanted to follow a woman. She answered with action, planning and results.",
+   "War was dangerous. Leading armies meant long trips and great risk, and many people were hurt in battles of that time. This is the hard part of her story, and it is important to remember that war is never easy for anyone.",
+   "Some historians also say it is hard to separate fact from legend about Amina. She lived so long ago that stories grew larger as they were retold."
+  ],
+  [
+   "Amina became a symbol of strength and leadership for people in Nigeria and across Africa. She is remembered as one of the great women of African history, and statues and monuments honor her.",
+   "Her story reminds us that women have always been leaders, builders and defenders. Nigerian schools, a famous statue in Lagos and many books keep her memory alive.",
+   "Because her story comes from oral history, her legend teaches us how important storytelling is. Communities protect their history by telling it to the next generation."
+  ],
+  {
+   "list": [
+    "Her name is sometimes written Aminatu or Amina Sarauniya Zazzau.",
+    "Sarauniya is the Hausa word for queen.",
+    "The walls she built are sometimes called Amina's walls.",
+    "She is said to have ruled for about thirty years.",
+    "Her kingdom took part in busy trade across the Sahara desert.",
+    "Her story has been told in songs, plays and books for hundreds of years.",
+    "Many historians are careful because her story was passed down by speaking.",
+    "A statue and many schools in Nigeria carry her name."
+   ]
+  },
+  [
+   {
+    "q": "A strong leader plans, protects, and builds.",
+    "t": " This is not a quote from Amina. It is a lesson from the stories about her: she is remembered for strong planning, protecting her people, and building walls and roads that lasted."
+   },
+   "Lessons from her life: be brave, and also be prepared. Learn everything you can about the work you want to do, and treat the people who follow you with respect."
+  ],
+  [
+   "Queen Amina matters because she shows that leaders come in many forms and that history includes strong women long before our time. Her story helps us see the African past as full of great kingdoms, cities and leaders.",
+   "She also reminds us how stories carry history. When a community remembers a person for hundreds of years, it is because that person meant something important to them."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; UNESCO General History of Africa; Nigerian National Museum; Oxford Research Encyclopedia of African History. Her dates and details come from oral tradition and the Kano Chronicle, so historians treat them as traditional and uncertain.",
+ "quiz": [
+  {
+   "q": "What does the Hausa word Sarauniya mean?",
+   "o": [
+    "Warrior",
+    "Queen",
+    "Wall",
+    "Horse"
+   ],
+   "a": 1,
+   "e": "Sarauniya means queen in the Hausa language."
+  },
+  {
+   "q": "Which kingdom did Amina rule?",
+   "o": [
+    "Mali",
+    "Zazzau",
+    "Ghana",
+    "Benin"
+   ],
+   "a": 1,
+   "e": "She ruled Zazzau, a Hausa city state in what is now northern Nigeria."
+  },
+  {
+   "q": "What is she remembered for building?",
+   "o": [
+    "Pyramids",
+    "Walls around cities",
+    "Ships",
+    "A giant library"
+   ],
+   "a": 1,
+   "e": "She is remembered for building walls to protect cities, sometimes called Amina's walls."
+  },
+  {
+   "q": "How do we know about Queen Amina?",
+   "o": [
+    "Photographs",
+    "Mostly stories passed down and old chronicles",
+    "A diary she wrote",
+    "A movie from her time"
+   ],
+   "a": 1,
+   "e": "Most of what we know comes from oral history and old chronicles."
+  },
+  {
+   "q": "Which goods did Hausa traders sell?",
+   "o": [
+    "Leather, cloth and kola nuts",
+    "Only gold",
+    "Only fish",
+    "Cars"
+   ],
+   "a": 0,
+   "e": "Hausa traders sold leather, cloth, kola nuts and metal tools."
+  }
+ ],
+ "worksheet": "worksheets/queen-amina.pdf"
+}

@@ -1,0 +1,126 @@
+{
+ "key": "queen-tiye",
+ "name": "Queen Tiye",
+ "title": "The Queen Who Helped Guide Egypt",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 24",
+ "born": "About 1398 BC, in Egypt, probably near the town of Akhmim",
+ "died": "About 1338 BC, in Egypt, at about age 60",
+ "known": "Being the powerful Great Royal Wife of Pharaoh Amenhotep III and the mother of Pharaoh Akhenaten and grandmother of Tutankhamun",
+ "sections": [
+  [
+   "Tiye was born around 1398 BC, probably in a town called Akhmim in Egypt. Her father, Yuya, was an important officer who worked with horses and chariots, and her mother, Thuya, was a priestess and a member of the royal court. They were not royal by birth.",
+   "That makes her story special. Tiye came from a respected family, but she was not a princess. She grew into one of the most powerful queens of ancient Egypt."
+  ],
+  [
+   "Egypt was at the height of its power and wealth. Pharaoh Amenhotep III ruled during a time of peace and busy trade, and his court was full of beautiful art, music and big buildings.",
+   "Egyptians trusted their royal family to keep the land balanced and strong. Queens had important duties in religion and in the palace."
+  ],
+  [
+   "Tiye grew up in a family close to the royal court, so she learned how palace life worked. She likely learned to read and write, which was uncommon for girls, and she learned about religion, diplomacy and managing a large household.",
+   "She was still very young, around twelve years old according to some historians, when she married the pharaoh."
+  ],
+  [
+   "Tiye became the Great Royal Wife of Amenhotep III and stayed his most important queen for about thirty years. They had several children, including a son who became Pharaoh Akhenaten.",
+   "Tiye did more than attend ceremonies. Letters from other kings were sometimes written to her, and she met with ambassadors. Foreign kings, such as the king of a land called Mitanni, wrote to her and asked for her help.",
+   "In pictures and statues, Tiye is often shown as large as the pharaoh, which means the artists wanted to show that she was just as important."
+  ],
+  [
+   "Tiye helped manage a large and wealthy kingdom. The pharaoh built a huge lake for her at a place called Djarukha, and a record says it was dug in about two weeks. A royal boat named the Aten Gleams sailed on it.",
+   "She is remembered as a smart adviser, a skilled talker with other kingdoms, and the head of a royal family that changed Egypt. Her son Akhenaten and her granddaughters and grandsons are some of the most famous names in Egyptian history.",
+   "She was also honored with her own temple at a place called Sedeinga, in Nubia, built by her husband."
+  ],
+  [
+   "After Amenhotep III died, Tiye saw big changes. Her son Akhenaten changed Egypt's religion and moved the capital. Tiye is believed to have visited his new city, Amarna. It was a time of upheaval, and people did not always agree.",
+   "Later in life, she lost loved ones and watched Egypt go through a difficult change. Still, she kept her place as a respected royal mother.",
+   "Because ancient records are limited, historians are still piecing together her story."
+  ],
+  [
+   "Tiye's legacy is large. She was the mother of one pharaoh and the grandmother of another, Tutankhamun, and she helped shape one of the most powerful royal families in history.",
+   "Scientists used modern DNA tests on royal mummies and found strong evidence that a mummy in tomb KV35, called the Elder Lady, is Tiye. A lock of her hair was even found in a small coffin in Tutankhamun's tomb.",
+   "Her story helps us understand that women in ancient Egypt could be advisers, diplomats and leaders."
+  ],
+  {
+   "list": [
+    "Her parents were Yuya and Thuya, who were not royal.",
+    "She married the pharaoh as a young girl.",
+    "She was Great Royal Wife for about thirty years.",
+    "A huge lake was dug for her in about two weeks.",
+    "Foreign kings wrote letters to her.",
+    "She was shown the same size as the pharaoh in some statues.",
+    "She was grandmother of Tutankhamun.",
+    "DNA tests suggest her mummy was found in tomb KV35."
+   ]
+  },
+  [
+   {
+    "q": "A wise adviser helps a whole land.",
+    "t": " This is not a quote from Tiye. It is a lesson from her story: she was known as an adviser and a diplomat."
+   },
+   "Lessons from her life: you can lead even if you were not born into power. Work hard, listen well, and speak with respect."
+  ],
+  [
+   "Queen Tiye matters because she shows that a person from an ordinary family can rise to great responsibility. She was a leader in a world where leadership meant helping your family and your people.",
+   "She also shows how families are connected over time. Her son, her granddaughters and her grandson all shaped Egypt, and each one remembered her."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; Metropolitan Museum of Art; British Museum; Egyptian Museum, Cairo; Hawass et al., Journal of the American Medical Association, 2010 (DNA study of royal mummies). Details of her early life are uncertain.",
+ "quiz": [
+  {
+   "q": "Who was Tiye's husband?",
+   "o": [
+    "Amenhotep III",
+    "Ramses II",
+    "Tutankhamun",
+    "Akhenaten"
+   ],
+   "a": 0,
+   "e": "She was the Great Royal Wife of Pharaoh Amenhotep III."
+  },
+  {
+   "q": "What was special about Tiye's family?",
+   "o": [
+    "They were not royal",
+    "They were pirates",
+    "They lived in the desert",
+    "They were pharaohs"
+   ],
+   "a": 0,
+   "e": "Her parents were important people but not royal, and she became queen."
+  },
+  {
+   "q": "What was dug for her in about two weeks?",
+   "o": [
+    "A large lake",
+    "A pyramid",
+    "A road",
+    "A tunnel"
+   ],
+   "a": 0,
+   "e": "A huge lake at Djarukha was dug for her."
+  },
+  {
+   "q": "Which famous pharaoh was her grandson?",
+   "o": [
+    "Tutankhamun",
+    "Ramses",
+    "Thutmose",
+    "Menes"
+   ],
+   "a": 0,
+   "e": "Tutankhamun was her grandson."
+  },
+  {
+   "q": "How did scientists help find her mummy?",
+   "o": [
+    "With DNA tests",
+    "With a telescope",
+    "With a map",
+    "By asking the Nile"
+   ],
+   "a": 0,
+   "e": "DNA tests helped scientists identify a mummy as Tiye."
+  }
+ ],
+ "worksheet": "worksheets/queen-tiye.pdf"
+}

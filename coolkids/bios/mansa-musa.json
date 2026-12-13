@@ -1,0 +1,126 @@
+{
+ "key": "mansa-musa",
+ "name": "Mansa Musa",
+ "title": "The King Who Shared His Wealth",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 2",
+ "born": "About 1280, in the Mali Empire, West Africa",
+ "died": "About 1337, in the Mali Empire, West Africa, at about age 57",
+ "known": "Ruling the rich Mali Empire, making a famous journey to Mecca, and helping Timbuktu become a center of learning",
+ "sections": [
+  [
+   "Musa was born around 1280 in the Mali Empire, a large kingdom in West Africa. We do not have many written records about his childhood, and the details we have come from travelers and historians who wrote about him later.",
+   "What we know is that he was born into the royal family of Mali. His family were rulers of a land that was rich in gold and busy with trade. Mansa is a title that means king or emperor, so his name means King Musa."
+  ],
+  [
+   "Mali had grown out of an older kingdom called Ghana, and it became one of the largest empires in the world at that time. It stretched across much of West Africa, from the Atlantic coast far inland. The land held some of the biggest gold mines on Earth.",
+   "Traders crossed the Sahara desert with camels, carrying salt, cloth and goods, and returning with gold. Cities such as Timbuktu and Gao grew rich from this trade. Many people in Mali were Muslims, and Islam and learning were a big part of life in the cities."
+  ],
+  [
+   "Musa grew up learning how to rule. He learned about the law, about trade, about religion, and about the leaders of other lands. Islam was an important part of his life, and he cared deeply about education and about the holy city of Mecca.",
+   "He also learned how to manage a huge kingdom, with many different peoples, languages and customs."
+  ],
+  [
+   "Musa became the mansa of Mali around 1312. His empire was strong and wealthy. In 1324 he made a very long trip called a hajj, a journey Muslims make to the holy city of Mecca in Arabia. His trip took more than a year and covered thousands of miles.",
+   "He traveled with a giant caravan. Writers who came after him said there were thousands of people and many camels carrying gold. He gave gold gifts to the people he met along the way, and he stopped in Cairo, Egypt, a big and busy city.",
+   "In Cairo, he was so generous that, according to writers of that time, the price of gold went down for years because there was so much of it. When he came home, he brought scholars, books and an architect to help build mosques and schools."
+  ],
+  [
+   "Musa's journey made Mali famous around the world. Maps made in Europe and the Middle East began to show a king holding a golden nugget. One famous map, the Catalan Atlas from 1375, shows him with a gold crown and a gold nugget.",
+   "He built new mosques in Timbuktu and Gao, including the Djinguereber Mosque in Timbuktu, which still stands today. Timbuktu became a great center of study, with schools and libraries that drew scholars from many lands.",
+   "Under Musa, Mali's trade grew, its cities flourished, and its name became known across Africa, Europe and Asia."
+  ],
+  [
+   "A kingdom this big was hard to manage. Musa had to keep roads safe, make peace between different groups, and run a huge government. All that wealth also meant that rulers and traders from other lands wanted to know more about Mali and, perhaps, to control its trade.",
+   "His trip to Mecca was a big risk. A long journey meant leaving his empire for more than a year. He also spent a great deal of gold along the way, and some stories say he had to borrow money to travel home. Historians are not sure about every detail.",
+   "Even so, his rule was peaceful and prosperous for many years."
+  ],
+  [
+   "Mansa Musa is often called one of the richest people who ever lived, though no one can know exactly how much he had. His fame brought attention to the African kingdoms and their riches, and it showed the world that Africa had powerful, educated, wealthy empires.",
+   "The libraries and schools of Timbuktu kept thousands of handwritten books, called manuscripts, and some of those old books still exist today. They cover science, law, math, poetry and religion.",
+   "He is remembered as a ruler who valued learning, faith, and generosity."
+  ],
+  {
+   "list": [
+    "Mansa means king or emperor.",
+    "His trip to Mecca took more than a year.",
+    "People who wrote about him said his caravan had thousands of people.",
+    "He gave away so much gold in Cairo that the price of gold fell.",
+    "The Djinguereber Mosque in Timbuktu was built during his time and still stands.",
+    "Timbuktu became famous for its schools and libraries.",
+    "A European map from 1375 shows him holding a gold nugget.",
+    "His name in some sources is written Kankan Musa or Musa Keita."
+   ]
+  },
+  [
+   {
+    "q": "Wealth is best when it helps others learn and grow.",
+    "t": " This is not a quote from Mansa Musa. It is a lesson from his story: he used gold to build mosques, schools and libraries that helped many people."
+   },
+   "Lessons from his life: be generous, value learning, and use what you have to build something that lasts."
+  ],
+  [
+   "Mansa Musa matters because he shows that Africa was home to rich, powerful and educated kingdoms long ago. His story is part of world history, not only African history.",
+   "He also shows how wealth and learning can go together. His support for schools and books helped make Timbuktu a place that people in many countries admired."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; UNESCO; the Catalan Atlas (1375, Bibliothèque nationale de France); the writings of al Umari and Ibn Battuta as summarized by the British Museum; Smithsonian National Museum of African Art. Dates are approximate and details of his wealth come from writers who wrote after the events.",
+ "quiz": [
+  {
+   "q": "What does Mansa mean?",
+   "o": [
+    "Gold",
+    "King or emperor",
+    "Desert",
+    "Teacher"
+   ],
+   "a": 1,
+   "e": "Mansa is a title meaning king or emperor in the Mali Empire."
+  },
+  {
+   "q": "Where did Mansa Musa travel on his famous trip?",
+   "o": [
+    "To Mecca",
+    "To Paris",
+    "To London",
+    "To the sea"
+   ],
+   "a": 0,
+   "e": "He made a long pilgrimage, called a hajj, to the holy city of Mecca."
+  },
+  {
+   "q": "What happened in Cairo because of Musa's gold?",
+   "o": [
+    "The city was rebuilt",
+    "The price of gold went down",
+    "A new library opened",
+    "He was crowned"
+   ],
+   "a": 1,
+   "e": "Writers said he gave away so much gold that its price dropped for years."
+  },
+  {
+   "q": "Which Mali city became a famous center of learning?",
+   "o": [
+    "Timbuktu",
+    "Lagos",
+    "Nairobi",
+    "Accra"
+   ],
+   "a": 0,
+   "e": "Timbuktu grew into a great center of schools and libraries."
+  },
+  {
+   "q": "What does the Catalan Atlas show Mansa Musa holding?",
+   "o": [
+    "A sword",
+    "A book",
+    "A gold nugget",
+    "A drum"
+   ],
+   "a": 2,
+   "e": "The 1375 map shows him with a crown and a gold nugget."
+  }
+ ],
+ "worksheet": "worksheets/mansa-musa.pdf"
+}

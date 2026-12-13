@@ -1,0 +1,125 @@
+{
+ "key": "granville-woods",
+ "name": "Granville T. Woods",
+ "title": "The Inventor Called the Black Edison",
+ "group": "Inventors and Technology",
+ "code": "Book 8",
+ "born": "April 23, 1856, in Columbus, Ohio",
+ "died": "January 30, 1910, in New York City, at age 53",
+ "known": "Inventing a telegraph that let moving trains send messages, improving electric railways, and earning about sixty patents",
+ "sections": [
+  [
+   "Granville Tailer Woods was born on April 23, 1856, in Columbus, Ohio. His parents, Cyrus and Martha Woods, were free Black people. Granville grew up in a time when many Black families in America were still fighting for basic rights, and the Civil War ended when he was a young boy.",
+   "He was a curious child who loved to ask how things worked. He liked to watch machines and take them apart to see the pieces. That curiosity would shape his whole life."
+  ],
+  [
+   "Granville grew up in the years right after the Civil War, when slavery had ended but unfair rules still made life hard for Black Americans. It was also an exciting time for new machines. Railroads, telegraphs and electricity were changing how people traveled and talked to each other.",
+   "Trains were the fastest way to move people and goods across the country. But they had a big problem: it was hard to tell where trains were. That problem would become Granville's big idea."
+  ],
+  [
+   "Granville left school around age ten and went to work in a machine shop in Missouri. There he learned to be a machinist and a blacksmith, which means he learned how to build and repair metal tools and parts. He studied hard in his free time.",
+   "As a young man he worked on railroads in several states. He worked as a fireman, which means he kept the train's engine burning, and as an engineer. He also took classes in electrical and mechanical engineering in New York, and he read everything he could find. Most of what he learned, he taught himself."
+  ],
+  [
+   "In the 1880s Granville moved to Cincinnati, Ohio, and started his own company with his brother Lyates. They built and repaired electrical equipment. He began to invent new things and to patent them, which means to get official papers that say an idea is yours.",
+   "One of his first big inventions was an improved telephone transmitter, which helped carry a voice farther and more clearly. A big telephone company bought the rights to it. He also improved the steam boiler furnace and invented a better way to hatch eggs with a machine called an incubator."
+  ],
+  [
+   "His most famous invention was the synchronous multiplex railway telegraph, patented in 1887. It let train workers send messages between moving trains and train stations. That helped prevent crashes and kept trains running on time.",
+   "He also invented ways to improve electric railways. His work on overhead electric lines and a system for getting electricity to trains helped city trains become safer. He earned about sixty patents in his lifetime, an impressive number for any inventor.",
+   "Many people have said he helped make train travel safer for everyone."
+  ],
+  [
+   "Because he was Black, Granville faced unfair treatment throughout his career. Some companies would not hire him, and some people did not want to believe a Black inventor could be so skilled. He often had to work harder than others to be taken seriously.",
+   "He also had to fight for credit. The famous inventor Thomas Edison went to court to say that he had invented the telegraph first. Granville won the court case. Some stories say that Edison later offered him a job and he said no, but historians are not certain about that part.",
+   "Granville had very little money at the end of his life. He kept working and inventing, even when it was hard."
+  ],
+  [
+   "Granville Woods died in 1910 at age 53. For a long time his grave in New York had no marker, but in 1975 a gravestone was placed there to honor him. Today he is remembered as one of the most important Black inventors in American history.",
+   "His ideas helped make trains and city transportation safer. Modern train signals and communication systems follow the same idea he had: people need to know where trains are.",
+   "Schools, awards and books carry his name, and kids still read about him to learn that curiosity and hard work can change the world."
+  ],
+  {
+   "list": [
+    "He was nicknamed the Black Edison after the famous inventor Thomas Edison.",
+    "He left school around age ten to start working.",
+    "He earned about sixty patents in his lifetime.",
+    "His telegraph let moving trains talk to train stations.",
+    "He also invented an egg incubator to hatch chicks with a machine.",
+    "He worked on railroads as a fireman and an engineer.",
+    "He started a company with his brother Lyates.",
+    "His grave got a stone marker in 1975, long after his death."
+   ]
+  },
+  [
+   {
+    "q": "Never stop asking how things work.",
+    "t": " This is not a quote from Granville. It is a lesson from his life: he turned his curiosity about machines into inventions that helped people stay safe."
+   },
+   "Lessons from his life: you do not need a perfect start to do something great. Teach yourself, keep practicing, and do not let anyone make you believe your ideas do not matter."
+  ],
+  [
+   "Granville Woods matters because his inventions helped keep people safe and moved the world forward. He showed that talent can come from anywhere, even from someone who was told no many times.",
+   "He also reminds us to give credit where it is due. Many inventors, especially Black inventors and women, have not always been remembered. Learning their names is one way to make sure history tells the full story."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; Smithsonian Institution; U.S. Patent Office records; National Inventors Hall of Fame; Ohio History Connection. Details of his education and of his legal dispute with Thomas Edison differ between sources, so they are worded carefully.",
+ "quiz": [
+  {
+   "q": "What nickname was Granville Woods given?",
+   "o": [
+    "The Iron Man",
+    "The Train King",
+    "The Black Edison",
+    "The Telegraph Wizard"
+   ],
+   "a": 2,
+   "e": "People called him the Black Edison because he was such a gifted inventor, like Thomas Edison."
+  },
+  {
+   "q": "Where was Granville Woods born?",
+   "o": [
+    "Columbus, Ohio",
+    "Chicago, Illinois",
+    "Atlanta, Georgia",
+    "Boston, Massachusetts"
+   ],
+   "a": 0,
+   "e": "He was born in Columbus, Ohio, in 1856."
+  },
+  {
+   "q": "What did his railway telegraph help trains do?",
+   "o": [
+    "Go faster than sound",
+    "Send messages while moving",
+    "Run on solar power",
+    "Stay quiet"
+   ],
+   "a": 1,
+   "e": "It let people on moving trains send messages to stations, which helped prevent crashes."
+  },
+  {
+   "q": "About how many patents did he earn?",
+   "o": [
+    "Three",
+    "Ten",
+    "Sixty",
+    "Five hundred"
+   ],
+   "a": 2,
+   "e": "He earned about sixty patents for his inventions."
+  },
+  {
+   "q": "What did he do about his unfair treatment and lack of credit?",
+   "o": [
+    "He gave up inventing",
+    "He kept working and won in court",
+    "He moved to another country",
+    "He stopped working on railroads"
+   ],
+   "a": 1,
+   "e": "He kept inventing and won a court case about who invented the telegraph first."
+  }
+ ],
+ "worksheet": "worksheets/granville-woods.pdf"
+}

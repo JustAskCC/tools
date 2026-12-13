@@ -1,0 +1,126 @@
+{
+ "key": "king-ezana",
+ "name": "King Ezana",
+ "title": "The Boy King Who Led Aksum into a New Age",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 41",
+ "born": "Date unknown, about the early 300s AD, in Aksum (present day Ethiopia)",
+ "died": "About 360 AD, in Aksum",
+ "known": "Ruling the Kingdom of Aksum, welcoming Christianity as the faith of his kingdom, and putting a cross on his coins",
+ "sections": [
+  [
+   "Ezana was born in the Kingdom of Aksum, a powerful land in the highlands of what is now northern Ethiopia and Eritrea. We do not know his exact birth date, but it was in the early 300s AD. His father was King Ella Amida, and Ezana became king when he was still a young boy.",
+   "Because he was so young, his mother, the queen, helped rule for him until he grew up."
+  ],
+  [
+   "Aksum was one of the great trading powers of the ancient world. Its ships sailed the Red Sea and the Indian Ocean, trading gold, ivory and goods with Rome, India and Arabia. Its port was a city called Adulis.",
+   "Aksum minted its own gold, silver and bronze coins, which was rare in Africa at that time. It also built tall stone towers called stelae, which are still standing today."
+  ],
+  [
+   "Ezana had a special teacher, a Christian man from Syria named Frumentius. According to the story, he and his brother were shipwrecked on the Red Sea coast and brought to the royal court. Frumentius became an adviser and teacher to the young king.",
+   "The teacher shared his faith with Ezana, and Ezana learned about both his own people's old religion and Christianity."
+  ],
+  [
+   "As king, Ezana ruled Aksum as it grew strong. He led armies against neighbors who raided his lands. He also won a major campaign against the Kingdom of Kush around 350 AD. A stone carving, called the Ezana Stone, records his victories in three languages and tells how he thanked the God of his faith.",
+   "Around 330 AD, Ezana became a Christian, and he made Christianity the faith of the kingdom. The coins that he made show this change. At first his coins had a crescent and disc, symbols of the old religion, and later they had a cross, which was one of the first times the cross appeared on coins.",
+   "He asked Frumentius to become the first bishop of Aksum."
+  ],
+  [
+   "Ezana made Aksum one of the first kingdoms in the world to take up Christianity. The Ethiopian Orthodox Church, which grew from that time, is one of the oldest Christian churches in Africa.",
+   "Aksum also grew rich and large under his rule. His inscriptions say he took control of lands across the Red Sea and in Africa. The stelae and the Ezana Stone are important records of Aksum's history.",
+   "His ruling years were a golden age for the kingdom."
+  ],
+  [
+   "Ezana had to keep the kingdom together and defend it against attacks. The fighting with neighbors cost lives. It was also a big change when he decided to change the religion of the kingdom, and there were people who did not agree.",
+   "Ezana's stone writings show he often described his victories as thanks to God. Historians read the stones carefully, because they were written to praise the king.",
+   "We do not have a lot of information about the end of Ezana's life."
+  ],
+  [
+   "Ezana died around 360 AD. Aksum continued to be an important kingdom for several hundred more years. The Ethiopian Orthodox Church still holds that tradition, and Ethiopian Christians honor Frumentius, whom they call Abba Salama.",
+   "Today the ancient stelae of Aksum, some of them taller than ten story buildings, still stand and are a UNESCO World Heritage Site. Ezana's coins and stone are in museums.",
+   "Ezana is remembered as a young king who guided his land into a new age."
+  ],
+  {
+   "list": [
+    "He became king as a boy.",
+    "His teacher was a man named Frumentius.",
+    "Aksum made its own coins.",
+    "His coins later showed a cross.",
+    "The Ezana Stone is written in three languages.",
+    "The stelae of Aksum are very tall stone towers.",
+    "Aksum traded with Rome and India.",
+    "He died around 360 AD."
+   ]
+  },
+  [
+   {
+    "q": "A young person can grow into a wise leader with good teachers.",
+    "t": " This is not a quote from Ezana. It is a lesson from his story: he became a great king with the help of his mother and teacher."
+   },
+   "Lessons from his life: listen to good teachers, be open to new ideas, and lead with care."
+  ],
+  [
+   "King Ezana matters because he shows how ideas travel across seas and cultures, and how a kingdom can change its faith while keeping its identity. He also left coins and stones that help us read the past.",
+   "His story reminds us that Africa has ancient kingdoms with kings, coins, trade and writing, and that many of those stories are still being studied."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; British Museum, Aksumite coins; UNESCO World Heritage listing, Aksum; Stuart Munro Hay, Aksum: An African Civilisation of Late Antiquity; Rufinus, Ecclesiastical History (the story of Frumentius). Dates are approximate and details from the inscription are interpreted by historians.",
+ "quiz": [
+  {
+   "q": "What kingdom did Ezana rule?",
+   "o": [
+    "Aksum",
+    "Rome",
+    "Mali",
+    "Zulu"
+   ],
+   "a": 0,
+   "e": "He ruled the Kingdom of Aksum."
+  },
+  {
+   "q": "Who was his teacher?",
+   "o": [
+    "Frumentius",
+    "Moremi",
+    "Piye",
+    "Sunni Ali"
+   ],
+   "a": 0,
+   "e": "Frumentius, from Syria, taught the young king."
+  },
+  {
+   "q": "What symbol appeared on his later coins?",
+   "o": [
+    "A cross",
+    "A lion",
+    "A tree",
+    "A boat"
+   ],
+   "a": 0,
+   "e": "His later coins showed a cross."
+  },
+  {
+   "q": "What is the Ezana Stone?",
+   "o": [
+    "A stone with writing about his victories",
+    "A kind of coin",
+    "A castle",
+    "A game"
+   ],
+   "a": 0,
+   "e": "The Ezana Stone records his victories in three languages."
+  },
+  {
+   "q": "What are the tall stone towers of Aksum called?",
+   "o": [
+    "Stelae",
+    "Pyramids",
+    "Minarets",
+    "Igloos"
+   ],
+   "a": 0,
+   "e": "The stelae are tall stone monuments that still stand."
+  }
+ ],
+ "worksheet": "worksheets/king-ezana.pdf"
+}

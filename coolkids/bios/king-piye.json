@@ -1,0 +1,126 @@
+{
+ "key": "king-piye",
+ "name": "King Piye",
+ "title": "The Kushite King Who Became Pharaoh of Egypt",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 33",
+ "born": "Date unknown, in the Kingdom of Kush (present day Sudan)",
+ "died": "About 714 BC, at Napata, in the Kingdom of Kush",
+ "known": "Ruling Kush, conquering Egypt, and starting the Twenty Fifth Dynasty, the line of Black pharaohs",
+ "sections": [
+  [
+   "Piye was born in the Kingdom of Kush, a land along the Nile River in what is now northern Sudan. We do not know exactly when he was born. His father was King Kashta, and his sister, Amenirdis, would later become a high priestess in Egypt.",
+   "Piye grew up in the city of Napata, near a sacred mountain called Jebel Barkal. He was a Kushite prince who loved horses, and his love for them is mentioned in one of his famous writings."
+  ],
+  [
+   "Kush was a rich kingdom with gold mines, strong armies and its own culture. Its people worshiped Amun, a god also honored in Egypt. Long before, Egypt had ruled parts of Kush, but now Kush was growing stronger.",
+   "In Egypt, the pharaohs had lost power. The land was split among many small kings and princes who often fought each other."
+  ],
+  [
+   "Piye learned to read and write Egyptian hieroglyphs and he studied the old Egyptian religion. He admired Egypt's temples and traditions. The Kushites believed they were protecting the true religion of Amun.",
+   "He also trained as a warrior and as a leader. His father had already extended Kush's power into southern Egypt."
+  ],
+  [
+   "Piye became king of Kush around 744 BC. In about his twenty first year as king, a ruler in northern Egypt named Tefnakht began to conquer cities and gather power. This worried the rulers in the south, who asked Piye for help.",
+   "Piye sent his army north, and it won many battles. Then he traveled to Egypt himself for the first time, and the great city of Memphis was taken. Many Egyptian rulers surrendered and came to honor him.",
+   "When the war was over, Piye returned to Kush. He did not stay in Egypt, but he was now the ruler of both lands, and he started the Twenty Fifth Dynasty, a family of Kushite pharaohs."
+  ],
+  [
+   "Piye wrote about his victory on a large stone slab called the Victory Stele. It tells how the Kushites won and how Piye treated the defeated kings. It is one of the best records we have from this time.",
+   "He is also remembered for improving the Temple of Amun at Jebel Barkal. He built a pyramid for himself at El Kurru in Kush, starting a tradition of Kushite royal pyramids that lasted a long time.",
+   "His rule helped bring Egypt and Kush together again, and the Kushite pharaohs honored old Egyptian traditions."
+  ],
+  [
+   "Conquering a land is very hard, and war was part of Piye's story. Many soldiers on both sides faced danger. The Victory Stele says that after some battles, he was kind to the defeated rulers, and it criticizes those who treated their horses badly.",
+   "He had to rule a large area from far away. Kush and Egypt were very different places, and Piye needed loyal people in both.",
+   "Historians also remember that the writings about him were made by his own side, so we should read them carefully."
+  ],
+  [
+   "Piye died around 714 BC, and he was buried in his pyramid at El Kurru. He was the first Kushite king in centuries to be buried under a pyramid.",
+   "His son Shabaka and later kings of Kush, including his famous son Taharqa, ruled Egypt after him. The Kushite pharaohs rebuilt temples and brought a new age of art.",
+   "In recent years, historians have worked to teach more people about these Black pharaohs, who were often left out of old history books."
+  ],
+  {
+   "list": [
+    "He was king of Kush for about thirty years.",
+    "He loved horses.",
+    "His Victory Stele tells the story of his conquest.",
+    "He founded the Twenty Fifth Dynasty.",
+    "He was buried in a pyramid at El Kurru.",
+    "His capital was Napata.",
+    "His sons and relatives ruled Egypt after him.",
+    "Sudan has hundreds of Kushite pyramids."
+   ]
+  },
+  [
+   {
+    "q": "A strong leader treats others fairly, even after winning.",
+    "t": " This is not a quote from Piye. It is a lesson from his stele: it says he showed mercy to rulers who gave up and was angry at those who hurt animals."
+   },
+   "Lessons from his life: respect what you are given, care for animals and people, and be brave and fair."
+  ],
+  [
+   "King Piye matters because he shows that great African kingdoms once ruled lands outside their homeland. He and his family were pharaohs of Egypt for nearly a hundred years.",
+   "He also reminds us how important it is to learn the history of Kush, a great civilization that is sometimes missing from our lessons."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; British Museum; Sudan National Museum; Smithsonian Magazine; Museum of Fine Arts, Boston, collections on Kush. Dates are approximate, and the details of his conquest come from his own Victory Stele.",
+ "quiz": [
+  {
+   "q": "Where was Piye king?",
+   "o": [
+    "Kush",
+    "Rome",
+    "Babylon",
+    "Greece"
+   ],
+   "a": 0,
+   "e": "Piye was king of Kush, in what is now Sudan."
+  },
+  {
+   "q": "What did Piye start?",
+   "o": [
+    "The Twenty Fifth Dynasty",
+    "The Roman Empire",
+    "A school",
+    "A harbor"
+   ],
+   "a": 0,
+   "e": "He began the line of Kushite pharaohs known as the Twenty Fifth Dynasty."
+  },
+  {
+   "q": "What is his Victory Stele?",
+   "o": [
+    "A large stone with writing about his victory",
+    "A boat",
+    "A crown",
+    "A sword"
+   ],
+   "a": 0,
+   "e": "It is a stone slab that records his conquest of Egypt."
+  },
+  {
+   "q": "What was his capital?",
+   "o": [
+    "Napata",
+    "Memphis",
+    "Rome",
+    "Meroë only"
+   ],
+   "a": 0,
+   "e": "His capital was Napata, near Jebel Barkal."
+  },
+  {
+   "q": "What animal did Piye love?",
+   "o": [
+    "Horses",
+    "Snakes",
+    "Lions only",
+    "Fish"
+   ],
+   "a": 0,
+   "e": "His stele shows how much he cared about horses."
+  }
+ ],
+ "worksheet": "worksheets/king-piye.pdf"
+}

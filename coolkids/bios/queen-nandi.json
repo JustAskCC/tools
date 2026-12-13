@@ -1,0 +1,125 @@
+{
+ "key": "queen-nandi",
+ "name": "Queen Nandi",
+ "title": "The Mother of the Zulu Nation",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 25",
+ "born": "About 1760, among the eLangeni people, in present day South Africa",
+ "died": "1827, in the Zulu Kingdom, in present day South Africa, at about age 67",
+ "known": "Raising her son Shaka through hard times, becoming a respected queen mother, and helping shape the early Zulu Kingdom",
+ "sections": [
+  [
+   "Nandi was born around 1760 into the eLangeni people, in what is now KwaZulu Natal in South Africa. Her father was a chief named Bhebhe. Her name is often said to mean 'the sweet one.' She grew up in a world of cattle, farms and strong family ties.",
+   "The Zulu were then a small clan, and the land was home to many groups. Nandi's world was about to change, and so was the future of everyone in it."
+  ],
+  [
+   "In the late 1700s, southern Africa was home to many peoples, including the Zulu, Xhosa, Sotho and Swazi. Each group had its own chiefs and customs. Cattle were wealth, and land and grazing were precious.",
+   "In many clans, a chief could have several wives, and a child's place in the family depended on his mother's status. These rules made life hard for some mothers and children."
+  ],
+  [
+   "Nandi learned the ways of her people. She learned how to care for a household, grow crops, and respect elders. She learned the stories and songs of the eLangeni.",
+   "As a young woman, she was known for her strong will and her brave heart. People who remembered her said she did not back down easily."
+  ],
+  [
+   "Nandi had a son named Shaka with Senzangakhona, a Zulu chief. Their relationship was not accepted by the family, and Nandi and Shaka were treated unfairly. Eventually, they had to leave the Zulu homeland and move from place to place, sometimes living with relatives and sometimes with other clans.",
+   "Life was hard, and Nandi was left to raise her son with little help. She was determined. She protected him, taught him to be strong, and made sure he had a place to grow up. They found shelter with a powerful chief named Dingiswayo, who welcomed Shaka into his army.",
+   "When Shaka rose to lead the Zulu in 1816, Nandi returned to the Zulu homeland as the queen mother, a position of great honor."
+  ],
+  [
+   "As queen mother, Nandi was one of the most respected women in the Zulu Kingdom. People came to her for advice. She helped keep the royal household running and was close to Shaka, who trusted her.",
+   "She is remembered as a protective, brave and loving mother who faced hardship and still raised a son who became a king. In Zulu tradition, she is sometimes called the Mother of the Zulu Nation."
+  ],
+  [
+   "Nandi lived through years of struggle. She and Shaka were pushed out of their home, and she had to raise a child with little support. Those were difficult years.",
+   "Late in her life, Nandi grew ill. She died in 1827. Her son Shaka was very sad. According to stories, his grief was so great that he ordered strict rules for mourning, and many people suffered because of it. This part of the story is sad, and a good reminder that grief can be overwhelming, even for powerful people.",
+   "Historians have only a few written sources from that time, so much about Nandi comes from stories told by the Zulu and later written down."
+  ],
+  [
+   "Nandi is honored in Zulu history and in the songs and poems of South Africa. She is remembered as a symbol of motherly strength, a woman who kept her child safe through hardship.",
+   "Shaka built the Zulu into a strong kingdom, and the story of how he got there starts with his mother. Many people see Nandi as proof that great leaders often have someone who believed in them early.",
+   "Today there are places and stories in KwaZulu Natal that keep her memory alive."
+  ],
+  {
+   "list": [
+    "Her name is often said to mean the sweet one.",
+    "She was from the eLangeni people.",
+    "She was the mother of King Shaka.",
+    "She and Shaka were pushed out of the Zulu homeland when he was a child.",
+    "They found shelter with Chief Dingiswayo.",
+    "She returned as queen mother when Shaka became king in 1816.",
+    "She died in 1827.",
+    "Many Zulu stories and poems honor her."
+   ]
+  },
+  [
+   {
+    "q": "A mother's love can raise a leader.",
+    "t": " This is not a quote from Nandi. It is a lesson from her story: she kept her son safe in hard times, and he became a great leader."
+   },
+   "Lessons from her life: keep going when life is unfair, protect the people you love, and help others believe in themselves."
+  ],
+  [
+   "Queen Nandi matters because she shows how much strength it takes to care for others when things are hard. She faced unfair treatment and still kept her family together.",
+   "She also teaches us that leaders have people who help them. Behind many leaders, there is a parent, a teacher or a friend who gave them a chance."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; South African History Online; Oxford Research Encyclopedia of African History; Carolyn Hamilton, Terrific Majesty (history of Shaka). Dates are approximate and much of the early story comes from oral tradition recorded later.",
+ "quiz": [
+  {
+   "q": "Who was Nandi's famous son?",
+   "o": [
+    "Shaka",
+    "Sundiata",
+    "Menelik",
+    "Piye"
+   ],
+   "a": 0,
+   "e": "Her son Shaka became king of the Zulu."
+  },
+  {
+   "q": "What does her name often mean?",
+   "o": [
+    "The sweet one",
+    "The brave one",
+    "The golden one",
+    "The tall one"
+   ],
+   "a": 0,
+   "e": "Her name is often said to mean the sweet one."
+  },
+  {
+   "q": "What title did she hold when Shaka became king?",
+   "o": [
+    "Queen mother",
+    "Princess",
+    "Captain",
+    "Teacher"
+   ],
+   "a": 0,
+   "e": "She returned as queen mother, a title of great honor."
+  },
+  {
+   "q": "Which chief gave Nandi and Shaka shelter?",
+   "o": [
+    "Dingiswayo",
+    "Moshoeshoe",
+    "Osei",
+    "Mansa"
+   ],
+   "a": 0,
+   "e": "Chief Dingiswayo welcomed them and Shaka joined his army."
+  },
+  {
+   "q": "In what year did Nandi die?",
+   "o": [
+    "1827",
+    "1700",
+    "1900",
+    "1600"
+   ],
+   "a": 0,
+   "e": "She died in 1827."
+  }
+ ],
+ "worksheet": "worksheets/queen-nandi.pdf"
+}

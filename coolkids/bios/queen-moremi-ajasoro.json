@@ -1,0 +1,125 @@
+{
+ "key": "queen-moremi-ajasoro",
+ "name": "Queen Moremi Ajasoro",
+ "title": "The Queen Who Saved Her City",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 26",
+ "born": "Traditionally the 12th century, from Offa, in present day Nigeria",
+ "died": "Date unknown; her story is passed down by tradition",
+ "known": "In Yoruba tradition, bravely helping her city Ile Ife end raids by learning the secret of the raiders",
+ "sections": [
+  [
+   "Moremi Ajasoro is a heroine of the Yoruba people of Nigeria. In the tradition, she was born in a town called Offa and later married into the royal family of Ile Ife, the sacred city of the Yoruba, where she became queen.",
+   "Her story comes from oral history, which means it was told aloud from one generation to the next. Historians say she lived about a thousand years ago, but they cannot be sure of the details. It is a legend, and many people treasure it."
+  ],
+  [
+   "Ile Ife is known as the place where the Yoruba say the world began. Its artists made beautiful brass and terracotta heads that are still admired in museums today. Markets were busy and the city was a center of trade and art.",
+   "The story says that Ile Ife was being attacked again and again by raiders from a place called Ugbo. These raiders wore costumes made of raffia grass, so they looked like scary spirits, and the people of Ife were afraid to fight them."
+  ],
+  [
+   "Moremi was said to be brave and clever. She watched how the raiders arrived and how the people reacted. She believed that if she knew more about them, she could help.",
+   "In the story, she went to a river and asked the spirit of the river, called Esimirin, for help. She promised that she would give a gift of great value if her people were saved."
+  ],
+  [
+   "Moremi made a bold plan. She allowed herself to be captured by the raiders. They took her to their city, and because she was so impressive, the king of Ugbo made her his wife.",
+   "While she lived there, she watched carefully and listened. She discovered that the raiders were not spirits at all. They were people in costumes made of dry grass, and she learned that they were afraid of fire.",
+   "After some time, she found a way to escape and returned home to Ife, where she shared what she knew."
+  ],
+  [
+   "When the raiders came again, the people of Ife were ready. They carried torches, and the dry grass costumes caught fire. The raiders ran away in fear, and the attacks finally ended.",
+   "Moremi's courage and cleverness saved her city. The people of Ife celebrated her bravery, and the story of how she outsmarted the raiders is told across Yorubaland."
+  ],
+  [
+   "Moremi had made a promise to the river spirit, and she kept her word. In the story, she gave up something very precious: her only son, Oluorogbo. It is a very sad part of the legend, and it shows how serious she was about her promise.",
+   "The people of Ife grieved with her, and they promised to treat her as their own mother and to care for her as if they were her children. Different tellers share different endings, and in some versions her son is brought back to life as a hero.",
+   "Because her story is a legend, it also helps us think about big questions: how far would you go to protect your family and community?"
+  ],
+  [
+   "Moremi is honored in Ile Ife with an annual celebration called the Edi festival, where her story is remembered with songs, dancing and parades. A statue of her stands at Obafemi Awolowo University in Ile Ife.",
+   "She is also remembered in plays, books and songs, and she is often called a symbol of courage, wisdom and love of community.",
+   "Her story is a reminder that people can show courage by using their minds, not just their strength."
+  ],
+  {
+   "list": [
+    "Her name is sometimes written Moremi Ajasoro.",
+    "She is said to have come from Offa.",
+    "She married into the royal family of Ile Ife.",
+    "The raiders wore costumes made of raffia grass.",
+    "She learned that the raiders were afraid of fire.",
+    "The people of Ife used torches to chase them away.",
+    "Ile Ife holds the Edi festival to honor her.",
+    "A statue of her stands in Ile Ife, Nigeria."
+   ]
+  },
+  [
+   {
+    "q": "Courage can be quiet and clever.",
+    "t": " This is not a quote from Moremi. It is a lesson from her story: she used careful watching and clever planning, not just strength."
+   },
+   "Lessons from her life: be observant, keep your promises, and think of what you can do for your community."
+  ],
+  [
+   "Moremi matters because she shows that courage can mean using your brain as well as your heart. She is a model of a person who put her community first.",
+   "She also reminds us how much legends matter to people. The Yoruba keep her memory alive because it teaches courage, loyalty and love of home."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; Encyclopaedia of African Folklore; Oxford Research Encyclopedia of African History; Obafemi Awolowo University, Ile Ife; Yoruba oral tradition as recorded by Samuel Johnson, The History of the Yorubas. This is a legend, so dates and details differ between tellers.",
+ "quiz": [
+  {
+   "q": "What city did Moremi help protect?",
+   "o": [
+    "Ile Ife",
+    "Cairo",
+    "Timbuktu",
+    "Cape Town"
+   ],
+   "a": 0,
+   "e": "She helped protect Ile Ife, the sacred city of the Yoruba."
+  },
+  {
+   "q": "What did the raiders wear?",
+   "o": [
+    "Costumes made of raffia grass",
+    "Gold armor",
+    "Silk robes",
+    "Metal helmets"
+   ],
+   "a": 0,
+   "e": "They wore raffia grass costumes that made them look like spirits."
+  },
+  {
+   "q": "What were the raiders afraid of?",
+   "o": [
+    "Fire",
+    "Water",
+    "Music",
+    "Rain"
+   ],
+   "a": 0,
+   "e": "Moremi learned that the dry grass costumes could be burned by torches."
+  },
+  {
+   "q": "Who did Moremi ask for help in the story?",
+   "o": [
+    "The river spirit Esimirin",
+    "A king in Egypt",
+    "A neighbor",
+    "A ship captain"
+   ],
+   "a": 0,
+   "e": "She asked the spirit of the river, Esimirin."
+  },
+  {
+   "q": "What festival honors Moremi?",
+   "o": [
+    "The Edi festival",
+    "Diwali",
+    "Carnival",
+    "Juneteenth"
+   ],
+   "a": 0,
+   "e": "The Edi festival in Ile Ife remembers Moremi."
+  }
+ ],
+ "worksheet": "worksheets/queen-moremi-ajasoro.pdf"
+}

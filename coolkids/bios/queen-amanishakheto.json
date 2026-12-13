@@ -1,0 +1,126 @@
+{
+ "key": "queen-amanishakheto",
+ "name": "Queen Amanishakheto",
+ "title": "The Kandake Remembered for Her Golden Treasure",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 29",
+ "born": "Date unknown, in the Kingdom of Kush (present day Sudan)",
+ "died": "Date unknown, buried at Meroë, in present day Sudan",
+ "known": "Ruling the Kingdom of Kush as a kandake, or queen, in the early 1st century AD, and being famous for the gold and jewelry found in her pyramid",
+ "sections": [
+  [
+   "Amanishakheto ruled the Kingdom of Kush, which was in the land of Nubia along the Nile River, in what is now Sudan. We do not know when or where she was born, because there are few written records from her life. What we know about her comes from carvings, buildings and treasures.",
+   "She lived around the beginning of the first century AD, about two thousand years ago. Her title was kandake, the word used for the queens of Kush."
+  ],
+  [
+   "The Kingdom of Kush was a great civilization south of Egypt. Its people were builders, traders, iron workers and warriors. Long before her time, Kushite kings had even ruled Egypt as pharaohs.",
+   "In Amanishakheto's time, the capital was the city of Meroë, which had temples, palaces and pyramids. Kush traded gold, ivory, ebony and goods with Egypt, Rome and lands far away. Kandakes were respected leaders, and some ruled in their own right."
+  ],
+  [
+   "Kush had its own writing, called Meroitic, and its own gods, including the lion god Apedemak. Young people of royal families learned about religion, government and the history of the kingdom.",
+   "Historians believe Amanishakheto came to the throne soon after Queen Amanirenas, the famous queen who stood up to the Roman army. It is unclear how the two queens were related."
+  ],
+  [
+   "Amanishakheto ruled during a time of peace and wealth. She is shown in carvings on the walls of temples in places like Naqa and Meroë. In some she is large and powerful, and one scene shows her holding a weapon over enemies, a traditional way of showing a ruler's strength.",
+   "She added buildings and temples to the kingdom and probably kept trade running. A big palace is also linked to her name at a site called Wad ban Naqa.",
+   "Because so few written records survive, her buildings and her jewelry tell most of her story."
+  ],
+  [
+   "The most famous thing about Amanishakheto is her pyramid and its treasure. Her pyramid at Meroë, number N6, was one of the largest, and it held a collection of gold and jeweled objects. The jewelry included rings, bracelets, gold shield shaped pieces, and a necklace made of tiny beads.",
+   "These pieces show the very fine skill of Kushite artists. They mix Egyptian, Greek and Kushite styles, which shows how Kush traded and learned from other lands.",
+   "Her jewelry has helped scholars see how rich and skilled the Kingdom of Kush really was."
+  ],
+  [
+   "In 1834, an Italian treasure hunter named Giuseppe Ferlini tore down her pyramid to find gold. He took the treasure to Europe and sold it. Many of the objects are now in museums in Munich and Berlin, in Germany, far from where they were made.",
+   "This sad story is an example of how important ancient places were damaged. Her pyramid was destroyed and its secrets were lost. Archaeologists today work very carefully to learn from the past without breaking it.",
+   "People still talk about whether such treasures should be returned to the places they came from."
+  ],
+  [
+   "The kandakes of Kush are among the great women leaders of the ancient world, and Amanishakheto is one of the best known. Her story helps us see that Africa has a rich history of queens and civilizations.",
+   "The pyramids at Meroë are still standing, and visitors can see them in Sudan. There are more pyramids in Sudan than in Egypt.",
+   "Her jewelry is admired as some of the most beautiful works from ancient Africa."
+  ],
+  {
+   "list": [
+    "Her title was kandake, the Kushite word for queen.",
+    "She ruled Kush from the city of Meroë.",
+    "Her pyramid is called N6.",
+    "Her jewelry was found in 1834.",
+    "The treasure was taken to Europe.",
+    "Some of it is now in museums in Germany.",
+    "Sudan has more pyramids than Egypt.",
+    "Kush had its own writing called Meroitic."
+   ]
+  },
+  [
+   {
+    "q": "Treasures tell stories if we take care of them.",
+    "t": " This is not a quote from Amanishakheto. It is a lesson from her story: her treasures show us how skilled the people of Kush were, and why we should protect old places."
+   },
+   "Lessons from her life: take pride in your community's history, protect special places, and honor the people who made beautiful things."
+  ],
+  [
+   "Queen Amanishakheto matters because she shows how powerful and wealthy the Kingdom of Kush was. Her jewelry proves that African artists made some of the finest treasures in the ancient world.",
+   "Her story also asks an important question: how should we care for the past, and who should keep the things people left behind?"
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; Wikipedia article on Amanishakheto (used only to compare dates); Staatliche Museen zu Berlin and Staatliche Sammlung Ägyptischer Kunst, Munich; National Geographic, 2016; Giuseppe Ferlini records. Her exact dates are not known, and historians date her reign to the early first century AD.",
+ "quiz": [
+  {
+   "q": "What was the title of a Kushite queen?",
+   "o": [
+    "Kandake",
+    "Pharaoh",
+    "Mansa",
+    "Oba"
+   ],
+   "a": 0,
+   "e": "Kandake was the title for the queens of Kush."
+  },
+  {
+   "q": "Where is the Kingdom of Kush located today?",
+   "o": [
+    "Sudan",
+    "Greece",
+    "Mexico",
+    "Canada"
+   ],
+   "a": 0,
+   "e": "Kush was in Nubia, in what is now Sudan."
+  },
+  {
+   "q": "What was found in her pyramid?",
+   "o": [
+    "Gold and jewelry",
+    "Only sand",
+    "Books",
+    "Statues of animals"
+   ],
+   "a": 0,
+   "e": "Gold and jeweled objects were found in 1834."
+  },
+  {
+   "q": "What city was her capital?",
+   "o": [
+    "Meroë",
+    "Rome",
+    "Athens",
+    "Giza"
+   ],
+   "a": 0,
+   "e": "Meroë was the capital of Kush in her time."
+  },
+  {
+   "q": "What is a fact about Sudan's pyramids?",
+   "o": [
+    "There are more than in Egypt",
+    "There are none",
+    "They are made of ice",
+    "They are underwater"
+   ],
+   "a": 0,
+   "e": "Sudan has more pyramids than Egypt."
+  }
+ ],
+ "worksheet": "worksheets/queen-amanishakheto.pdf"
+}

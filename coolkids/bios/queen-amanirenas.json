@@ -1,0 +1,126 @@
+{
+ "key": "queen-amanirenas",
+ "name": "Queen Amanirenas",
+ "title": "The One Eyed Queen Who Stood Up to Rome",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 42",
+ "born": "Date unknown, about 50 BC, in the Kingdom of Kush (present day Sudan)",
+ "died": "Date unknown, about 10 BC, in the Kingdom of Kush",
+ "known": "Leading the Kingdom of Kush against the Roman army and winning a peace deal with the Roman emperor Augustus",
+ "sections": [
+  [
+   "Amanirenas was a queen of the Kingdom of Kush, in the land of Nubia along the Nile River in what is now Sudan. Historians do not know exactly when she was born. They think it was around 50 BC. Her title was kandake, the word used for the queens of Kush.",
+   "Very little is written about her early life, but she grew up in a kingdom that was strong, proud and rich in gold and iron."
+  ],
+  [
+   "The Kingdom of Kush lay just south of Egypt. For hundreds of years, Kush and Egypt traded and sometimes fought. Kush had its own kings, its own gods, its own writing and its own armies, and in the past its rulers had even been pharaohs of Egypt.",
+   "In 30 BC, Rome took control of Egypt after the death of Cleopatra. Rome was the most powerful empire in the world, and it was now Kush's northern neighbor."
+  ],
+  [
+   "As a young woman, Amanirenas learned how to rule. She later became queen and ruled together with her husband, King Teriteqas. Their son, Prince Akinidad, also became a leader.",
+   "A Greek writer named Strabo, who wrote about this time, called her 'Candace,' a form of kandake. He said she was a brave, strong woman who was blind in one eye."
+  ],
+  [
+   "Around 25 BC, the Roman governor of Egypt left with part of his army for a campaign in Arabia. Amanirenas saw her chance. She led an army of thousands into southern Egypt, and her soldiers captured the towns of Syene, Elephantine and Philae.",
+   "The Kushites also took statues of the Roman emperor, Augustus, that stood in those towns. They carried them back to Kush. One statue's bronze head was buried under the steps of a temple in the Kushite city of Meroë, where visitors would step on it as they entered.",
+   "The Romans quickly came back with a larger force. They marched into Kush and attacked the city of Napata, which they burned. Amanirenas's army kept fighting, and the war lasted for about three years."
+  ],
+  [
+   "Amanirenas did not give up. Instead of continuing to fight a stronger army, she sent ambassadors to talk with the Romans. They met the emperor Augustus himself on the island of Samos, in Greece, around 21 or 20 BC.",
+   "Augustus agreed to peace. He pulled his troops back and he did not make Kush pay taxes to Rome. That was an enormous success, because Rome almost always demanded tribute from the people it defeated.",
+   "Because of her, Kush stayed independent for more than three hundred more years."
+  ],
+  [
+   "Fighting Rome was a very risky thing to do. The Romans burned Napata, and many people suffered during the war. A war is a hard thing for any kingdom.",
+   "Amanirenas had to decide when to fight and when to talk. She had to be brave and clever, and she had to care about the safety of her people.",
+   "We know about her mostly from Roman writers, which means we hear only part of the story. Kush's own writing, Meroitic, is still not fully understood."
+  ],
+  [
+   "Amanirenas is remembered as one of the greatest queens of Africa. Some historians say that she is the only leader of her time who stood up to Rome and came out with a better deal.",
+   "The bronze head of Augustus that was found at Meroë is now in the British Museum in London. It is a famous reminder of the war.",
+   "Her story is told in books, museums and classrooms to show that Africa has many powerful women in its history."
+  ],
+  {
+   "list": [
+    "Her title was kandake, which is where the name Candace comes from.",
+    "A Greek writer said she was blind in one eye.",
+    "She fought Rome for about three years.",
+    "Her army captured Syene, Elephantine and Philae.",
+    "A bronze head of Augustus was buried under a temple's steps.",
+    "She sent ambassadors to Samos to make peace.",
+    "Augustus did not make Kush pay taxes.",
+    "Kush stayed independent for about three more centuries."
+   ]
+  },
+  [
+   {
+    "q": "The strongest leaders know when to fight and when to talk.",
+    "t": " This is not a quote from Amanirenas. It is a lesson from her story: she fought bravely and then made peace in a smart way."
+   },
+   "Lessons from her life: stand up for your people, be brave, and know that peace can be a victory too."
+  ],
+  [
+   "Queen Amanirenas matters because she showed that a smaller kingdom could stand up to the strongest empire in the world. She also shows how wise it is to make peace at the right moment.",
+   "Her story reminds us that history has many heroes who are not always in the books we read, and that it is worth learning their names."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; History.com, 'The Nubian Queen Who Fought Back Caesar's Army'; Strabo, Geography (as summarized by the British Museum); British Museum, bronze head of Augustus from Meroë. Dates are approximate, and what we know about her comes mostly from Roman writers.",
+ "quiz": [
+  {
+   "q": "What was the title of a queen of Kush?",
+   "o": [
+    "Kandake",
+    "Oba",
+    "Mansa",
+    "Pharaoh"
+   ],
+   "a": 0,
+   "e": "Kandake was the title for queens of Kush."
+  },
+  {
+   "q": "Which empire did Amanirenas fight?",
+   "o": [
+    "Rome",
+    "China",
+    "Persia",
+    "Mali"
+   ],
+   "a": 0,
+   "e": "She led Kush against the Roman Empire."
+  },
+  {
+   "q": "What did Kushite soldiers take from Roman towns?",
+   "o": [
+    "Statues of Augustus",
+    "Giant ships",
+    "Schools",
+    "Gold coins only"
+   ],
+   "a": 0,
+   "e": "They took statues of the Roman emperor Augustus."
+  },
+  {
+   "q": "Where did her ambassadors meet Augustus?",
+   "o": [
+    "Samos",
+    "Rome",
+    "Meroë",
+    "Cairo"
+   ],
+   "a": 0,
+   "e": "They met on the Greek island of Samos."
+  },
+  {
+   "q": "What was special about the peace?",
+   "o": [
+    "Kush did not have to pay taxes to Rome",
+    "Kush gave up its land",
+    "Kush joined Rome",
+    "Kush lost its queen"
+   ],
+   "a": 0,
+   "e": "Augustus did not make Kush pay tribute, a big win."
+  }
+ ],
+ "worksheet": "worksheets/queen-amanirenas.pdf"
+}

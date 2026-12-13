@@ -1,0 +1,126 @@
+{
+ "key": "emperor-menelik-ii",
+ "name": "Emperor Menelik II",
+ "title": "The Emperor Who Kept Ethiopia Free",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 40",
+ "born": "August 17, 1844, in Angolalla, Shewa, Ethiopia",
+ "died": "December 12, 1913, in Addis Ababa, Ethiopia, at age 69",
+ "known": "Leading Ethiopia to victory over Italy at the Battle of Adwa in 1896, founding Addis Ababa with Empress Taytu, and bringing new inventions to Ethiopia",
+ "sections": [
+  [
+   "Menelik was born on August 17, 1844, in a place called Angolalla in the Shewa region of Ethiopia. His father, Haile Malakot, was the king of Shewa. His mother, Ijigayehu, was a woman of the royal household. He was named after Menelik I, the legendary first emperor of Ethiopia.",
+   "When he was a boy, his father died, and Menelik was taken to another place. He was raised in a strict royal household and was a quiet but curious student."
+  ],
+  [
+   "Ethiopia is one of the oldest countries in the world, with a Christian tradition that goes back more than 1,600 years. In the 1800s, Ethiopia was made up of different kingdoms, and the emperor had to work to bring them together.",
+   "At that time, European countries were rushing to take over lands in Africa, an event called the Scramble for Africa. Ethiopia was one of the few African lands that was not colonized."
+  ],
+  [
+   "Menelik learned about government, religion and war. In 1865, when he was a young man, he escaped from a fort where he had been held and returned to Shewa. He was made king, and he began to build strong ties with different groups.",
+   "He was interested in new things, including books and tools from other countries. He understood that Ethiopia needed to be strong to stay independent."
+  ],
+  [
+   "In 1889, Menelik became the emperor of Ethiopia. Soon after, he signed a treaty with Italy, called the Treaty of Wuchale. The Italian and Amharic versions said different things, and Italy claimed that Ethiopia was now under its protection. Menelik said no.",
+   "Italy sent an army. Menelik called all his people to gather. Tens of thousands of soldiers from many regions came, and Empress Taytu, his wife and a strong adviser, stood with him.",
+   "On March 1, 1896, the two armies met at the Battle of Adwa. Ethiopia won a great victory."
+  ],
+  [
+   "The victory at Adwa made Ethiopia famous. It was one of the few times that an African country defeated a European army and kept its freedom. People across Africa and around the world felt hope. Italy accepted Ethiopia's independence in a treaty.",
+   "Menelik also founded a new capital, Addis Ababa, whose name means New Flower, together with Empress Taytu in the late 1880s. He brought in a telephone, electricity, a postal service, a bank and a railway to the port of Djibouti.",
+   "He opened schools in a modern style and welcomed visitors from other countries."
+  ],
+  [
+   "The victory at Adwa did not mean the end of hardship. Menelik's armies also expanded Ethiopia's borders to the south and west, and historians say this expansion was often harsh for the people who lived there. It is important to remember that the story of a great leader can also include hard parts.",
+   "In 1908, Menelik had a stroke, and he became weak. For his last years he could no longer run the country, and the empress and nobles took on more power.",
+   "He died in 1913 in Addis Ababa."
+  ],
+  [
+   "Adwa is remembered each year in Ethiopia on March 2 as Adwa Victory Day. It became a symbol of pride and freedom across Africa and for Black people worldwide.",
+   "Addis Ababa is now one of the major cities in Africa, and the headquarters of the African Union. Its history began with Menelik and Taytu.",
+   "Menelik is honored for protecting Ethiopia's independence."
+  ],
+  {
+   "list": [
+    "He was named after Menelik I.",
+    "Italy and Ethiopia fought at Adwa in 1896.",
+    "Empress Taytu helped lead the effort.",
+    "Addis Ababa means New Flower.",
+    "He brought the telephone and electricity to Ethiopia.",
+    "A railway to Djibouti was built in his time.",
+    "He ruled from 1889 until 1913.",
+    "Ethiopia celebrates Adwa Victory Day."
+   ]
+  },
+  [
+   {
+    "q": "Stand together and you can protect your home.",
+    "t": " This is not a quote from Menelik. It is a lesson from his story: he gathered people from all over Ethiopia to defend their land."
+   },
+   "Lessons from his life: bring people together, welcome good new ideas, and stand up for your freedom."
+  ],
+  [
+   "Emperor Menelik II matters because he helped Ethiopia stay independent when most of Africa was under European control. His victory at Adwa inspired many people.",
+   "His story also shows that history is complete only when we tell the whole story, including the hard parts."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; Harold Marcus, The Life and Times of Menelik II; Oxford Research Encyclopedia of African History; UNESCO General History of Africa; Embassy of Ethiopia educational resources. Details of the Wuchale treaty and of his expansion are debated by historians.",
+ "quiz": [
+  {
+   "q": "What battle did Ethiopia win in 1896?",
+   "o": [
+    "Adwa",
+    "Waterloo",
+    "Hastings",
+    "Gettysburg"
+   ],
+   "a": 0,
+   "e": "Ethiopia won the Battle of Adwa against Italy."
+  },
+  {
+   "q": "What does Addis Ababa mean?",
+   "o": [
+    "New Flower",
+    "Big Mountain",
+    "Golden Gate",
+    "Quiet City"
+   ],
+   "a": 0,
+   "e": "Addis Ababa means New Flower."
+  },
+  {
+   "q": "Who was his wife and adviser?",
+   "o": [
+    "Empress Taytu",
+    "Queen Idia",
+    "Queen Nandi",
+    "Queen Tiye"
+   ],
+   "a": 0,
+   "e": "Empress Taytu helped lead and advise."
+  },
+  {
+   "q": "What did Menelik bring to Ethiopia?",
+   "o": [
+    "The telephone and a railway",
+    "A castle",
+    "Roller coasters",
+    "A big theater"
+   ],
+   "a": 0,
+   "e": "He brought in the telephone, electricity and a railway to Djibouti."
+  },
+  {
+   "q": "Why was Adwa important?",
+   "o": [
+    "It kept Ethiopia independent",
+    "It ended all wars",
+    "It made Ethiopia a colony",
+    "It started a space program"
+   ],
+   "a": 0,
+   "e": "Ethiopia stayed free, which inspired people in many lands."
+  }
+ ],
+ "worksheet": "worksheets/emperor-menelik-ii.pdf"
+}

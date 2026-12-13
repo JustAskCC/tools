@@ -1,0 +1,126 @@
+{
+ "key": "askia-muhammad",
+ "name": "Askia Muhammad",
+ "title": "The Emperor Who Organized the Songhai Empire",
+ "group": "World History and Cultural Heritage",
+ "code": "Book 37",
+ "born": "About 1442, in the Songhai region of West Africa",
+ "died": "1538, in Gao, in the Songhai Empire, at about age 96",
+ "known": "Taking the throne in 1493, making a famous journey to Mecca, and building a well organized Songhai Empire that supported scholars and trade",
+ "sections": [
+  [
+   "Askia Muhammad was born around 1442 in the Songhai area of West Africa. His birth name was Muhammad Ture. He was a Muslim and a skilled soldier, and he became one of the top generals in the army of the Songhai ruler Sunni Ali.",
+   "His family came from a group called the Soninke, and his mother is said to have been Songhai. Because he came from different backgrounds, he understood many peoples in the empire."
+  ],
+  [
+   "Songhai was at the center of trade in West Africa. The cities of Gao, Timbuktu and Djenné traded gold, salt, cloth and books. Timbuktu was already known for its learning.",
+   "Muslims and followers of traditional Songhai beliefs lived together in the empire, and rulers had to keep peace between them."
+  ],
+  [
+   "As a young man, Muhammad Ture learned military skills in Sunni Ali's army and he studied Islam. He cared about justice and learning. He also saw how the empire could be better organized.",
+   "He became a trusted leader, and he saw how Sunni Ali's rule was strong in battle but had left some people unhappy."
+  ],
+  [
+   "After Sunni Ali died in 1492, his son Sunni Baru took the throne. Many people, especially Muslims, did not trust him. In 1493, Muhammad Ture led an army against him and won. He became the new ruler and took the title Askia, which became his name.",
+   "In 1496 and 1497, he made a long pilgrimage to Mecca, called the hajj. He brought hundreds of soldiers and a lot of gold. In Mecca, he was given the title of caliph of the western Sudan, a respected honor.",
+   "When he returned, he made big changes to his empire."
+  ],
+  [
+   "Askia Muhammad divided the empire into provinces, each run by a governor. He created a tax system and set standard weights and measures so that trade was fair. He had a professional army, officials with clear jobs, and judges who followed the law.",
+   "He supported scholars and schools. Under his rule, Timbuktu's Sankore mosque and its schools became a center of learning that attracted students and teachers from many lands.",
+   "The Songhai Empire reached its greatest size during his reign. It stretched across much of West Africa."
+  ],
+  [
+   "Being a ruler for so long was not always easy. He had to keep a huge empire together, with many peoples and beliefs. He also had to fight to expand and defend the empire.",
+   "In his old age, he became blind and weak. In 1528, one of his sons took the throne from him while he was still alive, and he was kept in a small place on an island in the river. This was a sad ending for such a great ruler.",
+   "He lived for about ten more years and died in 1538."
+  ],
+  [
+   "Askia Muhammad's empire lasted another sixty years or so after his death, until it was defeated by an army from Morocco in 1591.",
+   "His tomb in Gao, a tall earth pyramid built of mud, is now a UNESCO World Heritage Site. It is a beautiful example of West African mud architecture.",
+   "He is remembered as one of the greatest rulers of West Africa, one who valued organization, justice and learning."
+  ],
+  {
+   "list": [
+    "His birth name was Muhammad Ture.",
+    "He took the title Askia.",
+    "He went on the hajj to Mecca in 1496 and 1497.",
+    "He set standard weights and measures.",
+    "He divided the empire into provinces.",
+    "He supported the scholars of Timbuktu.",
+    "His tomb in Gao is a UNESCO World Heritage Site.",
+    "He lived to about age 96."
+   ]
+  },
+  [
+   {
+    "q": "Fair rules help everyone trade and live together.",
+    "t": " This is not a quote from Askia Muhammad. It is a lesson from his story: he made standard measures and laws that helped trade and justice."
+   },
+   "Lessons from his life: organize your goals, support learning, and make rules that are fair."
+  ],
+  [
+   "Askia Muhammad matters because he turned a conquered land into a well run empire. He shows the power of organization and respect for education.",
+   "His life also teaches us that even great leaders face hard times, but their good work can last for generations."
+  ]
+ ],
+ "sources": "Britannica; Britannica Kids; UNESCO World Heritage listing, Tomb of Askia; Tarikh al Sudan and Tarikh al Fattash (Timbuktu chronicles) as summarized by the Boston University African Studies Center; Oxford Research Encyclopedia of African History. Dates are approximate.",
+ "quiz": [
+  {
+   "q": "What was his birth name?",
+   "o": [
+    "Muhammad Ture",
+    "Askia Ali",
+    "Sunni Baru",
+    "Musa Keita"
+   ],
+   "a": 0,
+   "e": "His birth name was Muhammad Ture."
+  },
+  {
+   "q": "What did he do in 1496 and 1497?",
+   "o": [
+    "Made the hajj to Mecca",
+    "Sailed to Europe",
+    "Built a pyramid",
+    "Defeated Rome"
+   ],
+   "a": 0,
+   "e": "He made a pilgrimage to Mecca."
+  },
+  {
+   "q": "What did he set for fair trade?",
+   "o": [
+    "Standard weights and measures",
+    "A new language",
+    "A new flag",
+    "A new calendar"
+   ],
+   "a": 0,
+   "e": "He made sure weights and measures were the same for everyone."
+  },
+  {
+   "q": "Which city was a center of learning in his time?",
+   "o": [
+    "Timbuktu",
+    "Berlin",
+    "Boston",
+    "Seoul"
+   ],
+   "a": 0,
+   "e": "Timbuktu's schools were famous."
+  },
+  {
+   "q": "What is his tomb in Gao?",
+   "o": [
+    "A UNESCO World Heritage Site",
+    "A mall",
+    "A boat",
+    "A park"
+   ],
+   "a": 0,
+   "e": "The Tomb of Askia is a UNESCO World Heritage Site."
+  }
+ ],
+ "worksheet": "worksheets/askia-muhammad.pdf"
+}
