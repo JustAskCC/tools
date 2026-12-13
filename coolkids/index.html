@@ -869,6 +869,13 @@ function fieldHTML(f) {
   if (t === "list") return `<div class="f"><span class="k">${esc(k)}</span><ol>${v.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>`;
   return `<div class="f"><span class="k">${esc(k)}</span><div class="v${t === "line" ? " line" : ""}">${esc(v)}</div></div>`;
 }
+function bioKeyFor(it) {
+  if (it.col !== "greats") return "";
+  const norm = n => n.toLowerCase().replace(/\b(queen|king|emperor|oba|mansa|dr|the)\b/g, "").replace(/\b[a-z]\.\s?/g, "").replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
+  const t = norm(it.title); if (!t) return "";
+  const hit = BIOS.concat(BIO_INDEX).find(b => norm(b.name) === t);
+  return hit ? hit.key : "";
+}
 function pageView() {
   const it = BYKEY[state.item], c = COLS[it.col];
   const sibs = ITEMS.filter(i => i.col === it.col), idx = sibs.indexOf(it);
@@ -891,6 +898,7 @@ function pageView() {
         <div class="pmain">${it.fields.map(fieldHTML).join("")}${quiz}${copy}</div>
         <div class="pside">
           ${it.photo ? `<div class="photo">Photo goes here<br>Use a free public domain image, such as one from the Library of Congress</div>` : ""}
+          ${bioKeyFor(it) ? `<div class="card"><h3>Extensive Biography</h3><div style="font-size:13.5px;margin-bottom:8px">The full story, quiz and printable PDFs are ready.</div><a class="btn" style="text-decoration:none" href="#bio-${esc(bioKeyFor(it))}">Read the biography</a></div>` : ""}
           ${statusCard}
           <div class="card"><h3>At a glance</h3><dl class="meta">${meta}</dl></div>
           ${wix}${rel}
