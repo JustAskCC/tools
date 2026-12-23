@@ -10,6 +10,7 @@ Internal tools for the Just Ask CC team, CiCi and Leah. This site is not for the
 * Tavern Calendar
 * Cool Kids Universe: Character Gallery
 * Cool Kids University Learning Database
+* Resell Inventory (unlisted, at /resell)
 
 ## Notes
 
